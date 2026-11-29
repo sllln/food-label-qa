@@ -1,0 +1,7 @@
+{
+  "_comment": "USD per 1M tokens. Copy prices from the provider's official pricing page and fill source_url and checked_on. Never guess a price: unknown prices make cost_usd null. Local (self-hosted) models: input/output 0 and explain the hardware cost in the report. The model key must match exactly the name passed to ctx.record_llm_call.",
+  "models": {
+    "mock": {"input": 0, "output": 0, "source_url": "n/a", "checked_on": "n/a"},
+    "EXAMPLE-replace-with-real-model-id": {"input": null, "output": null, "source_url": "", "checked_on": ""}
+  }
+}

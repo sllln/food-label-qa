@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "AnswerType": {
+      "enum": [
+        "number",
+        "boolean",
+        "list",
+        "text",
+        "not_on_label"
+      ],
+      "title": "AnswerType",
+      "type": "string"
+    },
+    "ExpectedAnswer": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_type": {
+          "$ref": "#/$defs/AnswerType"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "answer_type"
+      ],
+      "title": "ExpectedAnswer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "image_id": {
+      "title": "Image Id",
+      "type": "string"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "language": {
+      "default": "tr",
+      "enum": [
+        "tr",
+        "en"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "nutrition",
+        "allergen",
+        "ingredients",
+        "unanswerable",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "expected": {
+      "$ref": "#/$defs/ExpectedAnswer"
+    }
+  },
+  "required": [
+    "question_id",
+    "image_id",
+    "question",
+    "category",
+    "expected"
+  ],
+  "title": "QuestionRecord",
+  "type": "object"
+}

@@ -1,0 +1,4 @@
+{"question_id": "tr_0001_q1", "image_id": "tr_0001", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 500, "unit": "kcal"}}
+{"question_id": "tr_0001_q2", "image_id": "tr_0001", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0001_q3", "image_id": "tr_0001", "question": "Fındık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
+{"question_id": "tr_0001_q4", "image_id": "tr_0001", "question": "Kaç miligram kafein var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}

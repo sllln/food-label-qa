@@ -1,0 +1,312 @@
+{
+  "$defs": {
+    "Allergen": {
+      "enum": [
+        "gluten",
+        "crustaceans",
+        "eggs",
+        "fish",
+        "peanuts",
+        "soybeans",
+        "milk",
+        "tree_nuts",
+        "celery",
+        "mustard",
+        "sesame",
+        "sulphites",
+        "lupin",
+        "molluscs"
+      ],
+      "title": "Allergen",
+      "type": "string"
+    },
+    "LabelExtraction": {
+      "additionalProperties": false,
+      "description": "Everything we read from one label photo. Also the ground-truth format.",
+      "properties": {
+        "reference_unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "100g",
+                "100ml"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the nutrition table is per 100 g or per 100 ml",
+          "title": "Reference Unit"
+        },
+        "nutrition": {
+          "$ref": "#/$defs/Nutrition"
+        },
+        "allergens": {
+          "description": "Allergens the product CONTAINS (ingredients, bold text, 'içerir').",
+          "items": {
+            "$ref": "#/$defs/Allergen"
+          },
+          "title": "Allergens",
+          "type": "array"
+        },
+        "may_contain": {
+          "description": "Precautionary traces only: 'may contain', 'eser miktarda içerebilir'.",
+          "items": {
+            "$ref": "#/$defs/Allergen"
+          },
+          "title": "May Contain",
+          "type": "array"
+        },
+        "ingredients_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ingredient list as printed, or null if not visible",
+          "title": "Ingredients Text"
+        },
+        "label_language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ISO 639-1 code of the main label language, e.g. 'tr', 'en'",
+          "title": "Label Language"
+        }
+      },
+      "title": "LabelExtraction",
+      "type": "object"
+    },
+    "Nutrition": {
+      "additionalProperties": false,
+      "description": "Values per 100 g (or per 100 ml for drinks), exactly as printed.\n\nUse null when the value is not on the label. Never compute a value that\nis not printed (e.g. do not convert kJ to kcal).",
+      "properties": {
+        "energy_kcal": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Energy in kcal per 100 g/ml",
+          "title": "Energy Kcal"
+        },
+        "energy_kj": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Energy in kJ per 100 g/ml",
+          "title": "Energy Kj"
+        },
+        "fat_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Total fat (yağ), g",
+          "title": "Fat G"
+        },
+        "saturated_fat_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Saturated fat (doymuş yağ), g",
+          "title": "Saturated Fat G"
+        },
+        "carbohydrate_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Carbohydrate (karbonhidrat), g",
+          "title": "Carbohydrate G"
+        },
+        "sugars_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sugars (şekerler), g",
+          "title": "Sugars G"
+        },
+        "fiber_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fibre (lif), g",
+          "title": "Fiber G"
+        },
+        "protein_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Protein, g",
+          "title": "Protein G"
+        },
+        "salt_g": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Salt (tuz), g",
+          "title": "Salt G"
+        }
+      },
+      "title": "Nutrition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "image_id": {
+      "title": "Image Id",
+      "type": "string"
+    },
+    "file": {
+      "description": "Path relative to data/, e.g. images/tr_0001.jpg",
+      "title": "File",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "openfoodfacts",
+        "own_photo"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "barcode": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Barcode"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "hard_case_tags": {
+      "description": "e.g. glare, curved, small_font, blurry, rotated",
+      "items": {
+        "type": "string"
+      },
+      "title": "Hard Case Tags",
+      "type": "array"
+    },
+    "label": {
+      "$ref": "#/$defs/LabelExtraction"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "image_id",
+    "file",
+    "source",
+    "split",
+    "label"
+  ],
+  "title": "GroundTruthRecord",
+  "type": "object"
+}
