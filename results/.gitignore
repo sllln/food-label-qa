@@ -1,0 +1,2 @@
+# Reports of runs that include the fake mock method must never be committed.
+reports/*mock*/
