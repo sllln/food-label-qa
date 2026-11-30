@@ -55,7 +55,7 @@ def main() -> int:
     new_log = not LOG.exists()
     i = next_index()
     with open(LOG, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         if new_log:
             w.writerow(["image_id", "candidate_file", "barcode", "source_url"])
         for n in names:
