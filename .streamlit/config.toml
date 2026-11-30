@@ -1,0 +1,13 @@
+# Streamlit settings for the UI (read when `streamlit run` is started from the repo root).
+
+[theme]
+# Always use the dark theme, whatever the computer's light/dark setting is,
+# so the app looks the same in the video and on the presentation computer.
+base = "dark"
+# Accent colour for buttons and the focused input box (Streamlit's default is red,
+# which looks like an error).
+primaryColor = "#14B8A6"
+
+[server]
+# Same limit as the API (src/utils/images.py: 10 MB), so the upload box shows it.
+maxUploadSize = 10

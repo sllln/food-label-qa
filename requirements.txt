@@ -12,4 +12,6 @@ httpx>=0.27
 
 # OCR + LLM pipeline (owner adds, e.g. paddleocr / pytesseract / easyocr + LLM SDK)
 # VLM pipeline (owner adds, e.g. the VLM provider SDK, ollama)
-# UI (owner adds, e.g. streamlit or gradio)
+# UI
+streamlit>=1.40
+requests>=2.32
