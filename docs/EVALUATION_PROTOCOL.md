@@ -42,7 +42,7 @@ Her soru için yöntemin cevabı (`output.answer`) ile beklenen cevap (`expected
 | Beklenen tür | Doğru sayılma kuralı |
 |---|---|
 | `number` | Tür `number` olmalı ve şu koşullardan biri sağlanmalı: `|tahmin − beklenen| ≤ 0,01 × |beklenen|` (göreli %1) **veya** `|tahmin − beklenen| ≤ 0,005` (ondalık gürültüsü). Birim kuralı için aşağıya bakınız. |
-| `boolean` | Tam eşleşme (`true` / `false`). |
+| `boolean` | Tam eşleşme (`true` / `false`). "X içeriyor mu?" türündeki alerjen sorularında, X etikette yalnızca "eser miktarda içerebilir" uyarısında geçiyorsa beklenen cevap **`true`** olur (alerjisi olan kullanıcı için güvenli cevap; Zülal ve Selin'in 30.11 önerisi, bkz. 7.1). Bu sorular ayrı bir alt grup olarak da raporlanır. Betik bu soruları, soru metnindeki alerjen adını ve görselin `allergens` / `may_contain` listelerini kullanarak kendisi bulur. |
 | `list` | Alerjen adları `normalize_allergen` ile normalleştirilir (ör. "buğday" → `gluten`). Kümeler aynıysa doğru sayılır. Kısmi başarıyı göstermek için soru başına F1 ayrıca raporlanır. |
 | `not_on_label` | Model de `not_on_label` dediyse doğru. Bir değer verdiyse **yanlış ve halüsinasyon** sayılır. |
 | `text` | Otomatik puanlanmaz. Test setinde bu türden soru olmamalıdır; varsa sayısı ayrıca belirtilir. |
@@ -81,6 +81,12 @@ ayrı ayrı puanlanır**, yani payda cevap sayısıdır. Aynı görselde farklı
 
 - `alan doğruluğu = doğru / (doğru cevabı sayı olan alanlar)`, alan bazında ve toplamda.
 - `uydurma değer oranı = uydurma değer / (doğru cevabı null olan alanlar)`.
+- **"<0,5 g" gibi değerler:** Zülal bu değerleri `0.5` olarak giriyor ve `notes` alanına not
+  düşüyor. Bu alanlar alan bazında puanlamaya **katılmaz**: modelin `0.5`, `0` ya da `0.4`
+  demesi aynı ölçüde makul. Betiğin bu alanları bulabilmesi için not her zaman aynı biçimde
+  yazılmalı, ör. `lt: salt_g, sugars_g` (bkz. 7.2).
+- Görünmeyen değer (ör. kavisli şişe) `null` yazılır. Puanlamada etikette olmayan değerle
+  aynı muamele görür.
 - `reference_unit` (`100g` / `100ml`) için tam eşleşme ayrı raporlanır.
 - `ingredients_text` ve `label_language` puanlanmaz.
 
@@ -90,6 +96,18 @@ ayrı ayrı puanlanır**, yani payda cevap sayısıdır. Aynı görselde farklı
 (tüm cevaplardaki TP, FP ve FN toplanır):
 
 - `precision = TP / (TP + FP)`, `recall = TP / (TP + FN)`, `F1 = 2PR / (P + R)`
+
+**Alerjen bilgisi bilinmeyen görseller:** Fotoğrafta içindekiler listesi görünmüyorsa boş
+alerjen listesi "alerjen yok" değil, "bilmiyoruz" anlamına gelir. Bu görseller alerjen
+puanlamasına **katılmaz**. Bunun işareti `label.ingredients_text = null` değeridir: Zülal,
+içindekiler listesi görünmeyen her fotoğrafta bu alanı `null` bırakmalı, görünenlerde ise
+doldurmalı (bkz. 7.3).
+
+**Hem "içerir" hem "içerebilir" listesinde olan alerjen:** Zülal böyle bir alerjeni yalnızca
+`allergens` listesine yazıyor. Tahmin de aynı kurala çekilir: modelin `may_contain`
+listesinde olup aynı zamanda kendi `allergens` listesinde de bulunan alerjenler puanlamadan
+önce `may_contain` listesinden çıkarılır. Böylece model aynı alerjeni iki yere yazdı diye
+cezalandırılmaz.
 
 **Güvenlik metrikleri** (alerjisi olan kullanıcı için en önemli sayılar):
 - **Kaçırılan alerjen sayısı:** `allergens` alanındaki FN toplamı, yöntem başına.
@@ -179,22 +197,28 @@ Raporda her sayının yanında hangi formülle ve hangi dosyadan hesaplandığı
 
 ---
 
-## 7. Açık sorular (Selin / Zülal ile karara bağlanacak)
+## 7. Kararlar ve açık sorular
 
-1. **"Eser miktarda içerebilir" durumu.** Ürünün yalnızca `may_contain` listesinde gluten
-   varsa "Gluten içeriyor mu?" sorusunun beklenen cevabı ne olmalı? **Öneri:** Şema
-   değişmesin. Soru metni belirleyici olsun:
-   - "X içeriyor mu?" → yalnızca `allergens` listesine bakılır.
-   - "X içerebilir mi? / Eser miktarda X var mı?" → `may_contain` listesine bakılır.
+Zülal 30.11 akşamı etiketleme kurallarını grupta paylaştı. Aşağıdaki maddeler onun
+kurallarına göre yazıldı.
 
-   Zülal, bu ayrımı test etmek için birkaç görselde iki tür soruyu da yazsın. Yalnızca
-   `may_contain` listesinde olan bir alerjen için sorulan "içeriyor mu?" sorularını ayrı bir
-   alt grup olarak raporlarım. Bu, projenin en ilginç zor vakası.
-2. **Tolerans** (göreli %1 veya 0,005) uygun mu?
-3. **`<0,5 g` gibi değerler.** Data Engineer'ın seçeceği kural `notes` alanına yazılacak.
-   Ben de puanlamada aynı kuralı kullanırım. Kural ne olacak?
-4. **Alan bazında puanlama.** Her cevaptaki çıkarım ayrı mı puanlansın (öneri), yoksa
-   görsel başına yalnızca ilk cevap mı?
-5. **Üçüncü yöntem.** `vlm_open` (açık kaynak VLM) gerçekten eklenecek mi? Betik yöntem
-   sayısından bağımsız çalışacak, ama tabloların kaç sütunlu olacağını bilmem gerekiyor.
-6. **İnsan ölçümü katılımcıları.** Ekip dışından 3–4 kişi bulunabilir mi?
+1. **"Eser miktarda içerebilir" + evet/hayır sorusu.** *Ön karar (Zülal + Selin, 30.11):*
+   Etikette yalnızca "eser miktarda X içerebilir" yazıyorsa "X içeriyor mu?" sorusunun cevabı
+   **evet** (2.2). **Kesinleştirilmeli.** Karar kesinleşince Zülal bu soruları sormaya başlar.
+   Projenin en ilginç zor vakası olduğu için test setinde birkaç tane bulunmalı.
+2. **`<0,5 g` değerleri.** *Karar:* `0.5` girilir, not düşülür, soru sorulmaz. **İstek
+   (Zülal'a):** Not her zaman aynı biçimde yazılsın: `lt: salt_g` (birden fazla alan varsa
+   virgülle). Betik bu alanları puanlamadan çıkarır.
+3. **Alerjen bilgisi bilinmeyen fotoğraflar.** **İstek (Zülal'a):** İçindekiler listesi
+   görünmüyorsa `ingredients_text: null`, görünüyorsa metin. Betik "bilinmiyor" durumunu
+   bundan anlar. Şema değişmez.
+4. **Hem "içerir" hem "içerebilir".** *Karar:* Yalnızca `allergens` listesine yazılır.
+   Puanlamada tahmin de aynı kurala çekilir (3.2).
+5. **Ondalık ayırıcı.** JSON dosyalarında sayılar her zaman **nokta** ile yazılır (`2.5`).
+   Arayüzde virgülle göstermek yalnızca görünümle ilgilidir, puanlamayı etkilemez.
+6. **Tolerans** (göreli %1 veya 0,005) uygun mu? — Selin
+7. **Alan bazında puanlama.** Her cevaptaki çıkarım ayrı mı puanlansın (öneri), yoksa
+   görsel başına yalnızca ilk cevap mı? — Selin
+8. **Üçüncü yöntem.** `vlm_open` (açık kaynak VLM) eklenecek mi? Betik yöntem sayısından
+   bağımsız çalışacak, ama tabloların kaç sütunlu olacağını bilmem gerekiyor. — Begüm
+9. **İnsan ölçümü katılımcıları.** Ekip dışından 3–4 kişi bulunabilir mi? — herkes
