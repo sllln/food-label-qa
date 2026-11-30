@@ -146,6 +146,11 @@ def build_report(meta: dict, rows: list[dict], warnings: list[str]) -> dict:
         for b in methods[i + 1:]:
             pairwise.append({"a": a, "b": b, **compare_methods(per_m.get(a, []), per_m.get(b, []))})
     for m in methods:
+        o = overall[m]
+        acc = o["accuracy"]["value"]
+        # what one CORRECT answer costs: a cheap method that is often wrong is not cheap
+        o["cost_usd_per_correct"] = (o["cost_usd_per_query"] / acc
+                                     if o["cost_usd_per_query"] is not None and acc else None)
         if overall[m]["cost_usd_per_query"] is None and per_m.get(m):
             warnings.append(f"Cost unknown for '{m}': a model price is missing in config/pricing.json.")
     return {
@@ -233,6 +238,7 @@ def to_markdown(rep: dict) -> str:
                                 for m in methods],
         ["Cost per query (USD)"] + [_num(ov[m]["cost_usd_per_query"], "{:.6f}") for m in methods],
         ["Cost per 1000 queries (USD)"] + [_num(ov[m]["cost_usd_per_1000"], "{:.3f}") for m in methods],
+        ["Cost per correct answer (USD)"] + [_num(ov[m]["cost_usd_per_correct"], "{:.6f}") for m in methods],
         ["Tokens in / out (mean)"] + [f"{_num(ov[m]['tokens_in_mean'])} / {_num(ov[m]['tokens_out_mean'])}"
                                       for m in methods],
     ]), ""]

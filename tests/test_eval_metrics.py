@@ -12,6 +12,7 @@ import pytest
 from PIL import Image
 
 from src.eval import metrics as M
+from src.eval.charts import make_charts
 from src.eval.report import make_report
 from src.eval.run_eval import call_with_retries, is_transient, run
 from src.schemas import Allergen
@@ -256,3 +257,5 @@ def test_end_to_end_with_mock(tmp_path):
     assert rep["overall"]["mock"]["accuracy"]["value"] == 1.0
     assert any("MOCK" in w for w in rep["warnings"])
     assert (out / "summary.md").exists() and (out / "per_question.csv").exists()
+    charts = make_charts(out)
+    assert len(charts) == 5 and all(c.stat().st_size > 0 for c in charts)

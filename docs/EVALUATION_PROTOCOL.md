@@ -182,8 +182,8 @@ sürdüğünü ve ne kadar doğru olduğunu ölçmek, sonra bunu sistemle karş�
 | Katılımcı | 3–4 kişi. Test setindeki etiketleri **daha önce görmemiş** olmalı. Bu yüzden Zülal katılmaz, ürünü fotoğraflayan kişiye de kendi ürünü sorulmaz. Mümkünse ekip dışından kişiler tercih edilir. |
 | Malzeme | Test setinden **sabit tohumla (seed) rastgele** seçilen 10 görsel ve bu görsellerin toplam yaklaşık 30 sorusu. Seçilen sorular kategorilere dengeli dağılır (besin, alerjen, cevaplanamaz). Sistem de aynı sorularda ölçülür. |
 | Ortam | Görsel ekranda, sisteme verilen dosyanın aynısıyla gösterilir (ürünün kendisi verilmez). Her katılımcıya sorular farklı ve rastgele bir sırayla sorulur. |
-| Süre | Görsel ve soru ekrana geldiğinde başlar, katılımcı cevabını yazdığında biter. Bunu elle kronometreyle değil, küçük bir betikle (`src/eval/human_baseline.py`) ölçmek önerilir. |
-| Cevap | Serbest metin olarak kaydedilir. Ardından 2. bölümdeki kurallarla puanlanır. |
+| Süre | Görsel ve soru ekrana geldiğinde başlar, katılımcı cevabını gönderdiğinde biter. Elle kronometreyle değil, cevaplama ekranıyla (`streamlit run src/eval/human_baseline_app.py`) ölçülür. İlk soru deneme sorusudur ve sayılmaz. |
+| Cevap | Serbest metin olarak kaydedilir, sonra sistemle aynı biçime çevrilip 2. bölümdeki kurallarla puanlanır. `?` her zaman "etikette yok" demektir. Çevirici (parser) serbest metni yanlış okuyabilir. Bu yüzden her yanlış insan cevabı elle kontrol edilir. Metin beklenen cevabı açıkça söylüyorsa (ör. "etikette görünmüyor") `results/human_baseline_overrides.csv` dosyasına düzeltme yazılır. Bu düzeltme yalnızca okuma hatasını giderir, cevabın içeriğini değiştirmez. |
 | Kayıt | `results/human_baseline.csv`: katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). |
 
 **Hesaplanacak kazançlar:**
