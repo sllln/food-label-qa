@@ -26,7 +26,7 @@ Model: gemini-3.5-flash-lite
 Temperature: 0
 Output format: JSON
 Timeout: 60 seconds
-Attempts: 2
+Attempts: 1
 
 ## Current API Status
 

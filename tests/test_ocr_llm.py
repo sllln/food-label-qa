@@ -11,8 +11,12 @@ def test_ocr_llm_mock(monkeypatch):
     response.text = '{"extraction": {}, "answer": {"answer_type": "not_on_label", "text": "Yok"}}'
     response.usage_metadata.prompt_token_count = 100
     response.usage_metadata.candidates_token_count = 20
+    response.usage_metadata.thoughts_token_count = 5
 
-    with patch("src.pipelines.ocr_llm.genai.Client") as client:
+    with patch(
+        "src.pipelines.ocr_llm.pytesseract.image_to_string",
+        return_value="Product: Milk"
+    ), patch("src.pipelines.ocr_llm.genai.Client") as client:
         client.return_value.models.generate_content.return_value = response
 
         result = OcrLlmPipeline().run(
@@ -24,6 +28,6 @@ def test_ocr_llm_mock(monkeypatch):
         assert result.ok, result.error
         assert result.output is not None
         assert result.metrics.input_tokens == 100
-        assert result.metrics.output_tokens == 20
+        assert result.metrics.output_tokens == 25
 
         client.return_value.models.generate_content.assert_called_once()
