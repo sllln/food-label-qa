@@ -19,7 +19,7 @@ load_dotenv()
 class OcrLlmPipeline(Pipeline):
     name = "ocr_llm"
     description = "OCR + LLM"
-    ready = False
+    ready = True
 
     def _run(self, image: bytes, mime_type: str,
              question: str, ctx: RunContext):
@@ -40,12 +40,12 @@ class OcrLlmPipeline(Pipeline):
                 if line.strip()
             )
 
-        model_name = "gemini-3.8-flash"
+        model_name = "gemini-3.5-flash-lite"
 
         client = genai.Client(
             api_key=os.environ["LLM_API_KEY"],
             http_options=types.HttpOptions(
-                timeout=30000,
+                timeout=60000,
                 retry_options=types.HttpRetryOptions(
                     attempts=2,
                     initial_delay=2.0,

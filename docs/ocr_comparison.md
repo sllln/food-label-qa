@@ -22,17 +22,29 @@ Tesseract returned empty text for one image.
 
 ## LLM Configuration
 
-Model: gemini-3.8-flash
+Model: gemini-3.5-flash-lite
 Temperature: 0
 Output format: JSON
-Timeout: 30 seconds
+Timeout: 60 seconds
 Attempts: 2
 
 ## Current API Status
 
-OCR and preprocessing work successfully.
-Gemini returns HTTP 503 due to high demand.
-End-to-end JSON validation remains pending.
+Gemini 3.8 Flash returned HTTP 503 errors.
+Gemini 3.5 Flash Lite was selected after successful
+text, vision and JSON validation tests.
+
+The OCR + LLM pipeline completed a real API test
+successfully.
+
+- Total processing time: 2.68 seconds
+- Input tokens: 534
+- Output tokens: 319
+- Pipeline ready: True
+- Unit and integration tests: 78 passed
+
+Full dataset answer accuracy and API cost
+remain to be evaluated.
 
 ## References
 
