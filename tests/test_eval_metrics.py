@@ -259,3 +259,20 @@ def test_end_to_end_with_mock(tmp_path):
     assert (out / "summary.md").exists() and (out / "per_question.csv").exists()
     charts = make_charts(out)
     assert len(charts) == 5 and all(c.stat().st_size > 0 for c in charts)
+
+
+def test_extraction_consistency_counts_images_whose_answers_disagree():
+    from src.eval.report import extraction_consistency
+
+    def row(iid, sugar, ok=True, allergens=("milk",)):
+        ext = {"reference_unit": "100g", "nutrition": {"sugars_g": sugar},
+               "allergens": list(allergens), "may_contain": []}
+        return {"image_id": iid, "response": {"ok": ok, "output": {"extraction": ext} if ok else None}}
+
+    rows = [
+        row("a", 2.5), row("a", 2.5, allergens=("milk",)),          # same extraction
+        row("b", 2.5), row("b", 25.0),                              # disagree
+        row("c", 1.0), row("c", 9.9, ok=False),                     # one valid answer: not counted
+    ]
+    c = extraction_consistency(rows)
+    assert c == {"n_images": 2, "inconsistent": 1, "image_ids": ["b"]}
