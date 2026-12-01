@@ -46,6 +46,8 @@ def test_query_errors(client):
                        data={"question": "x", "method": "mock"}).status_code == 422
 
 
-def test_compare_without_real_methods(client):
+def test_compare_without_real_methods(client, monkeypatch):
+    from src.pipelines.ocr_llm import OcrLlmPipeline
+    monkeypatch.setattr(OcrLlmPipeline, "ready", False)
     r = client.post("/compare", files={"image": _png()}, data={"question": "x"})
     assert r.status_code == 501

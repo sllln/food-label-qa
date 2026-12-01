@@ -23,11 +23,14 @@ def test_mock_answers_calorie_question():
     assert r.metrics.cost_usd == 0.0
 
 
-def test_stub_pipelines_are_not_ready():
+def test_pipeline_readiness():
+    assert get_pipeline("ocr_llm").ready is True
+
     with pytest.raises(MethodNotReadyError):
-        answer_question(png_bytes(), "Gluten içeriyor mu?", "ocr_llm")
+        answer_question(png_bytes(), "Gluten içeriyor mu?", "vlm")
+
     names = {m["name"]: m["ready"] for m in list_methods()}
-    assert names == {"mock": True, "ocr_llm": False, "vlm": False}
+    assert names == {"mock": True, "ocr_llm": True, "vlm": False}
 
 
 def test_bad_inputs():
