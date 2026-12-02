@@ -1,6 +1,6 @@
 # Report draft: VLM parts of heading 2 (and later 3 and 5.2)
 
-Owner: Begüm (VLM). Status: **heading 2 draft ready for review**; headings 3 and 5.2 to follow.
+Owner: Begüm (VLM). Status: **headings 2, 3 and 5.2 drafted**; ⟨…⟩ and TODO items still open.
 
 Rules for this file:
 - Every source below was opened on arXiv by Begüm (title, authors, venue, abstract checked; see `docs/AI_USAGE.md`, 2026-12-02).
@@ -30,3 +30,44 @@ Rules for this file:
 - [V3] H. Liu, C. Li, Q. Wu, Y. J. Lee. *Visual Instruction Tuning.* NeurIPS 2023. arXiv:2304.08485. https://arxiv.org/abs/2304.08485
 - [V4] P. Wang, S. Bai, S. Tan, et al. *Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution.* arXiv preprint, 2024. arXiv:2409.12191. https://arxiv.org/abs/2409.12191
 - [V5] Y. Liu, Z. Li, M. Huang, B. Yang, W. Yu, C. Li, X. Yin, C.-L. Liu, L. Jin, X. Bai. *OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models.* arXiv:2305.07895; journal version DOI 10.1007/s11432-024-4235-6 (**TODO Begüm: open the DOI and write the journal name and year here**). https://arxiv.org/abs/2305.07895
+
+---
+
+## 3. Alternative Methods (draft – to be merged with Zelal's part)
+
+> Numbers marked ⟨…⟩ come from the final test-set run (`results/reports/<run_id>/summary.md`). Nothing is filled from the dev run, from memory or from a model card.
+
+| | A. OCR + LLM | B. Commercial VLM | C. Open-source VLM |
+|---|---|---|---|
+| Pipeline | Tesseract OCR → text → Gemini | Photo → Gemini | Photo → Qwen2-VL (local) |
+| Model | `gemini-3.5-flash-lite` (Google, cloud API) | `gemini-3.5-flash-lite` (Google, cloud API) | Qwen2-VL, smallest open-weight size (2B) [V4] |
+| Quality (accuracy, allergen recall) | ⟨test⟩ | ⟨test⟩ | not measured (**TODO: confirm**) |
+| Latency p50 / p95 | ⟨test⟩ | ⟨test⟩ | depends on local hardware |
+| Cost per query | ⟨test⟩ | ⟨test⟩ | no API cost; needs a GPU or a strong laptop |
+| Privacy | Photo stays local, **label text** is sent to Google | **Photo** is sent to Google | Nothing leaves the device |
+| Engineering effort | Highest: OCR install, image pre-processing, orientation fix, OCR language packs | Lowest: one API call | Medium: model download, local serving, hardware |
+| Failure points | OCR misreads pass to the LLM [V1]; curved / rotated photos | Misreads not visible as a separate step; RECITATION stops (see 5.2) | Smaller model, weaker on small text and rare languages (expected; not measured) |
+
+**Why the same model in A and B.** Both methods call the same Gemini model with the same instructions (`LABEL_RULES`), the same output schema (`model_json_schema()` in `src/pipelines/prompts.py`) and temperature 0. The only difference is whether the model receives OCR text or the photo, so a difference in results can be attributed to the OCR step and not to a stronger or weaker language model.
+
+**Why a commercial model for the main comparison.** ⟨1–2 sentences, team decision: API access, no GPU needed, fast enough for a live demo; open-source option kept as an alternative for privacy⟩.
+
+---
+
+## 5.2 Implementation – VLM method (Begüm)
+
+**Code.** `src/pipelines/vlm.py`, class `VlmPipeline` (method name `vlm`). Like every method it extends the shared `Pipeline` base class, so timing, token counting, cost and JSON validation are done the same way for both methods.
+
+**Steps.**
+1. *Pre-processing* (`prepare_image`): the photo is rotated according to its EXIF orientation (phone photos), converted to RGB, scaled down so the longest side is at most 2048 px, and saved as JPEG. Saving a new JPEG also drops the photo's metadata (e.g. location).
+2. *Model call*: the image and a text prompt (`LABEL_RULES` + the user's question) are sent to `gemini-3.5-flash-lite` through the `google-genai` SDK, with temperature 0, JSON output and the shared response schema. Timeout 60 s.
+3. *Validation*: the base class parses the JSON and checks it against `PipelineOutput` (`src/schemas.py`); allergen synonyms such as "susam" or "yumurta" are mapped to the 14 standard allergen names.
+4. *Measurement*: each stage is timed (`preprocess`, `vlm`, `parse`) and the input/output tokens of every call are recorded; cost is computed from `config/pricing.json`.
+
+**Problem found during development: RECITATION.** In the first real runs, some questions returned no answer at all (0 output tokens). Gemini's finish reason was `RECITATION`: the API stops an answer when the output would repeat published text word for word. Our schema asked the model to copy the printed ingredient list into `ingredients_text`, and the Open Food Facts products in our data are published online. In some runs the stop came after ~2 s, in another only after ~50–60 s, so it also distorted latency.
+- *Fix*: the schema sent to the model leaves out `ingredients_text` (shared function `model_json_schema()`; the field is optional and not scored). As a safety net, if a RECITATION stop still happens, the pipeline retries once with an instruction not to copy long passages; both calls are counted in latency and cost.
+- *Effect* (same 3 dev questions, Begüm's computer, 2 Dec): without any fix 1/3 and 0/3 answered in two runs; with only the retry, 3/3 answered but two questions took ~54 s and ~61 s; with the schema fix, 3/3 answered in ~1.7 s each and no retry was needed. The same schema is used by OCR + LLM so the comparison stays fair.
+
+**Development results (dev set, not final).** On the 20-image dev set (60 questions) the VLM method answered 59/60 correctly; the one error was a kJ value given as kcal on a curved bottle label (`tr_0004`). Source: `results/raw/20261202-232119_dev_vlm.jsonl`. These numbers are for development only; heading 5 reports the test-set run.
+
+**Tests.** `tests/test_vlm.py` (mocked model): image and prompt are sent correctly, token usage is recorded, invalid JSON is reported as a failure instead of crashing, EXIF rotation and resizing work, RECITATION triggers exactly one retry, and the schema sent to the model does not ask for `ingredients_text`.
