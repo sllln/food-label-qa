@@ -69,11 +69,17 @@ running the OCR + LLM pipeline.
 ## Run
 
 ```bash
-uvicorn src.api.main:app --reload
+python run.py
 ```
 
-Open http://127.0.0.1:8000/docs to try the API. (The UI and a single command that starts
-everything will be added here.)
+This starts the API and the UI together and opens the UI in the browser
+(http://localhost:8501). Press `Ctrl+C` to stop both. Run it from the repository root
+with the virtual environment activated, after setting `LLM_API_KEY` in `.env`.
+
+- API documentation (try the endpoints by hand): http://127.0.0.1:8000/docs
+- After changing `.env`, stop the app and start it again.
+- For development, the two parts can also be started separately, in two terminals:
+  `uvicorn src.api.main:app --reload` and `streamlit run app/app.py`.
 
 ## Tests
 
@@ -83,6 +89,9 @@ python scripts/validate_data.py --example
 ```
 
 ## Project structure
+
+run.py                starts the API and the UI with one command
+app/app.py            Streamlit UI (talks to the API over HTTP)
 
 ```
 src/
