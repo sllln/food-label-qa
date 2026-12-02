@@ -29,7 +29,7 @@ Rules for this file:
 - [V2] K. Lee, M. Joshi, I. Turc, H. Hu, F. Liu, J. Eisenschlos, U. Khandelwal, P. Shaw, M.-W. Chang, K. Toutanova. *Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding.* ICML 2023 (PMLR 202). arXiv:2210.03347. https://arxiv.org/abs/2210.03347
 - [V3] H. Liu, C. Li, Q. Wu, Y. J. Lee. *Visual Instruction Tuning.* NeurIPS 2023. arXiv:2304.08485. https://arxiv.org/abs/2304.08485
 - [V4] P. Wang, S. Bai, S. Tan, et al. *Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution.* arXiv preprint, 2024. arXiv:2409.12191. https://arxiv.org/abs/2409.12191
-- [V5] Y. Liu, Z. Li, M. Huang, B. Yang, W. Yu, C. Li, X. Yin, C.-L. Liu, L. Jin, X. Bai. *OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models.* arXiv:2305.07895; journal version DOI 10.1007/s11432-024-4235-6 (**TODO Begüm: open the DOI and write the journal name and year here**). https://arxiv.org/abs/2305.07895
+- [V5] Y. Liu, Z. Li, M. Huang, B. Yang, W. Yu, C. Li, X. Yin, C.-L. Liu, L. Jin, X. Bai. *OCRBench: On the Hidden Mystery of OCR in Large Multimodal Models.* Science China Information Sciences, 67, 220102 (2024). DOI 10.1007/s11432-024-4235-6. arXiv:2305.07895. https://arxiv.org/abs/2305.07895
 
 ---
 
