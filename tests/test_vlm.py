@@ -4,7 +4,8 @@ from unittest.mock import MagicMock, patch
 
 from PIL import Image
 
-from src.pipelines.vlm import MAX_SIDE, VlmPipeline, model_json_schema, prepare_image
+from src.pipelines.prompts import model_json_schema
+from src.pipelines.vlm import MAX_SIDE, VlmPipeline, prepare_image
 
 
 def _fake_response(text: str) -> MagicMock:
@@ -42,6 +43,7 @@ def test_vlm_sends_image_and_records_usage(monkeypatch):
     image_part, prompt = kwargs["contents"]
     assert image_part.inline_data.mime_type == "image/jpeg"
     assert "Gluten içeriyor mu?" in prompt
+    assert kwargs["config"].response_json_schema == model_json_schema()
 
 
 def test_vlm_invalid_json_is_reported_not_raised(monkeypatch):

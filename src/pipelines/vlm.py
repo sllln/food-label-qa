@@ -18,8 +18,7 @@ from google.genai import types
 from PIL import Image, ImageOps
 
 from src.pipelines.base import Pipeline
-from src.pipelines.prompts import LABEL_RULES
-from src.schemas import PipelineOutput
+from src.pipelines.prompts import LABEL_RULES, model_json_schema
 from src.utils.metrics import RunContext
 
 load_dotenv()
@@ -63,21 +62,6 @@ NO_COPY_NOTE = """
 Do not copy long passages from the label word for word.
 Set ingredients_text to null. Keep evidence short (at most 8 words).
 """
-
-
-def model_json_schema() -> dict:
-    """PipelineOutput schema sent to the model, without `ingredients_text`.
-
-    Copying the printed ingredient list word for word makes Gemini stop the
-    answer with RECITATION (often after ~60 s). The field is optional (null)
-    and not scored, so the model is simply not asked for it.
-    """
-    schema = PipelineOutput.model_json_schema()
-    extraction = schema["$defs"]["LabelExtraction"]
-    extraction["properties"].pop("ingredients_text", None)
-    if "required" in extraction:
-        extraction["required"] = [f for f in extraction["required"] if f != "ingredients_text"]
-    return schema
 
 
 def build_prompt(question: str) -> str:
