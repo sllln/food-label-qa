@@ -89,11 +89,9 @@ python scripts/validate_data.py --example
 ```
 
 ## Project structure
-
+```
 run.py                starts the API and the UI with one command
 app/app.py            Streamlit UI (talks to the API over HTTP)
-
-```
 src/
   schemas.py          shared data contract (PipelineOutput, ground truth, API response)
   service.py          answer_question(): used by the API AND by evaluation
