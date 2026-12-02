@@ -1,10 +1,10 @@
-image_id,energy_kcal,energy_kj,fat_g,saturated_fat_g,carbohydrate_g,sugars_g,fiber_g,protein_g,salt_g,allergens,may_contain
-off_0014,,,,,,,,,,,
-off_0015,,,,,,,,,,,
-off_0017,,,,,,,,,,,
-off_0020,,,,,,,,,,,
-off_0031,,,,,,,,,,,
-tr_0012,,,,,,,,,,,
-tr_0014,,,,,,,,,,,
-tr_0023,,,,,,,,,,,
-tr_0030,,,,,,,,,,,
+image_id;energy_kcal;energy_kj;fat_g;saturated_fat_g;carbohydrate_g;sugars_g;fiber_g;protein_g;salt_g;allergens;may_contain
+off_0014;87;367;3,0;1,2;8,3;0,6;;6,5;0,80;;Yumurta, kereviz kabukları, balık ve yumuşakçalar
+off_0015;399;1672;39,5;3,3;4,3;1,4;;6,6;1,4;;Kereviz
+off_0017;304;72;1,8;1,2;10,9;10,9;;3,0;0,11;;
+off_0020;394;1636;31;13;0;0;;29;4,7;;
+off_0031;270;1123;20,1;6,0;2,8;0;;18,7;2,0;Balık;
+tr_0012;440;;18;8,6;61;5,2;6,3;8,5;2,3;;Yumurta, soya, susam, sert kabuklu meyveler ve yer fıstığı
+tr_0014;122;512;3,5;2,5;19;15;;3,2;0,11;;
+tr_0023;353;1483;4,2;1,8;;2,0;5,9;7,5;4,6;;Yumurta, hardal, soya, fındık, Antep fıstığı, badem susam, kereviz
+tr_0030;550;2293;34,2;6,9;45,9;34,0;3,8;;;Fındık, Antep fıstık, ceviz, badem;

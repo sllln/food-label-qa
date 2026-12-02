@@ -3,7 +3,7 @@
     python src/data/second_check.py compare
 """
 from __future__ import annotations
-import csv, json, sys
+import csv, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +14,9 @@ SHEET = ROOT / "data" / "second_check.csv"
 NUM = ["energy_kcal", "energy_kj", "fat_g", "saturated_fat_g", "carbohydrate_g",
        "sugars_g", "fiber_g", "protein_g", "salt_g"]
 LISTS = ["allergens", "may_contain"]
+EXTRA = {"kabuklular": "crustaceans", "antep fıstık": "antep fıstığı",
+         "sert kabuklu meyve": "sert kabuklu meyveler"}
+UNKNOWN = []
 
 
 def load_gt():
@@ -44,33 +47,50 @@ def num(v):
 
 
 def lst(v):
-    return {normalize_allergen(x) for x in (v or "").split(";") if x.strip()}
+    out = set()
+    for x in re.split(r"[;,]| ve ", v or ""):
+        x = x.strip().lower()
+        if not x:
+            continue
+        x = EXTRA.get(x, x)
+        try:
+            out.add(normalize_allergen(x))
+        except ValueError:
+            UNKNOWN.append(x)
+    return out
 
 
 def compare():
     gt = load_gt()
-    rows = list(csv.DictReader(open(SHEET, encoding="utf-8-sig")))
-    total = agree = 0
+    text = SHEET.read_text(encoding="utf-8-sig").splitlines()
+    delim = ";" if text[0].count(";") > text[0].count(",") else ","
+    rows = list(csv.DictReader(text, delimiter=delim))
+    stats = {"nutrition": [0, 0], "allergen lists": [0, 0]}
     diffs = []
     for r in rows:
         g = gt[r["image_id"]]
         for k in NUM:
             a, b = g["nutrition"][k], num(r[k])
-            total += 1
             same = (a is None and b is None) or (a is not None and b is not None and abs(a - b) < 1e-9)
-            agree += same
+            stats["nutrition"][0] += 1
+            stats["nutrition"][1] += same
             if not same:
                 diffs.append((r["image_id"], k, a, b))
         for k in LISTS:
             a, b = {normalize_allergen(x) for x in g[k]}, lst(r[k])
-            total += 1
-            agree += a == b
+            stats["allergen lists"][0] += 1
+            stats["allergen lists"][1] += a == b
             if a != b:
                 diffs.append((r["image_id"], k, sorted(x.value for x in a), sorted(x.value for x in b)))
-    print(f"images: {len(rows)}   fields: {total}   agreed: {agree}   disagreed: {total - agree}"
-          f"   agreement: {agree / total:.1%}")
+    tot = sum(s[0] for s in stats.values())
+    agr = sum(s[1] for s in stats.values())
+    print(f"images: {len(rows)}   fields: {tot}   agreed: {agr}   agreement: {agr / tot:.1%}")
+    for name, (n, a) in stats.items():
+        print(f"  {name}: {a}/{n} agreed ({a / n:.1%})")
     for d in diffs:
         print(f"  {d[0]:9} {d[1]:16} ground_truth={d[2]}   second={d[3]}")
+    if UNKNOWN:
+        print("unrecognised allergen words:", sorted(set(UNKNOWN)))
 
 
 if __name__ == "__main__":
