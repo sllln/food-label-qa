@@ -11,8 +11,7 @@ from google.genai import types
 
 from src.pipelines.base import Pipeline
 from src.utils.metrics import RunContext
-from src.schemas import PipelineOutput
-from src.pipelines.prompts import LABEL_RULES
+from src.pipelines.prompts import LABEL_RULES, model_json_schema
 
 load_dotenv()
 
@@ -93,7 +92,7 @@ class OcrLlmPipeline(Pipeline):
                 config=types.GenerateContentConfig(
                     temperature=0,
                     response_mime_type="application/json",
-                    response_json_schema=PipelineOutput.model_json_schema()
+                    response_json_schema=model_json_schema()
                 )
             )
 
