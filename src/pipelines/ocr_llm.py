@@ -17,6 +17,25 @@ from src.pipelines.prompts import LABEL_RULES
 load_dotenv()
 
 
+def correct_orientation(img):
+    try:
+        result = pytesseract.image_to_osd(
+            img,
+            output_type=pytesseract.Output.DICT
+        )
+        rotation = int(result.get("rotate", 0))
+
+        if rotation in (90, 180, 270):
+            return img.rotate(-rotation, expand=True)
+
+    except (pytesseract.TesseractError,
+            pytesseract.TesseractNotFoundError,
+            ValueError, TypeError):
+        pass
+
+    return img
+
+
 class OcrLlmPipeline(Pipeline):
     name = "ocr_llm"
     description = "OCR + LLM"
@@ -30,6 +49,7 @@ class OcrLlmPipeline(Pipeline):
             img = ImageOps.exif_transpose(img)
             img = ImageOps.grayscale(img)
             img = ImageOps.autocontrast(img)
+            img = correct_orientation(img)
 
         with ctx.stage("ocr"):
             text = pytesseract.image_to_string(
