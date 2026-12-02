@@ -132,6 +132,32 @@ def field_accuracy(rows: list[dict]) -> dict[str, dict]:
     return out
 
 
+def _extraction_key(resp: dict) -> str:
+    """Canonical form of one response's extraction, to compare answers on the same image."""
+    e = resp["output"]["extraction"]
+    return json.dumps({
+        "reference_unit": e.get("reference_unit"),
+        "nutrition": {f: e.get("nutrition", {}).get(f) for f in NUTRITION_FIELDS},
+        "allergens": sorted(e.get("allergens") or []),
+        "may_contain": sorted(e.get("may_contain") or []),
+    }, sort_keys=True)
+
+
+def extraction_consistency(rows: list[dict]) -> dict:
+    """Protocol §7.7: each answer's extraction is scored on its own; here we note how often the
+    answers on the SAME image disagree. Only images with >= 2 valid responses count."""
+    per_image: dict[str, set[str]] = {}
+    for r in rows:
+        resp = r["response"]
+        if resp and resp.get("ok") and resp.get("output"):
+            per_image.setdefault(r["image_id"], set()).add(_extraction_key(resp))
+    counts = Counter(r["image_id"] for r in rows if r["response"] and r["response"].get("ok")
+                     and r["response"].get("output"))
+    eligible = [i for i, c in counts.items() if c >= 2]
+    inconsistent = sorted(i for i in eligible if len(per_image[i]) > 1)
+    return {"n_images": len(eligible), "inconsistent": len(inconsistent), "image_ids": inconsistent}
+
+
 def build_report(meta: dict, rows: list[dict], warnings: list[str]) -> dict:
     methods = list(dict.fromkeys(meta.get("methods") or [r["method"] for r in rows]))
     per_m = by_method(rows)
@@ -156,6 +182,7 @@ def build_report(meta: dict, rows: list[dict], warnings: list[str]) -> dict:
     return {
         "meta": meta, "warnings": warnings, "methods": methods, "overall": overall,
         "fields": {m: field_accuracy(per_m.get(m, [])) for m in methods},
+        "consistency": {m: extraction_consistency(per_m.get(m, [])) for m in methods},
         "groups": groups, "pairwise": pairwise,
     }
 
@@ -220,6 +247,8 @@ def to_markdown(rep: dict) -> str:
         ["May contain P / R / F1"] + [_prf(ov[m]["may_contain"]) for m in methods],
         ["**Missed allergens (count)**"] + [str(ov[m]["missed_allergens"]) for m in methods],
         ["Warning recall (contains ∪ may contain)"] + [_pct(ov[m]["warning_recall"]) for m in methods],
+        ["Images whose answers disagree on the extraction (§7.7)"]
+        + [f"{rep['consistency'][m]['inconsistent']} of {rep['consistency'][m]['n_images']}" for m in methods],
     ]), ""]
 
     def field_cell(d: dict) -> str:

@@ -1,11 +1,11 @@
 # Değerlendirme Protokolü   (Sorumlu: Evaluation – Kemal)
 
-**Durum:** TASLAK – Selin'in onayı bekleniyor.
+**Durum:** ONAYLANDI (01.12) – Selin, PR #4.
 **Kural:** Bu dosyadaki kurallar test sonuçları görülmeden önce sabitlenir. Sonradan bir
 kural değişirse tüm yöntemlere aynı anda uygulanır, tüm sonuçlar yeniden puanlanır ve
 değişiklik raporda belirtilir.
 
-Bölüm 7'deki açık sorular karara bağlanmadan nihai ölçüm yapılmaz.
+Bölüm 7'deki kararlar 01.12'de onaylandı; yalnızca 7.8 (üçüncü yöntem) Begüm'e bağlı.
 
 ---
 
@@ -204,8 +204,9 @@ kurallarına göre yazıldı.
 
 1. **"Eser miktarda içerebilir" + evet/hayır sorusu.** *Ön karar (Zülal + Selin, 30.11):*
    Etikette yalnızca "eser miktarda X içerebilir" yazıyorsa "X içeriyor mu?" sorusunun cevabı
-   **evet** (2.2). **Kesinleştirilmeli.** Karar kesinleşince Zülal bu soruları sormaya başlar.
-   Projenin en ilginç zor vakası olduğu için test setinde birkaç tane bulunmalı.
+   **evet** (2.2). **Onaylandı (Selin, 01.12).** Kural iki yöntemin ortak talimatında
+   (`src/pipelines/prompts.py`). Bu sorular raporda ayrı alt grup olarak verilir
+   (`may_contain_only`).
 2. **`<0,5 g` değerleri.** *Karar:* `0.5` girilir, not düşülür, soru sorulmaz. **İstek
    (Zülal'a):** Not her zaman aynı biçimde yazılsın: `lt: salt_g` (birden fazla alan varsa
    virgülle). Betik bu alanları puanlamadan çıkarır.
@@ -216,9 +217,10 @@ kurallarına göre yazıldı.
    Puanlamada tahmin de aynı kurala çekilir (3.2).
 5. **Ondalık ayırıcı.** JSON dosyalarında sayılar her zaman **nokta** ile yazılır (`2.5`).
    Arayüzde virgülle göstermek yalnızca görünümle ilgilidir, puanlamayı etkilemez.
-6. **Tolerans** (göreli %1 veya 0,005) uygun mu? — Selin
-7. **Alan bazında puanlama.** Her cevaptaki çıkarım ayrı mı puanlansın (öneri), yoksa
-   görsel başına yalnızca ilk cevap mı? — Selin
+6. **Tolerans** (göreli %1 veya 0,005). **Onaylandı (Selin, 01.12).**
+7. **Alan bazında puanlama.** Her cevaptaki çıkarım ayrı puanlanır; aynı görselin
+   cevapları arasındaki tutarsızlık ayrıca not edilir (`summary.md` §2, "Images whose answers
+   disagree"). **Onaylandı (Selin, 01.12).**
 8. **Üçüncü yöntem.** `vlm_open` (açık kaynak VLM) eklenecek mi? Betik yöntem sayısından
-   bağımsız çalışacak, ama tabloların kaç sütunlu olacağını bilmem gerekiyor. — Begüm
-9. **İnsan ölçümü katılımcıları.** Ekip dışından 3–4 kişi bulunabilir mi? — herkes
+   bağımsız çalışır. Begüm'ün durumuna göre netleşecek; o zamana kadar 2 yöntem varsayılır.
+9. **İnsan ölçümü katılımcıları.** Ekip dışından, etiketleri görmemiş 3–4 kişi. **Onaylandı (Selin, 01.12).**
