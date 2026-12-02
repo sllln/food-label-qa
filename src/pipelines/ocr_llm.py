@@ -11,10 +11,28 @@ from google.genai import types
 
 from src.pipelines.base import Pipeline
 from src.utils.metrics import RunContext
-from src.schemas import PipelineOutput
-from src.pipelines.prompts import LABEL_RULES
+from src.pipelines.prompts import LABEL_RULES, model_json_schema
 
 load_dotenv()
+
+
+def correct_orientation(img):
+    try:
+        result = pytesseract.image_to_osd(
+            img,
+            output_type=pytesseract.Output.DICT
+        )
+        rotation = int(result.get("rotate", 0))
+
+        if rotation in (90, 180, 270):
+            return img.rotate(-rotation, expand=True)
+
+    except (pytesseract.TesseractError,
+            pytesseract.TesseractNotFoundError,
+            ValueError, TypeError):
+        pass
+
+    return img
 
 
 class OcrLlmPipeline(Pipeline):
@@ -30,6 +48,7 @@ class OcrLlmPipeline(Pipeline):
             img = ImageOps.exif_transpose(img)
             img = ImageOps.grayscale(img)
             img = ImageOps.autocontrast(img)
+            img = correct_orientation(img)
 
         with ctx.stage("ocr"):
             text = pytesseract.image_to_string(
@@ -73,7 +92,7 @@ class OcrLlmPipeline(Pipeline):
                 config=types.GenerateContentConfig(
                     temperature=0,
                     response_mime_type="application/json",
-                    response_json_schema=PipelineOutput.model_json_schema()
+                    response_json_schema=model_json_schema()
                 )
             )
 
