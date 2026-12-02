@@ -62,13 +62,13 @@
 {"question_id": "off_0011_q2", "image_id": "off_0011", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["fish", "milk", "mustard"], "unit": null}}
 {"question_id": "off_0011_q3", "image_id": "off_0011", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "off_0012_q1", "image_id": "off_0012", "question": "100 gramda ne kadar doymuş yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 21.63, "unit": "g"}}
-{"question_id": "off_0012_q2", "image_id": "off_0012", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "off_0012_q2", "image_id": "off_0012", "question": "Fındık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "off_0012_q3", "image_id": "off_0012", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["milk", "mustard", "sulphites"], "unit": null}}
 {"question_id": "off_0013_q1", "image_id": "off_0013", "question": "100 gramda ne kadar yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 67.10, "unit": "g"}}
 {"question_id": "off_0013_q2", "image_id": "off_0013", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "off_0013_q3", "image_id": "off_0013", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 659, "unit": "kcal"}}
 {"question_id": "off_0014_q1", "image_id": "off_0014", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 0.80, "unit": "g"}}
-{"question_id": "off_0014_q2", "image_id": "off_0014", "question": "Balık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "off_0014_q2", "image_id": "off_0014", "question": "Soya içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "off_0014_q3", "image_id": "off_0014", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["sulphites", "mustard", "milk", "gluten"], "unit": null}}
 {"question_id": "off_0015_q1", "image_id": "off_0015", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 399, "unit": "kcal"}}
 {"question_id": "off_0015_q2", "image_id": "off_0015", "question": "Kereviz içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
@@ -80,7 +80,7 @@
 {"question_id": "off_0017_q2", "image_id": "off_0017", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 10.9, "unit": "g"}}
 {"question_id": "off_0017_q3", "image_id": "off_0017", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "off_0018_q1", "image_id": "off_0018", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 14, "unit": "g"}}
-{"question_id": "off_0018_q2", "image_id": "off_0018", "question": "Soya içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "off_0018_q2", "image_id": "off_0018", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "off_0018_q3", "image_id": "off_0018", "question": "100 gramda ne kadar yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 31, "unit": "g"}}
 {"question_id": "off_0019_q1", "image_id": "off_0019", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 5.0, "unit": "g"}}
 {"question_id": "off_0019_q2", "image_id": "off_0019", "question": "Yumurta içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
@@ -95,7 +95,7 @@
 {"question_id": "off_0022_q2", "image_id": "off_0022", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "off_0022_q3", "image_id": "off_0022", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "off_0023_q1", "image_id": "off_0023", "question": "100 gramda ne kadar yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 20, "unit": "g"}}
-{"question_id": "off_0023_q2", "image_id": "off_0023", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "off_0023_q2", "image_id": "off_0023", "question": "Hardal içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "off_0023_q3", "image_id": "off_0023", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": [], "unit": null}}
 {"question_id": "off_0024_q1", "image_id": "off_0024", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 13.4, "unit": "g"}}
 {"question_id": "off_0024_q2", "image_id": "off_0024", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["milk", "soybeans"], "unit": null}}
@@ -125,14 +125,14 @@
 {"question_id": "off_0032_q2", "image_id": "off_0032", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "off_0032_q3", "image_id": "off_0032", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["sulphites", "tree_nuts"], "unit": null}}
 {"question_id": "tr_0011_q1", "image_id": "tr_0011", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 14, "unit": "g"}}
-{"question_id": "tr_0011_q2", "image_id": "tr_0011", "question": "Acı bakla içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0011_q2", "image_id": "tr_0011", "question": "Yumurta içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0011_q3", "image_id": "tr_0011", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "sesame", "milk"], "unit": null}}
 {"question_id": "tr_0012_q1", "image_id": "tr_0012", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 2.3, "unit": "g"}}
 {"question_id": "tr_0012_q2", "image_id": "tr_0012", "question": "Susam içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0012_q3", "image_id": "tr_0012", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "milk", "sulphites"], "unit": null}}
 {"question_id": "tr_0013_q1", "image_id": "tr_0013", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 25, "unit": "g"}}
 {"question_id": "tr_0013_q2", "image_id": "tr_0013", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "eggs", "milk", "soybeans"], "unit": null}}
-{"question_id": "tr_0013_q3", "image_id": "tr_0013", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0013_q3", "image_id": "tr_0013", "question": "Hardal içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0014_q1", "image_id": "tr_0014", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 122, "unit": "kcal"}}
 {"question_id": "tr_0014_q2", "image_id": "tr_0014", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0014_q3", "image_id": "tr_0014", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
@@ -140,13 +140,13 @@
 {"question_id": "tr_0015_q2", "image_id": "tr_0015", "question": "Kereviz içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0015_q3", "image_id": "tr_0015", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["eggs", "milk"], "unit": null}}
 {"question_id": "tr_0016_q1", "image_id": "tr_0016", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 9.2, "unit": "g"}}
-{"question_id": "tr_0016_q2", "image_id": "tr_0016", "question": "Fındık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0016_q2", "image_id": "tr_0016", "question": "Balık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0016_q3", "image_id": "tr_0016", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "milk"], "unit": null}}
 {"question_id": "tr_0017_q1", "image_id": "tr_0017", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 32, "unit": "g"}}
 {"question_id": "tr_0017_q2", "image_id": "tr_0017", "question": "Susam içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0017_q3", "image_id": "tr_0017", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "eggs", "soybeans", "milk"], "unit": null}}
 {"question_id": "tr_0018_q1", "image_id": "tr_0018", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 9.1, "unit": "g"}}
-{"question_id": "tr_0018_q2", "image_id": "tr_0018", "question": "Yumurta içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0018_q2", "image_id": "tr_0018", "question": "Soya içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0018_q3", "image_id": "tr_0018", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "milk", "sulphites"], "unit": null}}
 {"question_id": "tr_0019_q1", "image_id": "tr_0019", "question": "100 gramda ne kadar doymuş yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 17, "unit": "g"}}
 {"question_id": "tr_0019_q2", "image_id": "tr_0019", "question": "Fındık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
@@ -156,7 +156,7 @@
 {"question_id": "tr_0020_q3", "image_id": "tr_0020", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "tr_0021_q1", "image_id": "tr_0021", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 22.8, "unit": "g"}}
 {"question_id": "tr_0021_q2", "image_id": "tr_0021", "question": "Kereviz içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
-{"question_id": "tr_0021_q3", "image_id": "tr_0021", "question": "Süt içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0021_q3", "image_id": "tr_0021", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0022_q1", "image_id": "tr_0022", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 36, "unit": "g"}}
 {"question_id": "tr_0022_q2", "image_id": "tr_0022", "question": "100 gramda ne kadar yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 22, "unit": "g"}}
 {"question_id": "tr_0022_q3", "image_id": "tr_0022", "question": "Kaç miligram kafein var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
@@ -170,14 +170,14 @@
 {"question_id": "tr_0025_q2", "image_id": "tr_0025", "question": "Soya içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0025_q3", "image_id": "tr_0025", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 7.6, "unit": "g"}}
 {"question_id": "tr_0026_q1", "image_id": "tr_0026", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 19, "unit": "g"}}
-{"question_id": "tr_0026_q2", "image_id": "tr_0026", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0026_q2", "image_id": "tr_0026", "question": "Soya içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0026_q3", "image_id": "tr_0026", "question": "100 gramda ne kadar doymuş yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 14, "unit": "g"}}
 {"question_id": "tr_0027_q1", "image_id": "tr_0027", "question": "100 gramda ne kadar karbonhidrat var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 72, "unit": "g"}}
 {"question_id": "tr_0027_q2", "image_id": "tr_0027", "question": "Süt içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0027_q3", "image_id": "tr_0027", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "sulphites"], "unit": null}}
 {"question_id": "tr_0028_q1", "image_id": "tr_0028", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 37, "unit": "g"}}
 {"question_id": "tr_0028_q2", "image_id": "tr_0028", "question": "Yumurta içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
-{"question_id": "tr_0028_q3", "image_id": "tr_0028", "question": "Susam içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0028_q3", "image_id": "tr_0028", "question": "Hardal içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0029_q1", "image_id": "tr_0029", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 28, "unit": "g"}}
 {"question_id": "tr_0029_q2", "image_id": "tr_0029", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["mustard", "celery"], "unit": null}}
 {"question_id": "tr_0029_q3", "image_id": "tr_0029", "question": "Kaç miligram kafein var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
@@ -185,7 +185,7 @@
 {"question_id": "tr_0030_q2", "image_id": "tr_0030", "question": "Susam içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0030_q3", "image_id": "tr_0030", "question": "Ceviz içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
 {"question_id": "tr_0031_q1", "image_id": "tr_0031", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 249, "unit": "kcal"}}
-{"question_id": "tr_0031_q2", "image_id": "tr_0031", "question": "Yumurta içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0031_q2", "image_id": "tr_0031", "question": "Susam içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0031_q3", "image_id": "tr_0031", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten"], "unit": null}}
 {"question_id": "tr_0032_q1", "image_id": "tr_0032", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 0.60, "unit": "g"}}
 {"question_id": "tr_0032_q2", "image_id": "tr_0032", "question": "Süt içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
@@ -201,7 +201,7 @@
 {"question_id": "tr_0035_q3", "image_id": "tr_0035", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": [], "unit": null}}
 {"question_id": "tr_0036_q1", "image_id": "tr_0036", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 2.3, "unit": "g"}}
 {"question_id": "tr_0036_q2", "image_id": "tr_0036", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
-{"question_id": "tr_0036_q3", "image_id": "tr_0036", "question": "Kereviz içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0036_q3", "image_id": "tr_0036", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0037_q1", "image_id": "tr_0037", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 12, "unit": "g"}}
 {"question_id": "tr_0037_q2", "image_id": "tr_0037", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "sesame", "milk", "soybeans"], "unit": null}}
 {"question_id": "tr_0037_q3", "image_id": "tr_0037", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
@@ -210,7 +210,7 @@
 {"question_id": "tr_0038_q3", "image_id": "tr_0038", "question": "100 gramda ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "tr_0039_q1", "image_id": "tr_0039", "question": "100 gramda ne kadar şeker var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 16.7, "unit": "g"}}
 {"question_id": "tr_0039_q2", "image_id": "tr_0039", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
-{"question_id": "tr_0039_q3", "image_id": "tr_0039", "question": "Sülfit içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0039_q3", "image_id": "tr_0039", "question": "Süt içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0040_q1", "image_id": "tr_0040", "question": "100 mililitrede ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 3, "unit": "g"}}
 {"question_id": "tr_0040_q2", "image_id": "tr_0040", "question": "100 mililitrede ne kadar doymuş yağ var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 1.9, "unit": "g"}}
 {"question_id": "tr_0040_q3", "image_id": "tr_0040", "question": "100 mililitrede ne kadar lif var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
@@ -228,7 +228,7 @@
 {"question_id": "tr_0044_q3", "image_id": "tr_0044", "question": "100 gramda kaç kalori var?", "language": "tr", "category": "unanswerable", "expected": {"answer_type": "not_on_label", "value": null, "unit": null}}
 {"question_id": "tr_0045_q1", "image_id": "tr_0045", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 1.21, "unit": "g"}}
 {"question_id": "tr_0045_q2", "image_id": "tr_0045", "question": "Hangi alerjenleri içeriyor?", "language": "tr", "category": "allergen", "expected": {"answer_type": "list", "value": ["gluten", "eggs", "milk", "tree_nuts", "soybeans"], "unit": null}}
-{"question_id": "tr_0045_q3", "image_id": "tr_0045", "question": "Yer fıstığı içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
+{"question_id": "tr_0045_q3", "image_id": "tr_0045", "question": "Balık içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": false, "unit": null}}
 {"question_id": "tr_0046_q1", "image_id": "tr_0046", "question": "100 gramda ne kadar protein var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 11.2, "unit": "g"}}
 {"question_id": "tr_0046_q2", "image_id": "tr_0046", "question": "100 gramda ne kadar tuz var?", "language": "tr", "category": "nutrition", "expected": {"answer_type": "number", "value": 0.0, "unit": "g"}}
 {"question_id": "tr_0046_q3", "image_id": "tr_0046", "question": "Gluten içeriyor mu?", "language": "tr", "category": "allergen", "expected": {"answer_type": "boolean", "value": true, "unit": null}}
