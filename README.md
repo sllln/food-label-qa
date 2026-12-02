@@ -18,6 +18,54 @@ pip install -r requirements.txt
 cp .env.example .env               # then fill in API keys
 ```
 
+### Tesseract OCR installation
+
+Tesseract must be installed separately from the Python packages.
+
+#### Windows
+
+1. Download the Windows installer from:
+   https://github.com/UB-Mannheim/tesseract/wiki
+2. Install Tesseract with Turkish and English language data.
+3. Add `C:\Program Files\Tesseract-OCR` to the system PATH.
+4. Restart the terminal.
+
+If Tesseract is not found, configure its executable path:
+
+```python
+pytesseract.pytesseract.tesseract_cmd = (
+    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+)
+```
+
+If Turkish language data is missing, download `tur.traineddata`
+from https://github.com/tesseract-ocr/tessdata and place it
+in the Tesseract `tessdata` directory.
+
+#### macOS
+
+```bash
+brew install tesseract tesseract-lang
+```
+
+#### Ubuntu / Debian
+
+```bash
+sudo apt install tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng
+```
+
+#### Verify installation
+
+```bash
+tesseract --version
+tesseract --list-langs
+```
+
+Both `tur` and `eng` must appear in the language list.
+
+Set `LLM_API_KEY` in your local `.env` file before
+running the OCR + LLM pipeline.
+
 ## Run
 
 ```bash
@@ -44,8 +92,8 @@ src/
   pipelines/
     base.py           Pipeline base class: timing, cost, JSON validation
     mock.py           fake answers for UI development (not a result!)
-    ocr_llm.py        method 1 (TODO)
-    vlm.py            method 2 (TODO)
+    ocr_llm.py        method 1 (implemented)
+    vlm.py            method 2 (Gemini reads the photo directly)
   utils/              metrics (latency, tokens, cost), JSON parsing, image checks
 config/pricing.json   model prices (USD / 1M tokens) with source and date
 data/                 test set – see data/README.md

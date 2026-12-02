@@ -107,8 +107,8 @@ def method_name(name: str) -> str:
 
 
 def fmt_number(x: float) -> str:
-    """500.0 -> '500', 0.5 -> '0,5' (Turkish decimal comma)."""
-    return f"{x:g}".replace(".", ",")
+    """500.0 -> '500', 0.5 -> '0.5' (decimal point, same as the data and the report)."""
+    return f"{x:g}"
 
 
 def fmt_ms(ms: float) -> str:
@@ -116,7 +116,7 @@ def fmt_ms(ms: float) -> str:
         return "<1 ms"
     if ms < 1000:
         return f"{ms:.0f} ms"
-    return f"{ms / 1000:.1f} sn".replace(".", ",")
+    return f"{ms / 1000:.1f} sn"
 
 
 def fmt_cost(cost: float | None) -> str:
@@ -227,7 +227,7 @@ def show_extraction(extraction: dict) -> None:
         for key, label in NUTRITION_NAMES.items()
     ]
     st.table(pd.DataFrame(rows).set_index("Besin öğesi"))
-    st.caption("— : bu bilgi etikette yok")
+    st.caption("— : etikette yok ya da fotoğrafta okunamadı")
 
     st.markdown("**Alerjenler**")
     contains = extraction.get("allergens") or []
