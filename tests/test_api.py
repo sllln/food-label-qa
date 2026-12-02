@@ -37,7 +37,9 @@ def test_query_mock(client):
     assert main.LOG_FILE.exists()
 
 
-def test_query_errors(client):
+def test_query_errors(client, monkeypatch):
+    from src.pipelines.vlm import VlmPipeline
+    monkeypatch.setattr(VlmPipeline, "ready", False)
     assert client.post("/query", files={"image": _png()},
                        data={"question": "x", "method": "nope"}).status_code == 404
     assert client.post("/query", files={"image": _png()},
@@ -48,6 +50,8 @@ def test_query_errors(client):
 
 def test_compare_without_real_methods(client, monkeypatch):
     from src.pipelines.ocr_llm import OcrLlmPipeline
+    from src.pipelines.vlm import VlmPipeline
     monkeypatch.setattr(OcrLlmPipeline, "ready", False)
+    monkeypatch.setattr(VlmPipeline, "ready", False)
     r = client.post("/compare", files={"image": _png()}, data={"question": "x"})
     assert r.status_code == 501

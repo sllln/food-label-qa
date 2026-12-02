@@ -93,7 +93,7 @@ src/
     base.py           Pipeline base class: timing, cost, JSON validation
     mock.py           fake answers for UI development (not a result!)
     ocr_llm.py        method 1 (implemented)
-    vlm.py            method 2 (TODO)
+    vlm.py            method 2 (Gemini reads the photo directly)
   utils/              metrics (latency, tokens, cost), JSON parsing, image checks
 config/pricing.json   model prices (USD / 1M tokens) with source and date
 data/                 test set – see data/README.md
