@@ -46,7 +46,9 @@ MIN_PARTICIPANTS = 3
 
 RESULTS = ROOT / "results"
 ITEMS_PATH = RESULTS / "human_baseline_items.json"
-ANSWERS_PATH = RESULTS / "human_baseline.csv"
+# One answers file per participant (answers_<code>.csv), so answers collected on different
+# computers can be committed side by side without merge conflicts.
+ANSWERS_DIR = RESULTS / "human_baseline"
 OVERRIDES_PATH = RESULTS / "human_baseline_overrides.csv"
 
 ANSWER_COLUMNS = ["participant", "session_started", "order", "question_id", "image_id", "practice",
@@ -112,8 +114,15 @@ def participant_order(items: dict, participant: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def append_answer(row: dict, path: Path = ANSWERS_PATH) -> None:
-    """Write one answer at once, so a crash loses nothing."""
+def answers_file(participant: str, answers_dir: Path = ANSWERS_DIR) -> Path:
+    safe = re.sub(r"[^A-Za-z0-9_-]", "_", participant)
+    return answers_dir / f"answers_{safe}.csv"
+
+
+def append_answer(row: dict, path: Optional[Path] = None) -> None:
+    """Write one answer at once, so a crash loses nothing.
+    Default file: results/human_baseline/answers_<participant>.csv."""
+    path = path or answers_file(str(row["participant"]))
     new = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8", newline="") as f:
@@ -123,14 +132,19 @@ def append_answer(row: dict, path: Path = ANSWERS_PATH) -> None:
         w.writerow({k: row.get(k) for k in ANSWER_COLUMNS})
 
 
-def load_answers(path: Path = ANSWERS_PATH) -> list[dict]:
+def load_answers(path: Path = ANSWERS_DIR) -> list[dict]:
+    """Read one answers CSV, or every answers_*.csv in a folder."""
     if not path.exists():
         return []
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+    files = sorted(path.glob("answers_*.csv")) if path.is_dir() else [path]
+    rows: list[dict] = []
+    for p in files:
+        with p.open(encoding="utf-8", newline="") as f:
+            rows += list(csv.DictReader(f))
+    return rows
 
 
-def participants_done(path: Path = ANSWERS_PATH) -> set[str]:
+def participants_done(path: Path = ANSWERS_DIR) -> set[str]:
     return {r["participant"] for r in load_answers(path)}
 
 
@@ -414,7 +428,7 @@ def gain_markdown(g: dict) -> str:
 
 
 def make_gain_report(raw_path: Path, data_dir: Path = DEFAULT_DATA, items_path: Path = ITEMS_PATH,
-                     answers_path: Path = ANSWERS_PATH, overrides_path: Path = OVERRIDES_PATH,
+                     answers_path: Path = ANSWERS_DIR, overrides_path: Path = OVERRIDES_PATH,
                      out_dir: Optional[Path] = None) -> Path:
     items = json.loads(items_path.read_text(encoding="utf-8"))
     qs = {q["question_id"]: q for q in load_jsonl(data_dir / "questions.jsonl")}

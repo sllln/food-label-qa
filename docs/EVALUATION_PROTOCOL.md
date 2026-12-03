@@ -187,7 +187,7 @@ sürdüğünü ve ne kadar doğru olduğunu ölçmek, sonra bunu sistemle karş�
 | Ortam | Görsel ekranda, sisteme verilen dosyanın aynısıyla gösterilir (ürünün kendisi verilmez). Her katılımcıya sorular farklı ve rastgele bir sırayla sorulur. |
 | Süre | Görsel ve soru ekrana geldiğinde başlar, katılımcı cevabını gönderdiğinde biter. Elle kronometreyle değil, cevaplama ekranıyla (`streamlit run src/eval/human_baseline_app.py`) ölçülür. İlk soru deneme sorusudur ve sayılmaz. |
 | Cevap | Serbest metin olarak kaydedilir, sonra sistemle aynı biçime çevrilip 2. bölümdeki kurallarla puanlanır. `?` her zaman "etikette yok" demektir. Çevirici (parser) serbest metni yanlış okuyabilir. Bu yüzden her yanlış insan cevabı elle kontrol edilir. Metin beklenen cevabı açıkça söylüyorsa (ör. "etikette görünmüyor") `results/human_baseline_overrides.csv` dosyasına düzeltme yazılır. Bu düzeltme yalnızca okuma hatasını giderir, cevabın içeriğini değiştirmez. |
-| Kayıt | `results/human_baseline.csv`: katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). |
+| Kayıt | `results/human_baseline/answers_<kod>.csv` (her katılımcı ayrı dosya; farklı bilgisayarlarda toplanan cevaplar çakışmadan repoya eklenir): katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). Kodlar: Selin'in katılımcıları S1, S2…, Kemal'inkiler K1, K2…. |
 
 **Hesaplanacak kazançlar:**
 - `soru başına kazanılan süre = ortalama insan süresi − ortalama sistem süresi (total_ms)`.
