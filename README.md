@@ -27,16 +27,14 @@ Tesseract must be installed separately from the Python packages.
 1. Download the Windows installer from:
    https://github.com/UB-Mannheim/tesseract/wiki
 2. Install Tesseract with Turkish and English language data.
-3. Add `C:\Program Files\Tesseract-OCR` to the system PATH.
-4. Restart the terminal.
+3. Add `C:\Program Files\Tesseract-OCR` to the PATH
+   (Start → "Edit environment variables for your account" → `Path` → Edit → New).
+4. Close **all** terminals and VS Code windows completely, then open them again.
+   A terminal that was already open does not see the new PATH.
 
-If Tesseract is not found, configure its executable path:
-
-```python
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
-```
+If `tesseract --version` still says "not recognized", the PATH entry is missing
+or points to the wrong folder: check that `tesseract.exe` is inside the folder
+you added, and repeat step 4.
 
 If Turkish language data is missing, download `tur.traineddata`
 from https://github.com/tesseract-ocr/tessdata and place it
