@@ -110,9 +110,11 @@ percentage points but increased missed allergens by 2.
 One API connection error occurred during the PSM 11
 evaluation, which limits direct comparison.
 
-Although PSM 11 improved overall accuracy, the
-increase in missed allergens requires team review
-before final configuration selection.
+Decision (December 3, 2026): the default Tesseract mode is kept.
+Missed allergens are the most safety-relevant error in this project,
+and PSM 11 increased them from 10 to 12. The overall accuracy gain
+(+1.7 points, one question out of 60) is within the variation seen
+between repeated runs of the same configuration.
 
 All 91 unit tests passed. The test split, VLM and
 evaluation pipeline were not modified.
