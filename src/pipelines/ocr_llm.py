@@ -52,7 +52,7 @@ class OcrLlmPipeline(Pipeline):
 
         with ctx.stage("ocr"):
             text = pytesseract.image_to_string(
-                img, lang="tur+eng", config="--psm 11"
+                img, lang="tur+eng"
             )
             text = "\n".join(
                 line.strip()
