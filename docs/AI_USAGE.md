@@ -45,4 +45,5 @@ Rules from the project brief:
 | 2026-12-02 | Claude | Guided the Tesseract install, API key setup and the first end-to-end run with both methods | Setup, README check | Selin (Leader) | Run on Selin's computer: tesseract --list-langs shows tur; app answered with both methods |
 | 2026-12-03 | Claude | Picked 10 random test images (fixed seed) for an independent second check and prepared the check sheet | Test-set quality check | Selin (Leader) | Every value compared with the photo by Selin: 110/110 fields and 30/30 answers matched |
 | 2026-12-03 | Claude | Wrote the fix that reports an empty model response clearly, with a test | `src/utils/json_parsing.py`, `tests/test_pipelines.py` | Selin (Leader) | pytest passed on Selin's computer |
-
+| 2026-12-03 | Claude | Drafted the English architecture diagram (v2): application diagram and evaluation diagram in Mermaid, with model name, provider, precision and where each part runs | Report heading 4, slides | Selin (Leader) | Both diagrams rendered on mermaid.live and every box and arrow compared with the code by Selin |
+| 2026-12-03 | Claude | Rewrote the Windows Tesseract PATH steps in the README (restart all terminals and VS Code; what to check if still not found) | `README.md` | Selin (Leader) | Steps match what fixed the "not recognized" error on Selin's and Batuhan's computers |
