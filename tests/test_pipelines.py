@@ -82,3 +82,11 @@ def test_unknown_price_gives_null_cost():
     assert call_cost_usd("unknown-model", 10, 10, prices={}) is None
     r = _RawJsonPipeline("{}").run(png_bytes(), "image/png", "q", prices={})
     assert r.metrics.cost_usd is None
+
+
+
+def test_empty_model_output_is_reported_clearly():
+    for raw in (None, "", "   "):
+        r = _RawJsonPipeline(raw).run(png_bytes(), "image/png", "q", prices=PRICES)
+        assert not r.ok
+        assert "empty model response" in r.error

@@ -33,7 +33,9 @@ def _extract_json_object(text: str) -> str:
     return s[start : end + 1]
 
 
-def parse_pipeline_output(raw: str) -> PipelineOutput:
+def parse_pipeline_output(raw: str | None) -> PipelineOutput:
+    if raw is None or not raw.strip():
+        raise PipelineOutputError("empty model response (the model returned no text)", raw or "")
     try:
         data = json.loads(_extract_json_object(raw))
     except (ValueError, json.JSONDecodeError) as e:
