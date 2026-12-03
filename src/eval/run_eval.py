@@ -94,14 +94,19 @@ def check_inputs(methods: list[str], qs: list[dict], gts: dict, data_dir: Path) 
         sys.exit("unusable images (tell the data engineer):\n  " + "\n  ".join(bad))
 
 
-def call_with_retries(fn: Callable[[], dict], sleep: Callable[[float], None] = time.sleep) -> tuple[dict, int]:
-    """Call `fn` (returns a QueryResponse dict); retry transient errors with backoff."""
+def call_with_retries(fn: Callable[[], dict], sleep: Callable[[float], None] = time.sleep,
+                      errors: Optional[list] = None) -> tuple[dict, int]:
+    """Call `fn` (returns a QueryResponse dict); retry transient errors with backoff.
+    The error of every retried attempt is appended to `errors`, so the report can say
+    how many retries there were and why (§5.4)."""
     attempt = 0
     while True:
         attempt += 1
         resp = fn()
         if resp.get("ok") or not is_transient(resp.get("error")) or attempt > MAX_RETRIES:
             return resp, attempt
+        if errors is not None:
+            errors.append((resp.get("error") or "")[:300])
         sleep(2 ** attempt)  # 2, 4, 8 s
 
 
@@ -165,14 +170,16 @@ def run(methods: list[str], split: str, data_dir: Path = DEFAULT_DATA, out_dir: 
                     images[q["image_id"]] = (data_dir / gt["file"]).read_bytes()
                 image = images[q["image_id"]]
                 started = datetime.now(timezone.utc).isoformat()
+                retry_errors: list[str] = []
                 resp, attempts = call_with_retries(
                     lambda: answer_question(image, q["question"], method,
                                             request_id=f"{run_id}:{q['question_id']}:{method}"
                                             ).model_dump(mode="json"),
-                    sleep=sleep,
+                    sleep=sleep, errors=retry_errors,
                 )
                 row = {"run_id": run_id, "question_id": q["question_id"], "image_id": q["image_id"],
-                       "method": method, "started_at": started, "attempts": attempts, "response": resp}
+                       "method": method, "started_at": started, "attempts": attempts,
+                       "retry_errors": retry_errors, "response": resp}
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
                 out.flush()  # a crash must not lose finished calls
                 done.add((q["question_id"], method))
