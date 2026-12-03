@@ -150,7 +150,10 @@ geçersiz JSON, şema uyuşmazlığı, API/ağ hatası.
    `git` commit numarası, test seti dosyalarının özeti (hash) ve bilgisayar/ağ bilgisi.
 3. **Nihai ölçüm**, test seti ve pipeline'lar dondurulduktan sonra **bir kez** yapılır.
 4. **Tekrar deneme kuralı:**
-   - Geçici hatalar (rate limit, 5xx, zaman aşımı) en fazla 3 kez denenir. Kaç tekrar yapıldığı raporlanır.
+   - Geçici hatalar (rate limit, 5xx, zaman aşımı) en fazla 3 kez denenir. Her tekrarın hata
+     mesajı ham kayda yazılır (`retry_errors`). Rapor her yöntem için kaç çağrının tekrar
+     denendiğini, toplam tekrar sayısını, sebeplerini ve tüm denemelere rağmen başarısız kalan
+     çağrıları gösterir (`summary.md` §3). Tekrar edilen çağrının süresi son denemeden alınır.
    - Geçersiz JSON veya şema hatası tekrar **denenmez**, hata olarak sayılır.
 5. Modeller `temperature 0` ile çalışır ve her soru bir kez sorulur. Modellerin tamamen
    deterministik olmadığı Limitations bölümünde belirtilir.

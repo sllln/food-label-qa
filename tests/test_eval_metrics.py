@@ -276,3 +276,23 @@ def test_extraction_consistency_counts_images_whose_answers_disagree():
     ]
     c = extraction_consistency(rows)
     assert c == {"n_images": 2, "inconsistent": 1, "image_ids": ["b"]}
+
+
+def test_retry_errors_are_recorded_and_summarised():
+    from src.eval.report import retry_summary
+
+    answers = iter([{"ok": False, "error": "429 RESOURCE_EXHAUSTED"},
+                    {"ok": False, "error": "503 UNAVAILABLE: overloaded"},
+                    {"ok": True, "error": None}])
+    errors: list[str] = []
+    r, n = call_with_retries(lambda: next(answers), sleep=lambda s: None, errors=errors)
+    assert r["ok"] and n == 3 and len(errors) == 2
+
+    rows = [
+        {"attempts": 3, "retry_errors": errors, "response": r},
+        {"attempts": 4, "retry_errors": ["timed out"] * 3, "response": {"ok": False}},
+        {"attempts": 1, "retry_errors": [], "response": {"ok": True}},
+    ]
+    s = retry_summary(rows)
+    assert (s["calls"], s["calls_retried"], s["retries"], s["failed_after_retries"]) == (3, 2, 5, 1)
+    assert s["reasons"] == {"timeout": 3, "429 rate limit / quota": 1, "503 unavailable / overloaded": 1}
