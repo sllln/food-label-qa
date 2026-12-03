@@ -1,0 +1,28 @@
+participant,question_id,correct,note
+K1,off_0017_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,off_0016_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,off_0018_q2,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,off_0015_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,tr_0015_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,tr_0015_q2,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,tr_0031_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,tr_0041_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K1,off_0018_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,tr_0041_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,tr_0016_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,tr_0015_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,off_0015_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,tr_0031_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,off_0015_q2,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,off_0016_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,tr_0015_q2,false,checked: parser read the answer correctly; the answer itself is wrong
+K2,off_0016_q2,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0041_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0025_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0019_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0015_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0031_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,tr_0025_q1,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,off_0016_q3,false,checked: parser read the answer correctly; the answer itself is wrong
+S1,off_0017_q3,false,"checked: 'yok' to 'how much fibre' is unclear (none listed, or 0 g); not a clear 'not on label', so kept wrong (§6)"
+S1,tr_0016_q3,false,checked: parser read the answer correctly; the answer itself is wrong
