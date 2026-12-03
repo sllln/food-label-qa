@@ -4,7 +4,7 @@
 
 One participant per browser session. The timer for a question starts when its
 image and question are shown and stops when the answer is sent. Every answer is
-written to results/human_baseline.csv at once.
+written at once to results/human_baseline/answers_<code>.csv.
 """
 
 from __future__ import annotations

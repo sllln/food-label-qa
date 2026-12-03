@@ -133,3 +133,13 @@ def test_gain_report_end_to_end(tmp_path):
     assert any("MOCK" in w for w in g["warnings"]) and any("participant" in w for w in g["warnings"])
     assert g["human"]["by_language"]["tr"]["accuracy"]["n"] == 2
     assert "Time saved per question" in (out / "gain.md").read_text(encoding="utf-8")
+
+
+def test_each_participant_writes_own_file_and_scoring_reads_all(tmp_path):
+    for p in ("S1", "K1"):
+        H.append_answer({"participant": p, "question_id": "q", "image_id": "x", "practice": False,
+                         "skipped": False, "answer_text": "1 g", "ms": 1000},
+                        H.answers_file(p, tmp_path))
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["answers_K1.csv", "answers_S1.csv"]
+    assert H.participants_done(tmp_path) == {"S1", "K1"}
+    assert len(H.load_answers(tmp_path / "answers_S1.csv")) == 1
