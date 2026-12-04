@@ -1,0 +1,88 @@
+participant,question_id,image_id,category,label_language,question,expected,answer_text,parsed_type,parsed_value,parsed_ok,correct,hallucinated,reason,ms,check
+K1,off_0016_q2,off_0016,allergen,it,Gluten içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,16057.0,False
+K1,tr_0015_q1,tr_0015,nutrition,tr,100 gramda ne kadar yağ var?,33,33,number,33.0,True,True,False,ok,8508.0,False
+K1,off_0017_q1,off_0017,nutrition,fr,100 gramda kaç kalori var?,72,72,number,72.0,True,True,False,ok,21721.0,False
+K1,tr_0019_q2,tr_0019,allergen,tr,Fındık içeriyor mu?,true,evet,boolean,true,True,True,False,ok,4317.0,False
+K1,off_0017_q3,off_0017,unanswerable,fr,100 gramda ne kadar lif var?,null,"1,8 gr",text,"""1,8 gr""",True,False,True,manual override (parser fix),18967.0,False
+K1,off_0016_q3,off_0016,allergen,it,Hangi alerjenleri içeriyor?,[],?,not_on_label,null,True,False,False,manual override (parser fix),10971.0,False
+K1,tr_0016_q1,tr_0016,nutrition,tr,100 gramda ne kadar tuz var?,9.2,"9,2 g",number,9.2,True,True,False,ok,10936.0,False
+K1,tr_0019_q3,tr_0019,allergen,tr,Soya içeriyor mu?,true,evet,boolean,true,True,True,False,ok,3875.0,False
+K1,off_0018_q2,off_0018,allergen,fr,Gluten içeriyor mu?,false,evet,boolean,true,True,False,False,manual override (parser fix),9128.0,False
+K1,tr_0025_q3,tr_0025,nutrition,tr,100 gramda ne kadar protein var?,7.6,"7,6 g",number,7.6,True,True,False,ok,18134.0,False
+K1,off_0015_q2,off_0015,allergen,fr,Kereviz içeriyor mu?,true,evet,boolean,true,True,True,False,ok,7794.0,False
+K1,off_0015_q1,off_0015,nutrition,fr,100 gramda kaç kalori var?,399,399,number,399.0,True,True,False,ok,4887.0,False
+K1,tr_0025_q1,tr_0025,nutrition,tr,100 gramda ne kadar şeker var?,50,50,number,50.0,True,True,False,ok,15584.0,False
+K1,off_0015_q3,off_0015,allergen,fr,Hangi alerjenleri içeriyor?,"[""fish"", ""eggs"", ""gluten"", ""soybeans"", ""crustaceans"", ""mustard"", ""molluscs"", ""milk""]",?,not_on_label,null,True,False,False,manual override (parser fix),3678.0,False
+K1,tr_0025_q2,tr_0025,allergen,tr,Soya içeriyor mu?,true,evet,boolean,true,True,True,False,ok,2662.0,False
+K1,tr_0015_q3,tr_0015,allergen,tr,Hangi alerjenleri içeriyor?,"[""eggs"", ""milk""]",?,not_on_label,null,True,False,False,manual override (parser fix),33261.0,False
+K1,off_0016_q1,off_0016,nutrition,it,100 gramda ne kadar lif var?,5.3,"5,3 g",number,5.3,True,True,False,ok,7878.0,False
+K1,tr_0031_q1,tr_0031,nutrition,tr,100 gramda kaç kalori var?,249,249,number,249.0,True,True,False,ok,12070.0,False
+K1,tr_0016_q2,tr_0016,allergen,tr,Balık içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,8404.0,False
+K1,tr_0019_q1,tr_0019,nutrition,tr,100 gramda ne kadar doymuş yağ var?,17,17,number,17.0,True,True,False,ok,11290.0,False
+K1,tr_0015_q2,tr_0015,allergen,tr,Kereviz içeriyor mu?,true,hayır,boolean,false,True,False,False,manual override (parser fix),4068.0,False
+K1,tr_0041_q1,tr_0041,nutrition,tr,100 gramda ne kadar protein var?,14.6,"14,6 g",number,14.6,True,True,False,ok,7598.0,False
+K1,off_0017_q2,off_0017,nutrition,fr,100 gramda ne kadar şeker var?,10.9,"10,9 g",number,10.9,True,True,False,ok,11243.0,False
+K1,tr_0031_q3,tr_0031,allergen,tr,Hangi alerjenleri içeriyor?,"[""gluten""]",?,not_on_label,null,True,False,False,manual override (parser fix),2914.0,False
+K1,tr_0031_q2,tr_0031,allergen,tr,Susam içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,7536.0,False
+K1,tr_0041_q3,tr_0041,allergen,tr,Badem içeriyor mu?,true,hayır,boolean,false,True,False,False,manual override (parser fix),12897.0,False
+K1,tr_0041_q2,tr_0041,nutrition,tr,100 gramda ne kadar şeker var?,41.0,41,number,41.0,True,True,False,ok,7659.0,False
+K1,off_0018_q3,off_0018,nutrition,fr,100 gramda ne kadar yağ var?,31,"1,6 g",number,1.6,True,False,False,manual override (parser fix),5832.0,False
+K1,off_0018_q1,off_0018,nutrition,fr,100 gramda ne kadar protein var?,14,14,number,14.0,True,True,False,ok,4301.0,False
+K2,tr_0015_q1,tr_0015,nutrition,tr,100 gramda ne kadar yağ var?,33,33 g,number,33.0,True,True,False,ok,8307.0,False
+K2,tr_0041_q3,tr_0041,allergen,tr,Badem içeriyor mu?,true,yok,boolean,false,True,False,False,manual override (parser fix),14054.0,False
+K2,off_0017_q2,off_0017,nutrition,fr,100 gramda ne kadar şeker var?,10.9,"10,9 g",number,10.9,True,True,False,ok,22303.0,False
+K2,tr_0025_q3,tr_0025,nutrition,tr,100 gramda ne kadar protein var?,7.6,"7,6 g",number,7.6,True,True,False,ok,10844.0,False
+K2,off_0018_q2,off_0018,allergen,fr,Gluten içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,5970.0,False
+K2,off_0017_q3,off_0017,unanswerable,fr,100 gramda ne kadar lif var?,null,?,not_on_label,null,True,True,False,ok,23052.0,False
+K2,tr_0019_q3,tr_0019,allergen,tr,Soya içeriyor mu?,true,evet,boolean,true,True,True,False,ok,2935.0,False
+K2,tr_0041_q1,tr_0041,nutrition,tr,100 gramda ne kadar protein var?,14.6,"14,6 g",number,14.6,True,True,False,ok,5710.0,False
+K2,tr_0019_q1,tr_0019,nutrition,tr,100 gramda ne kadar doymuş yağ var?,17,17 g,number,17.0,True,True,False,ok,7130.0,False
+K2,tr_0016_q3,tr_0016,allergen,tr,Hangi alerjenleri içeriyor?,"[""gluten"", ""milk""]",?,not_on_label,null,True,False,False,manual override (parser fix),15254.0,False
+K2,tr_0031_q2,tr_0031,allergen,tr,Susam içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,6272.0,False
+K2,tr_0016_q1,tr_0016,nutrition,tr,100 gramda ne kadar tuz var?,9.2,"9,2 g",number,9.2,True,True,False,ok,9144.0,False
+K2,tr_0025_q2,tr_0025,allergen,tr,Soya içeriyor mu?,true,evet,boolean,true,True,True,False,ok,3891.0,False
+K2,tr_0015_q3,tr_0015,allergen,tr,Hangi alerjenleri içeriyor?,"[""eggs"", ""milk""]",?,not_on_label,null,True,False,False,manual override (parser fix),2942.0,False
+K2,off_0015_q3,off_0015,allergen,fr,Hangi alerjenleri içeriyor?,"[""fish"", ""eggs"", ""gluten"", ""soybeans"", ""crustaceans"", ""mustard"", ""molluscs"", ""milk""]",?,not_on_label,null,True,False,False,manual override (parser fix),2485.0,False
+K2,off_0018_q3,off_0018,nutrition,fr,100 gramda ne kadar yağ var?,31,31 g,number,31.0,True,True,False,ok,13774.0,False
+K2,off_0015_q1,off_0015,nutrition,fr,100 gramda kaç kalori var?,399,399,number,399.0,True,True,False,ok,4750.0,False
+K2,tr_0031_q3,tr_0031,allergen,tr,Hangi alerjenleri içeriyor?,"[""gluten""]",?,not_on_label,null,True,False,False,manual override (parser fix),5337.0,False
+K2,tr_0019_q2,tr_0019,allergen,tr,Fındık içeriyor mu?,true,evet,boolean,true,True,True,False,ok,5060.0,False
+K2,off_0015_q2,off_0015,allergen,fr,Kereviz içeriyor mu?,true,?,not_on_label,null,True,False,False,manual override (parser fix),3425.0,False
+K2,off_0017_q1,off_0017,nutrition,fr,100 gramda kaç kalori var?,72,72,number,72.0,True,True,False,ok,4578.0,False
+K2,off_0016_q3,off_0016,allergen,it,Hangi alerjenleri içeriyor?,[],?,not_on_label,null,True,False,False,manual override (parser fix),2869.0,False
+K2,tr_0016_q2,tr_0016,allergen,tr,Balık içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,3098.0,False
+K2,tr_0031_q1,tr_0031,nutrition,tr,100 gramda kaç kalori var?,249,249,number,249.0,True,True,False,ok,6146.0,False
+K2,tr_0015_q2,tr_0015,allergen,tr,Kereviz içeriyor mu?,true,hayır,boolean,false,True,False,False,manual override (parser fix),5214.0,False
+K2,off_0016_q2,off_0016,allergen,it,Gluten içeriyor mu?,false,evet,boolean,true,True,False,False,manual override (parser fix),1951.0,False
+K2,off_0016_q1,off_0016,nutrition,it,100 gramda ne kadar lif var?,5.3,"5,3 g",number,5.3,True,True,False,ok,5654.0,False
+K2,off_0018_q1,off_0018,nutrition,fr,100 gramda ne kadar protein var?,14,14 g,number,14.0,True,True,False,ok,6025.0,False
+K2,tr_0041_q2,tr_0041,nutrition,tr,100 gramda ne kadar şeker var?,41.0,41 g,number,41.0,True,True,False,ok,6601.0,False
+K2,tr_0025_q1,tr_0025,nutrition,tr,100 gramda ne kadar şeker var?,50,50 g,number,50.0,True,True,False,ok,15708.0,False
+S1,off_0017_q1,off_0017,nutrition,fr,100 gramda kaç kalori var?,72,72,number,72.0,True,True,False,ok,9608.0,False
+S1,tr_0015_q1,tr_0015,nutrition,tr,100 gramda ne kadar yağ var?,33,33,number,33.0,True,True,False,ok,12064.0,False
+S1,off_0017_q2,off_0017,nutrition,fr,100 gramda ne kadar şeker var?,10.9,"10,9",number,10.9,True,True,False,ok,16878.0,False
+S1,off_0018_q2,off_0018,allergen,fr,Gluten içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,12606.0,False
+S1,tr_0041_q3,tr_0041,allergen,tr,Badem içeriyor mu?,true,hayır,boolean,false,True,False,False,manual override (parser fix),36333.0,False
+S1,tr_0025_q3,tr_0025,nutrition,tr,100 gramda ne kadar protein var?,7.6,"1,5",number,1.5,True,False,False,manual override (parser fix),11091.0,False
+S1,tr_0019_q1,tr_0019,nutrition,tr,100 gramda ne kadar doymuş yağ var?,17,17,number,17.0,True,True,False,ok,10836.0,False
+S1,tr_0019_q3,tr_0019,allergen,tr,Soya içeriyor mu?,true,hayır,boolean,false,True,False,False,manual override (parser fix),11918.0,False
+S1,off_0016_q2,off_0016,allergen,it,Gluten içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,15758.0,False
+S1,tr_0025_q2,tr_0025,allergen,tr,Soya içeriyor mu?,true,evet,boolean,true,True,True,False,ok,13263.0,False
+S1,tr_0015_q3,tr_0015,allergen,tr,Hangi alerjenleri içeriyor?,"[""eggs"", ""milk""]","hardal,kereviz,gluten",list,"[""hardal"", ""kereviz"", ""gluten""]",True,False,False,manual override (parser fix),13293.0,False
+S1,tr_0031_q3,tr_0031,allergen,tr,Hangi alerjenleri içeriyor?,"[""gluten""]","gluten, süt ve süt ürünleri, soya,yumurta",list,"[""gluten"", ""süt"", ""süt ürünleri"", ""soya"", ""yumurta""]",True,False,False,manual override (parser fix),29598.0,False
+S1,tr_0041_q1,tr_0041,nutrition,tr,100 gramda ne kadar protein var?,14.6,"14,6",number,14.6,True,True,False,ok,7996.0,False
+S1,off_0018_q3,off_0018,nutrition,fr,100 gramda ne kadar yağ var?,31,31,number,31.0,True,True,False,ok,7934.0,False
+S1,off_0016_q1,off_0016,nutrition,it,100 gramda ne kadar lif var?,5.3,"5,3",number,5.3,True,True,False,ok,10386.0,False
+S1,tr_0031_q1,tr_0031,nutrition,tr,100 gramda kaç kalori var?,249,249,number,249.0,True,True,False,ok,9616.0,False
+S1,tr_0025_q1,tr_0025,nutrition,tr,100 gramda ne kadar şeker var?,50,10,number,10.0,True,False,False,manual override (parser fix),12733.0,False
+S1,tr_0041_q2,tr_0041,nutrition,tr,100 gramda ne kadar şeker var?,41.0,41,number,41.0,True,True,False,ok,6007.0,False
+S1,off_0015_q1,off_0015,nutrition,fr,100 gramda kaç kalori var?,399,399,number,399.0,True,True,False,ok,6369.0,False
+S1,off_0016_q3,off_0016,allergen,it,Hangi alerjenleri içeriyor?,[],?,not_on_label,null,True,False,False,manual override (parser fix),8240.0,False
+S1,tr_0019_q2,tr_0019,allergen,tr,Fındık içeriyor mu?,true,evet,boolean,true,True,True,False,ok,5806.0,False
+S1,off_0017_q3,off_0017,unanswerable,fr,100 gramda ne kadar lif var?,null,yok,text,"""yok""",True,False,True,manual override (parser fix),15450.0,False
+S1,tr_0015_q2,tr_0015,allergen,tr,Kereviz içeriyor mu?,true,evet,boolean,true,True,True,False,ok,3966.0,False
+S1,off_0018_q1,off_0018,nutrition,fr,100 gramda ne kadar protein var?,14,14,number,14.0,True,True,False,ok,7133.0,False
+S1,tr_0031_q2,tr_0031,allergen,tr,Susam içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,6848.0,False
+S1,tr_0016_q3,tr_0016,allergen,tr,Hangi alerjenleri içeriyor?,"[""gluten"", ""milk""]","yumurta, hardal,soya,badem,kereviz,fındık,antep fıstığı, susam",list,"[""yumurta"", ""hardal"", ""soya"", ""badem"", ""kereviz"", ""fındık"", ""antep fıstığı"", ""susam""]",True,False,False,manual override (parser fix),37024.0,False
+S1,tr_0016_q1,tr_0016,nutrition,tr,100 gramda ne kadar tuz var?,9.2,"9,2",number,9.2,True,True,False,ok,9237.0,False
+S1,tr_0016_q2,tr_0016,allergen,tr,Balık içeriyor mu?,false,hayır,boolean,false,True,True,False,ok,5697.0,False
