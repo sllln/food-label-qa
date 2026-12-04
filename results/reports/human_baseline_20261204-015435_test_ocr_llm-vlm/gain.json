@@ -34,6 +34,13 @@
       "ci_low": 0.5861598330932992,
       "ci_high": 0.7771098583256103
     },
+    "accuracy_without_may_contain_only": {
+      "value": 0.7368421052631579,
+      "k": 56,
+      "n": 76,
+      "ci_low": 0.628185431389001,
+      "ci_high": 0.8227073362910053
+    },
     "time": {
       "mean_ms": 10095.87356321839,
       "median_ms": 7996.0,
@@ -167,6 +174,13 @@
         "ci_low": 0.14182495553910618,
         "ci_high": 0.4444830204431169
       },
+      "accuracy_without_may_contain_only": {
+        "value": 0.23076923076923078,
+        "k": 6,
+        "n": 26,
+        "ci_low": 0.11033699683676687,
+        "ci_high": 0.42051925751956787
+      },
       "time": {
         "mean_ms": 4440.374654211337,
         "median_ms": 4955.53270803066,
@@ -250,7 +264,8 @@
       "gain": {
         "time_saved_s_per_question": 5.655498909007054,
         "speedup_x": 2.2736535426449365,
-        "accuracy_diff_pp": -42.298850574712645
+        "accuracy_diff_pp": -42.298850574712645,
+        "accuracy_diff_pp_without_may_contain_only": -50.607287449392715
       }
     },
     "vlm": {
@@ -260,6 +275,13 @@
         "n": 30,
         "ci_low": 0.8332924860304112,
         "ci_high": 0.9940915620051425
+      },
+      "accuracy_without_may_contain_only": {
+        "value": 0.9615384615384616,
+        "k": 25,
+        "n": 26,
+        "ci_low": 0.811068230080416,
+        "ci_high": 0.9931781910230102
       },
       "time": {
         "mean_ms": 4074.278155528009,
@@ -344,10 +366,17 @@
       "gain": {
         "time_saved_s_per_question": 6.0215954076903815,
         "speedup_x": 2.4779539289727284,
-        "accuracy_diff_pp": 27.70114942528735
+        "accuracy_diff_pp": 27.70114942528735,
+        "accuracy_diff_pp_without_may_contain_only": 22.469635627530373
       }
     }
   },
+  "may_contain_only_questions": [
+    "off_0015_q2",
+    "tr_0015_q2",
+    "tr_0019_q3",
+    "tr_0041_q3"
+  ],
   "run_id": "20261204-015435_test_ocr_llm-vlm",
   "warnings": [
     "Participant K1 has 29 of 30 questions scored (skipped or unfinished).",

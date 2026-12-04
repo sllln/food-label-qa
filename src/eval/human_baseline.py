@@ -296,6 +296,16 @@ def compute_gain(human: list[dict], system_rows: list[dict], items: dict, run_me
     if to_check:
         warnings.append(f"{to_check} wrong human answers not yet checked for parser errors (column 'check').")
 
+    # Questions about an allergen listed only under "may contain" (§2.2): the expected answer is
+    # "yes". The system is told this rule; participants were not. Accuracy is also reported
+    # without these questions, next to the main number (never instead of it).
+    mco = sorted({r["question_id"] for r in system_rows
+                  if r["question_id"] in wanted and "may_contain_only" in (r.get("tags") or [])})
+
+    def acc_without_mco(rows: list[dict], correct) -> dict:
+        kept = [r for r in rows if r["question_id"] not in mco]
+        return _rate(sum(correct(r) for r in kept), len(kept))
+
     h_correct = sum(bool(r["correct"]) for r in human)
     h_time = _time([r["ms"] for r in human])
     h_unans = [r for r in human if r["category"] == "unanswerable"]
@@ -306,6 +316,7 @@ def compute_gain(human: list[dict], system_rows: list[dict], items: dict, run_me
             "participants": participants,
             "n_answers": len(human),
             "accuracy": _rate(h_correct, len(human)),
+            "accuracy_without_may_contain_only": acc_without_mco(human, lambda r: bool(r["correct"])),
             "time": h_time,
             "hallucination_unanswerable": _rate(sum(r["hallucinated"] for r in h_unans), len(h_unans)),
             "by_category": _accuracy_by(human, "category"),
@@ -314,6 +325,7 @@ def compute_gain(human: list[dict], system_rows: list[dict], items: dict, run_me
                                for p in participants},
         },
         "systems": {},
+        "may_contain_only_questions": mco,
         "run_id": run_meta.get("run_id"),
         "warnings": warnings,
     }
@@ -330,8 +342,11 @@ def compute_gain(human: list[dict], system_rows: list[dict], items: dict, run_me
         s_time = _time(ms)
         acc = _rate(sys_correct, len(rows))
         unans = [r for r in rows if r["category"] == "unanswerable"]
+        acc_wo = acc_without_mco(rows, lambda r: r["answer"]["correct"] is True)
+        h_wo = out["human"]["accuracy_without_may_contain_only"]
         out["systems"][m] = {
             "accuracy": acc,
+            "accuracy_without_may_contain_only": acc_wo,
             "time": s_time,
             "hallucination_unanswerable": _rate(sum(r["answer"]["hallucinated"] for r in unans), len(unans)),
             "by_category": _accuracy_by([{"category": r["category"], "correct": r["answer"]["correct"]}
@@ -346,6 +361,8 @@ def compute_gain(human: list[dict], system_rows: list[dict], items: dict, run_me
                 else h_time["mean_ms"] / s_time["mean_ms"],
                 "accuracy_diff_pp": None if None in (acc["value"], out["human"]["accuracy"]["value"])
                 else 100 * (acc["value"] - out["human"]["accuracy"]["value"]),
+                "accuracy_diff_pp_without_may_contain_only": None if None in (acc_wo["value"], h_wo["value"])
+                else 100 * (acc_wo["value"] - h_wo["value"]),
             },
         }
     return out
@@ -377,8 +394,13 @@ def gain_markdown(g: dict) -> str:
         return "\n".join(["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
                          + ["| " + " | ".join(r) + " |" for r in rows])
 
+    mco = g.get("may_contain_only_questions") or []
+    wo_label = f"Accuracy without the {len(mco)} may-contain-only questions"
+    wo_rows = [[wo_label, _fmt_rate(h["accuracy_without_may_contain_only"])]
+               + [_fmt_rate(systems[m]["accuracy_without_may_contain_only"]) for m in methods]] if mco else []
     out += ["## Same questions: human vs system", "", table(["Metric", "Human"] + methods, [
         ["Accuracy", _fmt_rate(h["accuracy"])] + [_fmt_rate(systems[m]["accuracy"]) for m in methods],
+        *wo_rows,
         ["Hallucination (unanswerable)", _fmt_rate(h["hallucination_unanswerable"])]
         + [_fmt_rate(systems[m]["hallucination_unanswerable"]) for m in methods],
         ["Time per question, mean", _s(h["time"]["mean_ms"])] + [_s(systems[m]["time"]["mean_ms"]) for m in methods],
@@ -387,6 +409,10 @@ def gain_markdown(g: dict) -> str:
         ["Cost per query (USD)", "–"] + ["–" if systems[m]["cost_usd_per_query"] is None
                                          else f"{systems[m]['cost_usd_per_query']:.6f}" for m in methods],
     ]), ""]
+    if mco:
+        out += [f"May-contain-only questions ({', '.join(mco)}): yes/no questions about an allergen that the "
+                "label lists only under \"may contain\". The expected answer is \"yes\" (§2.2). The system is "
+                "told this rule; participants were not. Both accuracy rows are reported.", ""]
 
     out += ["## Gain (R7)", "", table(["Gain", "Formula"] + methods, [
         ["Time saved per question", "human mean time − system mean time"]
@@ -398,6 +424,11 @@ def gain_markdown(g: dict) -> str:
         ["Accuracy difference", "system accuracy − human accuracy"]
         + ["–" if systems[m]["gain"]["accuracy_diff_pp"] is None
            else f"{systems[m]['gain']['accuracy_diff_pp']:+.1f} pp" for m in methods],
+        *([["Accuracy difference without may-contain-only questions",
+            "same, without the may-contain-only questions"]
+           + ["–" if systems[m]["gain"]["accuracy_diff_pp_without_may_contain_only"] is None
+              else f"{systems[m]['gain']['accuracy_diff_pp_without_may_contain_only']:+.1f} pp"
+              for m in methods]] if mco else []),
     ]), "",
         "System time is model time only (`total_ms`); taking the photo and typing the question are not "
         "included. Human time runs from the moment the image and question appear until the answer is sent.", ""]
