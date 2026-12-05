@@ -13,11 +13,11 @@
 
 | Metric | ocr_llm | vlm |
 |---|---|---|
-| Accuracy (all questions) | 43.1 % [36–51] (75/174) | 94.8 % [90–97] (165/174) |
-| Accuracy (valid answers only) | 43.1 % [36–51] (75/174) | 94.8 % [90–97] (165/174) |
+| Accuracy (all questions) | 43.7 % [37–51] (76/174) | 95.4 % [91–98] (166/174) |
+| Accuracy (valid answers only) | 43.7 % [37–51] (76/174) | 95.4 % [91–98] (166/174) |
 | Valid JSON rate | 100.0 % [98–100] (174/174) | 100.0 % [98–100] (174/174) |
 | Hallucination (unanswerable questions) | 0.0 % [0–20] (0/15) | 6.7 % [1–30] (1/15) |
-| List answers, mean F1 | 0.47 | 0.95 |
+| List answers, mean F1 | 0.49 | 0.97 |
 
 ## 2. Label extraction
 
@@ -56,7 +56,7 @@
 | Stage means (ms) | preprocess 475, ocr 794, llm 3087, parse 0 | preprocess 71, vlm 3959, parse 0 |
 | Cost per query (USD) | 0.000763 | 0.001091 |
 | Cost per 1000 queries (USD) | 0.763 | 1.091 |
-| Cost per correct answer (USD) | 0.001771 | 0.001150 |
+| Cost per correct answer (USD) | 0.001747 | 0.001143 |
 | Tokens in / out (mean) | 562 / 238 | 1293 / 281 |
 
 ### Retries after temporary API errors (§5.4)
@@ -82,7 +82,7 @@ Retried calls are timed on their final attempt only; a call that still failed co
 
 | category | ocr_llm | vlm |
 |---|---|---|
-| allergen | 49.4 % (41/83) | 95.2 % (79/83) |
+| allergen | 50.6 % (42/83) | 96.4 % (80/83) |
 | nutrition | 25.0 % (19/76) | 94.7 % (72/76) |
 | unanswerable | 100.0 % (15/15) | 93.3 % (14/15) |
 
@@ -90,8 +90,8 @@ Retried calls are timed on their final attempt only; a call that still failed co
 
 | source | ocr_llm | vlm |
 |---|---|---|
-| openfoodfacts | 54.5 % (36/66) | 98.5 % (65/66) |
-| own_photo | 36.1 % (39/108) | 92.6 % (100/108) |
+| openfoodfacts | 56.1 % (37/66) | 98.5 % (65/66) |
+| own_photo | 36.1 % (39/108) | 93.5 % (101/108) |
 
 ### By label language
 
@@ -101,9 +101,9 @@ Retried calls are timed on their final attempt only; a call that still failed co
 | de ⚠ n<10 | 33.3 % (1/3) | 100.0 % (3/3) |
 | en ⚠ n<10 | 66.7 % (2/3) | 66.7 % (2/3) |
 | es ⚠ n<10 | 77.8 % (7/9) | 100.0 % (9/9) |
-| fr | 51.0 % (26/51) | 98.0 % (50/51) |
+| fr | 52.9 % (27/51) | 98.0 % (50/51) |
 | it ⚠ n<10 | 33.3 % (1/3) | 100.0 % (3/3) |
-| tr | 35.3 % (36/102) | 93.1 % (95/102) |
+| tr | 35.3 % (36/102) | 94.1 % (96/102) |
 
 ### By hard-case tag
 
@@ -112,15 +112,15 @@ Retried calls are timed on their final attempt only; a call that still failed co
 | (none) | 83.3 % (10/12) | 100.0 % (12/12) |
 | blurry ⚠ n<10 | 33.3 % (3/9) | 100.0 % (9/9) |
 | creased | 33.3 % (9/27) | 96.3 % (26/27) |
-| curved | 38.9 % (21/54) | 92.6 % (50/54) |
-| faded ⚠ n<10 | 66.7 % (2/3) | 100.0 % (3/3) |
-| glare | 37.2 % (29/78) | 93.6 % (73/78) |
+| curved | 38.9 % (21/54) | 94.4 % (51/54) |
+| faded ⚠ n<10 | 100.0 % (3/3) | 100.0 % (3/3) |
+| glare | 37.2 % (29/78) | 94.9 % (74/78) |
 | low_contrast ⚠ n<10 | 0.0 % (0/3) | 100.0 % (3/3) |
 | misaligned_table | 50.0 % (12/24) | 87.5 % (21/24) |
 | multilingual | 46.7 % (28/60) | 93.3 % (56/60) |
 | multiple_columns ⚠ n<10 | 22.2 % (2/9) | 100.0 % (9/9) |
 | multiple_labels ⚠ n<10 | 0.0 % (0/3) | 100.0 % (3/3) |
-| partially_hidden | 47.6 % (10/21) | 90.5 % (19/21) |
+| partially_hidden | 47.6 % (10/21) | 95.2 % (20/21) |
 | rotated | 42.9 % (9/21) | 85.7 % (18/21) |
 | small_font | 29.4 % (15/51) | 98.0 % (50/51) |
 | white_on_dark | 50.0 % (6/12) | 100.0 % (12/12) |
