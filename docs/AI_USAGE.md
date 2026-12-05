@@ -8,6 +8,8 @@ Rules we followed:
 - No number in the report comes from an AI answer; every number comes from our own runs.
 - No personal or confidential data was pasted into AI tools.
 
+Some outputs listed below (`docs/TEAM_GUIDE.md`, `docs/CHECKLIST.md`, `docs/report/evaluation_sections_draft.md`, `docs/report/vlm_sections_draft.md`) were internal working notes. They were removed in the final cleanup (PR #29) and remain available in the git history.
+
 | Date | Tool | What it was used for | Part of the project | Team member(s) | How the output was checked |
 |---|---|---|---|---|---|
 | 2026-11-28 | Claude | Proposed the team role split and the Excel role entries | Excel registration, report heading 8 | Selin (Leader) | Compared with the project brief requirements; agreed with the team in the group chat and entered in the course Excel (status OK) |
