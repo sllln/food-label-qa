@@ -137,6 +137,7 @@ python -m src.eval.human_baseline score results/raw/<run_id>.jsonl
 
 Model outputs vary slightly from run to run even at temperature 0, so a new run gives
 numbers close to, but not exactly the same as, the ones above.
+The raw answers of the final test run are included, so the reported numbers can be re-scored without an API key: `python -m src.eval.report results/raw/20261204-015435_test_ocr_llm-vlm.jsonl`
 
 ## Project structure
 
