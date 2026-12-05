@@ -1,5 +1,7 @@
 # Report: sections 5.4–5.6 and heading 6 (Evaluation)
 
+The same text is in the Word file sent to Selin for the merged report.
+
 Owner: Kemal (Evaluation). Status: **final numbers, read and checked by Kemal (5 December 2026).**
 
 Every number below comes from one of these files. Nothing was typed from memory or from a model card.
@@ -12,39 +14,40 @@ Run `20261204-015435_test_ocr_llm-vlm` was made once, on 4 December 2026, with c
 
 ---
 
-### 5.4 Test set
+### 5.4 Evaluation setup
 
-We evaluate on our own labelled test set (`summary.md`, header and section 5):
-- **58 food-label photos** with **174 questions**, three per photo.
-- Photos come from two sources:
-  - 22 product photos from Open Food Facts (CC BY-SA).
-  - 36 photos we took ourselves of products bought in Turkey.
-- Label languages (per photo): Turkish 34, French 17, Spanish 3, and one each in Italian, Catalan, English and
-  German. So 24 of the 58 labels are not in Turkish.
-- Questions by category: 83 allergen questions, 76 nutrition questions and 15 "not on label" questions.
+**Test set.** We evaluate on the frozen test set described in 5.1: 58 label photos and 174 questions (83 allergen,
+76 nutrition, 15 not on label). The 20 development photos were used only to build and tune the methods. We did not
+look at the test set during development.
 
-A separate development set of 20 photos (60 questions) was used to build and tune the methods. We did not look at
-the test set during development. We ran the test set **once**, with the final code (commit `7c1f838`).
+**One final run.** Both methods were run on the test set **once**, on 4 December 2026, with the final code (commit
+`7c1f838`). Each call answered one question about one photo, so the run made 348 calls (174 per method). Every raw
+answer was saved, and all scores are computed from these saved answers.
 
-Each photo has a hand-made ground-truth record:
-- the nutrition values per 100 g / 100 ml;
-- the allergens;
-- the "may contain" allergens;
-- the ingredient text.
+**Fair comparison.** Both methods:
+- used the same model (gemini-3.5-flash-lite), the same instructions (LABEL_RULES) and the same output schema;
+- ran on the same computer and network on the same night, with the order of the two methods alternating from
+  question to question;
+- used temperature 0;
+- got at most 3 retries, and only for temporary API errors.
 
-Each question also has an expected answer.
+21 of the 348 calls needed a retry: 12 for OCR + LLM and 9 for VLM. The causes were temporary 429 (rate limit) and
+503 (overloaded) errors. No call failed after all retries (`summary.md`, section 3).
 
-The 15 "not on label" questions ask for something the label does not show, such as a value that is not printed.
-They test whether a method admits that the label does not say, instead of inventing a value.
+**Corrections after the run.** Both were made without new API calls and are recorded in the repository:
+- **Allergen-name matching (PR #24).** The scorer did not recognise some correct names, such as "Sert kabuklu
+  meyveler (kaju fıstığı)". We fixed the matching and re-scored the same raw answers. 2 answers became correct,
+  one for each method.
+- **Human answers.** We checked every wrong human answer by hand for parser errors. The parser had read all 27
+  correctly, so no answer was changed (`results/human_baseline_overrides.csv`).
 
-Most photos carry at least one hard-case tag, for example glare (26 photos), curved surface (18), small font (17)
-and rotated (7). We tag each photo, and each of its three questions then counts toward that tag. This is why the
-`summary.md` tables give 78, 54, 51 and 21 questions for these four tags.
+**Hard-case groups.** Each photo carries hard-case tags (5.1), and each of its three questions counts toward those
+tags. For example, the 26 photos with glare give 78 questions in the hard-case table.
 
 ### 5.5 Metrics
 
-The full scoring rules are in `docs/EVALUATION_PROTOCOL.md`. Selin approved them on 1 December, before any test
-result existed. The code is `src/eval/metrics.py`, with unit tests for every rule.
+The scoring rules are in `docs/EVALUATION_PROTOCOL.md`. They were approved on 1 December, before any test result
+existed. The code is `src/eval/metrics.py`, with unit tests for every rule.
 
 | Metric | Definition | Why it matters to the user |
 |---|---|---|
@@ -58,32 +61,14 @@ result existed. The code is `src/eval/metrics.py`, with unit tests for every rul
 | Latency p50 / p95 | Median and 95th-percentile time from request to answer, model time only | Waiting time at the shelf |
 | Cost per query / per 1000 / per correct answer | Measured tokens × list price (`config/pricing.json`) | Running cost of the service |
 
-Scoring rules:
-- **Numbers:** a number answer is correct if it is within 1 % of the expected value, or within 0.005 in absolute
-  terms. So 2.52 g is accepted for 2.5 g, but a decimal-point error (25 for 2.5) is not.
-- **"May contain" questions:** if a label lists an allergen only under "may contain", the expected answer to
-  "Does it contain X?" is "yes". This is the safe answer for an allergic user. These 15 questions are also reported
-  as a separate group.
-- **Statistics:** accuracy rates are given with 95 % Wilson confidence intervals. We compare the two methods with
-  McNemar's exact test on the same questions.
+**Numbers.** A number answer is correct if it is within 1 % of the expected value, or within 0.005 in absolute
+terms. So 2.52 g is accepted for 2.5 g, but a decimal-point error (25 for 2.5) is not.
 
-Fair comparison. Both methods:
-- used the same model (Gemini 3.5 Flash-Lite), the same instructions and the same output schema;
-- ran on the same computer and network, on the same night, with the order of the two methods alternating from
-  question to question;
-- used temperature 0;
-- got at most 3 retries, and only for temporary API errors.
+**"May contain".** If a label lists an allergen only under "may contain", the expected answer to "Does it contain
+X?" is "yes", the safe answer for an allergic user. These 15 questions are also reported as a separate group.
 
-21 of the 348 calls needed a retry: 12 for OCR + LLM and 9 for VLM. The causes were temporary 429 (rate limit) and
-503 (overloaded) errors. No call failed after all retries (`summary.md`, section 3).
-
-Two corrections were made after the run. Both were made without new API calls and both are visible in the
-repository:
-- **Allergen-name matching (PR #24).** The scorer did not recognise some correct names, such as "Sert kabuklu
-  meyveler (kaju fıstığı)". We fixed the matching and re-scored the same raw answers. 2 answers became correct:
-  one for each method.
-- **Human answers.** We checked every wrong human answer by hand for parser errors. The parser had read all 27
-  correctly, so no answer was changed (`results/human_baseline_overrides.csv`).
+**Statistics.** Rates are given with 95 % Wilson confidence intervals. We compare the two methods with McNemar's
+exact test on the same questions.
 
 ### 5.6 Results
 
