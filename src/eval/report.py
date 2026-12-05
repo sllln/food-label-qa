@@ -45,7 +45,12 @@ MIN_GROUP = 10  # groups smaller than this are marked (§5.1)
 def score_run(raw_path: Path, data_dir: Optional[Path] = None) -> tuple[dict, list[dict], list[str]]:
     meta_path = raw_path.parent / f"{raw_path.stem}.meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
-    data_dir = data_dir or Path(meta.get("data_dir", ROOT / "data"))
+    if data_dir is None:
+        # The run stores the absolute data path of the computer it ran on. On another computer
+        # (or a fresh clone) that path does not exist: use the repository's data/ folder. The
+        # data hash check below still warns if those files differ from the ones that were run.
+        stored = Path(meta["data_dir"]) if meta.get("data_dir") else None
+        data_dir = stored if stored is not None and stored.exists() else ROOT / "data"
     gts = {g["image_id"]: g for g in load_jsonl(data_dir / "ground_truth.jsonl")}
     qs = {q["question_id"]: q for q in load_jsonl(data_dir / "questions.jsonl")}
 

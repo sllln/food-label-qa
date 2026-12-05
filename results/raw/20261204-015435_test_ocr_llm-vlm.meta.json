@@ -1,0 +1,25 @@
+{
+  "run_id": "20261204-015435_test_ocr_llm-vlm",
+  "started_at": "2026-12-03T22:54:42.602128+00:00",
+  "methods": [
+    "ocr_llm",
+    "vlm"
+  ],
+  "split": "test",
+  "limit": null,
+  "data_dir": "/Users/kemalarif/Desktop/LLM 2/food-label-qa/data",
+  "data_sha256": "705be6e8df71f0dc",
+  "n_questions": 174,
+  "n_images": 58,
+  "git": {
+    "commit": "7c1f838e2607fcdf9ef4b988ebcc2ab4cf29c0bc",
+    "branch": "main",
+    "uncommitted_code_changes": false
+  },
+  "machine": {
+    "platform": "macOS-15.8.3-arm64-arm-64bit",
+    "python": "3.12.16"
+  },
+  "contains_mock": false,
+  "method_order": "rotated per question (protocol §4.2)"
+}

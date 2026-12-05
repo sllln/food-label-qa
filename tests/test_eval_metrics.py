@@ -296,3 +296,17 @@ def test_retry_errors_are_recorded_and_summarised():
     s = retry_summary(rows)
     assert (s["calls"], s["calls_retried"], s["retries"], s["failed_after_retries"]) == (3, 2, 5, 1)
     assert s["reasons"] == {"timeout": 3, "429 rate limit / quota": 1, "503 unavailable / overloaded": 1}
+
+
+def test_report_works_when_stored_data_path_is_from_another_computer(tmp_path):
+    """A raw run copied to another computer (or a fresh clone) still scores with the repo's data/."""
+    from src.eval.report import score_run
+    from src.eval.run_eval import DEFAULT_DATA
+    raw = run(["mock"], "dev", DEFAULT_DATA, tmp_path, limit=2)
+    meta_path = raw.parent / f"{raw.stem}.meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["data_dir"] = "/no/such/computer/food-label-qa/data"
+    meta_path.write_text(json.dumps(meta), encoding="utf-8")
+    _, rows, warnings = score_run(raw)
+    assert len(rows) == 2
+    assert not any("data" in w.lower() and "changed" in w.lower() for w in warnings)
