@@ -1,6 +1,6 @@
-# Report draft: VLM parts of heading 2 (and later 3 and 5.2)
+# Report sections by Begüm (VLM): 2.2, 3.2 and 5.3
 
-Owner: Begüm (VLM). Status: **headings 2, 3 and 5.2 ready**; test-set numbers filled from `results/reports/20261204-015435_test_ocr_llm-vlm/summary.md` (174 questions, 58 images).
+Owner: Begüm (VLM). Status: **sections 2.2, 3.2 and 5.3 ready**; test-set numbers filled from `results/reports/20261204-015435_test_ocr_llm-vlm/summary.md` (174 questions, 58 images).
 
 Rules for this file:
 - Every source below was opened on arXiv by Begüm (title, authors, venue, abstract checked; see `docs/AI_USAGE.md`, 2026-12-02).
@@ -9,7 +9,7 @@ Rules for this file:
 
 ---
 
-## 2. Literature Review – OCR-free and vision-language models
+## 2.2 OCR-free and vision-language models
 
 > Goes after Zelal's part on OCR-based pipelines. Numbering [V1]–[V5] is temporary; renumber when merged.
 
@@ -17,9 +17,9 @@ Rules for this file:
 
 **Learning to read from pixels.** Pix2Struct [V2] follows the same OCR-free idea at a larger scale. It is pretrained to turn masked screenshots of web pages into simplified HTML, a task that, according to the authors, covers OCR, language modelling and image captioning at the same time. One pretrained model then reaches strong results on documents, illustrations, user interfaces and natural images. Both [V1] and [V2] show that reading text and understanding layout can be learned end to end, which is the assumption behind our VLM method.
 
-**General-purpose vision-language models.** LLaVA [V3] connects a pretrained vision encoder to a large language model and trains the combined model end to end on instruction-following data, so that it can answer free-form questions about an image. This vision encoder + LLM design is common in open-source VLMs, and it shows the general idea our VLM method relies on: one model that sees the image and answers the question in natural language. Qwen2-VL [V4] is an open-weight model family (2B, 8B and 72B parameters) whose main idea is dynamic resolution: images of different sizes are turned into a different number of visual tokens instead of being resized to one fixed size. This matters for food labels, where the important text is often very small. Because its weights are open, Qwen2-VL can run locally, which would keep photos on the user's device; we discuss it as the open-source alternative in heading 3 (listed, not measured).
+**General-purpose vision-language models.** LLaVA [V3] connects a pretrained vision encoder to a large language model and trains the combined model end to end on instruction-following data, so that it can answer free-form questions about an image. This vision encoder + LLM design is common in open-source VLMs, and it shows the general idea our VLM method relies on: one model that sees the image and answers the question in natural language. Qwen2-VL [V4] is an open-weight model family (2B, 8B and 72B parameters) whose main idea is dynamic resolution: images of different sizes are turned into a different number of visual tokens instead of being resized to one fixed size. This matters for food labels, where the important text is often very small. Because its weights are open, Qwen2-VL can run locally, which would keep photos on the user's device; we discuss it as the open-source alternative in section 3.2 (listed, not measured).
 
-**How well do VLMs read text?** Liu et al. [V5] built OCRBench, a benchmark of 29 datasets that tests the OCR ability of large multimodal models, including GPT-4V and Gemini, on text recognition, scene-text and document question answering and key information extraction. They report that these models are strong on many text tasks but still weak on multilingual and handwritten text and on text without semantic meaning, i.e. text the model cannot guess from context. This is relevant to nutrition tables, which are mostly numbers and units that the model cannot infer from context, so exact-value errors are possible even when the answer looks fluent. In our development runs we saw one error of this kind (the kJ value of a curved bottle label given as kcal); the failure example for heading 7 will be taken from the test-set run.
+**How well do VLMs read text?** Liu et al. [V5] built OCRBench, a benchmark of 29 datasets that tests the OCR ability of large multimodal models, including GPT-4V and Gemini, on text recognition, scene-text and document question answering and key information extraction. They report that these models are strong on many text tasks but still weak on multilingual and handwritten text and on text without semantic meaning, i.e. text the model cannot guess from context. This is relevant to nutrition tables, which are mostly numbers and units that the model cannot infer from context, so exact-value errors are possible even when the answer looks fluent. On our test set, 4 of the VLM's 8 wrong answers were wrong nutrition values from a label the model could see (e.g. 512 kcal instead of 122 for `tr_0014`; `results/reports/20261204-015435_test_ocr_llm-vlm/failures.csv`).
 
 **Relation to our work.** [V1] and [V2] motivate the question of whether the OCR step is needed at all; [V3] and [V4] describe the type of model we use and our open-source alternative; [V5] explains why a VLM should still be measured on exact values rather than assumed to read perfectly. Unlike these papers, we do not train a model: we compare two ready-made pipelines (OCR + LLM vs. VLM) that use the **same** Gemini model, so that the difference in results can be attributed to the OCR step.
 
@@ -33,7 +33,7 @@ Rules for this file:
 
 ---
 
-## 3. Alternative Methods (draft – to be merged with Zelal's part)
+## 3.2 Comparison of alternatives and model choice
 
 > All numbers come from the final test-set run, `results/reports/20261204-015435_test_ocr_llm-vlm/summary.md` (174 questions on 58 images). Nothing is taken from the dev run, from memory or from a model card. Method C was not measured.
 
@@ -48,7 +48,7 @@ Rules for this file:
 | Cost per query / per 1000 queries | 0.000763 USD / 0.76 USD | 0.001091 USD / 1.09 USD | no API cost; needs a GPU or a strong laptop |
 | Privacy | Photo stays local, **label text** is sent to Google | **Photo** is sent to Google | Nothing leaves the device |
 | Engineering effort | Highest: OCR install, image pre-processing, orientation fix, OCR language packs | Lowest: one API call | Medium: model download, local serving, hardware |
-| Failure points | OCR misreads pass to the LLM [V1]; curved / rotated photos | Misreads not visible as a separate step; invents values for fields that are not on the label; RECITATION stops (see 5.2) | Smaller model, weaker on small text and rare languages (expected; not measured) |
+| Failure points | OCR misreads pass to the LLM [V1]; curved / rotated photos | Misreads not visible as a separate step; invents values for fields that are not on the label; RECITATION stops (see 5.3) | Smaller model, weaker on small text and rare languages (expected; not measured) |
 
 **Why the same model in A and B.** Both methods call the same Gemini model with the same instructions (`LABEL_RULES`), the same output schema (`model_json_schema()` in `src/pipelines/prompts.py`) and temperature 0. The only difference is whether the model receives OCR text or the photo, so a difference in results can be attributed to the OCR step and not to a stronger or weaker language model.
 
@@ -56,7 +56,7 @@ Rules for this file:
 
 ---
 
-## 5.2 Implementation – VLM method (Begüm)
+## 5.3 Implementation – VLM method
 
 **Code.** `src/pipelines/vlm.py`, class `VlmPipeline` (method name `vlm`). Like every method it extends the shared `Pipeline` base class, so timing, token counting, cost and JSON validation are done the same way for both methods.
 
@@ -70,6 +70,6 @@ Rules for this file:
 - *Fix*: the schema sent to the model leaves out `ingredients_text` (shared function `model_json_schema()`; the field is optional and not scored). As a safety net, if a RECITATION stop still happens, the pipeline retries once with an instruction not to copy long passages; both calls are counted in latency and cost.
 - *Effect* (same 3 dev questions, Begüm's computer, 2 Dec): without any fix 1/3 and 0/3 answered in two runs; with only the retry, 3/3 answered but two questions took ~54 s and ~61 s; with the schema fix, 3/3 answered in ~1.7 s each and no retry was needed. The same schema is used by OCR + LLM so the comparison stays fair.
 
-**Development results (dev set, not final).** On the 20-image dev set (60 questions) the VLM method answered 59/60 correctly; the one error was a kJ value given as kcal on a curved bottle label (`tr_0004`). Source: `results/raw/20261202-232119_dev_vlm.jsonl`. These numbers are for development only. On the test set (174 questions) the VLM method reached 95.4 % accuracy (166/174) against 43.7 % for OCR + LLM; the full results are in heading 5. Its main weakness there: when a nutrition field is missing from the label, it invented a value in 42 of 135 cases (31.1 %), and it answered one of 15 unanswerable questions with a number (tr_0044, 401 kcal) (`results/reports/20261204-015435_test_ocr_llm-vlm/summary.md`).
+**Development results (dev set, not final).** On the 20-image dev set (60 questions) the VLM method answered 59/60 correctly; the one error was a kJ value given as kcal on a curved bottle label (`tr_0004`). Source: `results/raw/20261202-232119_dev_vlm.jsonl`. These numbers are for development only. On the test set (174 questions) the VLM method reached 95.4 % accuracy (166/174) against 43.7 % for OCR + LLM; the full results are in section 5. Its main weakness there: when a nutrition field is missing from the label, it invented a value in 42 of 135 cases (31.1 %), and it answered one of 15 unanswerable questions with a number (tr_0044, 401 kcal) (`results/reports/20261204-015435_test_ocr_llm-vlm/summary.md`).
 
 **Tests.** `tests/test_vlm.py` (mocked model): image and prompt are sent correctly, token usage is recorded, invalid JSON is reported as a failure instead of crashing, EXIF rotation and resizing work, RECITATION triggers exactly one retry, and the schema sent to the model does not ask for `ingredients_text`.
