@@ -1,229 +1,237 @@
-# Değerlendirme Protokolü   (Sorumlu: Evaluation – Kemal)
+# Evaluation Protocol   (Owner: Evaluation – Kemal)
 
-**Durum:** ONAYLANDI (01.12) – Selin, PR #4.
-**Kural:** Bu dosyadaki kurallar test sonuçları görülmeden önce sabitlenir. Sonradan bir
-kural değişirse tüm yöntemlere aynı anda uygulanır, tüm sonuçlar yeniden puanlanır ve
-değişiklik raporda belirtilir.
+**Status:** APPROVED (1 Dec 2026) – Selin, PR #4.
+**Rule:** The rules in this file are fixed before any test result is seen. If a rule changes
+later, it is applied to all methods at the same time, all results are re-scored, and the
+change is stated in the report.
 
-Bölüm 7'deki kararlar 01.12'de onaylandı; yalnızca 7.8 (üçüncü yöntem) Begüm'e bağlı.
+The decisions in section 7 were approved on 1 Dec 2026.
 
 ---
 
-## 1. Ne ölçülüyor?
+## 1. What is measured?
 
-| Soru | Metrik | Bölüm |
+| Question | Metric | Section |
 |---|---|---|
-| Hangisi daha doğru? | Soru bazında doğruluk, alan bazında doğruluk, alerjen precision/recall/F1 | 2, 3 |
-| Hangisi uydurma bilgi veriyor? | Halüsinasyon oranı (cevaplanamaz sorular + etikette olmayan alanlar) | 2.3, 3.1 |
-| Hangisi güvenilir? | Geçerli JSON oranı | 4.1 |
-| Hangisi daha hızlı? | Gecikme p50 / p95, adım bazında ortalama | 4.2 |
-| Hangisi daha ucuz? | Sorgu başına maliyet, 1000 sorgu başına maliyet | 4.3 |
-| Kullanıcıya ne kazandırıyor? | İnsan ölçümüne göre kazanılan süre, doğruluk farkı | 6 |
+| Which method is more accurate? | Question-level accuracy, field-level accuracy, allergen precision/recall/F1 | 2, 3 |
+| Which method invents information? | Hallucination rate (unanswerable questions + fields not on the label) | 2.3, 3.1 |
+| Which method is reliable? | Valid JSON rate | 4.1 |
+| Which method is faster? | Latency p50 / p95, mean per stage | 4.2 |
+| Which method is cheaper? | Cost per query, cost per 1000 queries | 4.3 |
+| What does the user gain? | Time saved and accuracy difference against a person | 6 |
 
-Tüm sayılar yalnızca `split = "test"` görsellerinden ve gerçek yöntemlerden gelir. `mock`
-yönteminin ve `dev` setinin sayıları hiçbir tabloya girmez.
+All reported numbers come only from images with `split = "test"` and from the real
+methods. Numbers from the `mock` method and from the `dev` set never enter a results table.
 
 ---
 
-## 2. Soru bazında doğruluk (`questions.jsonl`)
+## 2. Question-level accuracy (`questions.jsonl`)
 
-Her soru için yöntemin cevabı (`output.answer`) ile beklenen cevap (`expected`) karşılaştırılır.
+For each question, the method's answer (`output.answer`) is compared with the expected
+answer (`expected`).
 
-### 2.1 Genel kurallar
+### 2.1 General rules
 
-- **Payda tüm sorulardır.** Yöntem hata verdiyse ya da geçersiz JSON döndürdüyse
-  (`ok = false`) o soru **yanlış** sayılır, hesaptan çıkarılmaz. Ayrıca yalnızca geçerli
-  cevaplar üzerinden hesaplanan doğruluk da ikinci bir sütun olarak verilir.
-- **Cevap türü uyuşmazsa cevap yanlıştır.** Örneğin beklenen `number` iken model
-  `not_on_label` dediyse cevap yanlıştır (bilgi kaçırıldı).
+- **The denominator is all questions.** If a method fails or returns invalid JSON
+  (`ok = false`), the question counts as **wrong**; it is not left out. Accuracy over valid
+  answers only is also given as a second column.
+- **A wrong answer type is a wrong answer.** For example, if `number` is expected and the
+  model says `not_on_label`, the answer is wrong (information was missed).
 
-### 2.2 Cevap türüne göre doğru sayılma
+### 2.2 When an answer counts as correct, by type
 
-| Beklenen tür | Doğru sayılma kuralı |
+| Expected type | Rule |
 |---|---|
-| `number` | Tür `number` olmalı ve şu koşullardan biri sağlanmalı: `|tahmin − beklenen| ≤ 0,01 × |beklenen|` (göreli %1) **veya** `|tahmin − beklenen| ≤ 0,005` (ondalık gürültüsü). Birim kuralı için aşağıya bakınız. |
-| `boolean` | Tam eşleşme (`true` / `false`). "X içeriyor mu?" türündeki alerjen sorularında, X etikette yalnızca "eser miktarda içerebilir" uyarısında geçiyorsa beklenen cevap **`true`** olur (alerjisi olan kullanıcı için güvenli cevap; Zülal ve Selin'in 30.11 önerisi, bkz. 7.1). Bu sorular ayrı bir alt grup olarak da raporlanır. Betik bu soruları, soru metnindeki alerjen adını ve görselin `allergens` / `may_contain` listelerini kullanarak kendisi bulur. |
-| `list` | Alerjen adları `normalize_allergen` ile normalleştirilir (ör. "buğday" → `gluten`). Kümeler aynıysa doğru sayılır. Kısmi başarıyı göstermek için soru başına F1 ayrıca raporlanır. |
-| `not_on_label` | Model de `not_on_label` dediyse doğru. Bir değer verdiyse **yanlış ve halüsinasyon** sayılır. |
-| `text` | Otomatik puanlanmaz. Test setinde bu türden soru olmamalıdır; varsa sayısı ayrıca belirtilir. |
+| `number` | The type must be `number` and either `|predicted − expected| ≤ 0.01 × |expected|` (1 % relative) **or** `|predicted − expected| ≤ 0.005` (decimal noise). See the unit rule below. |
+| `boolean` | Exact match (`true` / `false`). For allergen questions of the form "Does it contain X?", if X appears on the label only in a "may contain traces of" statement, the expected answer is **`true`** (the safe answer for an allergic user; see 7.1). These questions are also reported as a separate group. The script finds them itself from the allergen named in the question and the image's `allergens` / `may_contain` lists. |
+| `list` | Allergen names are normalised with `normalize_allergen` (e.g. "buğday" → `gluten`). The answer is correct if the sets are equal. Per-question F1 is also reported to show partial success. |
+| `not_on_label` | Correct if the model also says `not_on_label`. If it gives a value, the answer is **wrong and counted as a hallucination**. |
+| `text` | Not scored automatically. The test set should contain no such questions; if it does, their number is stated. |
 
-**Birim kuralı (`number`):**
-- Birimler karşılaştırılmadan önce küçük harfe çevrilir ve boşlukları silinir (`kcal`, `kj`, `g`, `mg`, `ml`).
-- Hem beklenen hem tahmin edilen birim doluysa ve farklıysa cevap **yanlıştır** (ör. kcal sorusuna kJ değeri). Birim dönüştürme yapılmaz.
-- Tahmin edilen birim `null` ise karar yalnızca değere göre verilir.
+**Unit rule (`number`):**
+- Units are lower-cased and stripped of spaces before comparison (`kcal`, `kj`, `g`, `mg`, `ml`).
+- If both the expected and the predicted unit are given and they differ, the answer is
+  **wrong** (e.g. a kJ value for a kcal question). No unit conversion is done.
+- If the predicted unit is `null`, only the value decides.
 
-**Neden %1 tolerans?** Değerler etikette yazdığı gibi girildiği için tam eşleşme beklenir.
-Tolerans yalnızca yazım farklarını (2,50 ile 2,5) ve ondalık gürültüsünü (0,30000001)
-kapsar. Gerçek bir okuma hatası (2,5 yerine 25) toleransa takılmaz.
+**Why a 1 % tolerance?** Values are entered exactly as printed, so an exact match is
+expected. The tolerance only covers formatting differences (2.50 vs 2.5) and decimal noise
+(0.30000001). A real reading error (25 instead of 2.5) is not covered.
 
-### 2.3 Cevaplanamaz sorularda halüsinasyon
+### 2.3 Hallucination on unanswerable questions
 
-`halüsinasyon oranı = (cevaplanamaz olup modelin değer verdiği soru sayısı) / (cevaplanamaz soru sayısı)`
+`hallucination rate = (unanswerable questions where the model gave a value) / (unanswerable questions)`
 
 ---
 
-## 3. Alan bazında etiket çıkarma doğruluğu (`ground_truth.jsonl`)
+## 3. Field-level label extraction (`ground_truth.jsonl`)
 
-Her cevapta gelen `output.extraction`, o görselin `label` kaydıyla karşılaştırılır. Bir
-görsel için 2–3 soru sorulduğu için her yöntem aynı etiketi 2–3 kez çıkarır. **Her cevap
-ayrı ayrı puanlanır**, yani payda cevap sayısıdır. Aynı görselde farklı çıkarımlar
-üretilmesi (tutarsızlık) ayrıca not edilir.
+The `output.extraction` of every answer is compared with the `label` record of that image.
+Each image has 2–3 questions, so each method extracts the same label 2–3 times. **Every
+answer is scored separately**, so the denominator is the number of answers. Different
+extractions for the same image (inconsistency) are counted separately.
 
-### 3.1 Besin alanları (`nutrition.*`, 9 alan)
+### 3.1 Nutrition fields (`nutrition.*`, 9 fields)
 
-| Doğru cevap | Tahmin | Sonuç |
+| Ground truth | Prediction | Result |
 |---|---|---|
-| sayı | tolerans içinde sayı (2.2'deki kural) | doğru |
-| sayı | farklı sayı | yanlış |
-| sayı | `null` | kaçırılan değer |
-| `null` | `null` | doğru (alan doğruluğunun paydasına girmez) |
-| `null` | sayı | **uydurma değer** |
+| number | number within tolerance (rule 2.2) | correct |
+| number | different number | wrong |
+| number | `null` | missed value |
+| `null` | `null` | correct (not in the denominator of field accuracy) |
+| `null` | number | **fabricated value** |
 
-- `alan doğruluğu = doğru / (doğru cevabı sayı olan alanlar)`, alan bazında ve toplamda.
-- `uydurma değer oranı = uydurma değer / (doğru cevabı null olan alanlar)`.
-- **"<0,5 g" gibi değerler:** Zülal bu değerleri `0.5` olarak giriyor ve `notes` alanına not
-  düşüyor. Bu alanlar alan bazında puanlamaya **katılmaz**: modelin `0.5`, `0` ya da `0.4`
-  demesi aynı ölçüde makul. Betiğin bu alanları bulabilmesi için not her zaman aynı biçimde
-  yazılmalı, ör. `lt: salt_g, sugars_g` (bkz. 7.2).
-- Görünmeyen değer (ör. kavisli şişe) `null` yazılır. Puanlamada etikette olmayan değerle
-  aynı muamele görür.
-- `reference_unit` (`100g` / `100ml`) için tam eşleşme ayrı raporlanır.
-- `ingredients_text` ve `label_language` puanlanmaz.
+- `field accuracy = correct / (fields whose ground truth is a number)`, per field and in total.
+- `fabricated value rate = fabricated values / (fields whose ground truth is null)`.
+- **Values such as "<0.5 g"** are entered as `0.5` with a note in `notes`. These fields are
+  **not scored**: `0.5`, `0` or `0.4` are equally reasonable answers. The note always has
+  the same form so that the script can find it, e.g. `lt: salt_g, sugars_g` (see 7.2).
+- A value that cannot be seen (e.g. on a curved bottle) is entered as `null` and is
+  treated in scoring like a value that is not on the label.
+- Exact match of `reference_unit` (`100g` / `100ml`) is reported separately.
+- `ingredients_text` and `label_language` are not scored.
 
-### 3.2 Alerjenler
+### 3.2 Allergens
 
-`allergens` ve `may_contain` için ayrı ayrı **micro** precision, recall ve F1 hesaplanır
-(tüm cevaplardaki TP, FP ve FN toplanır):
+**Micro** precision, recall and F1 are computed separately for `allergens` and
+`may_contain` (TP, FP and FN summed over all answers):
 
 - `precision = TP / (TP + FP)`, `recall = TP / (TP + FN)`, `F1 = 2PR / (P + R)`
 
-**Alerjen bilgisi bilinmeyen görseller:** Fotoğrafta içindekiler listesi görünmüyorsa boş
-alerjen listesi "alerjen yok" değil, "bilmiyoruz" anlamına gelir. Bu görseller alerjen
-puanlamasına **katılmaz**. Bunun işareti `label.ingredients_text = null` değeridir: Zülal,
-içindekiler listesi görünmeyen her fotoğrafta bu alanı `null` bırakmalı, görünenlerde ise
-doldurmalı (bkz. 7.3).
+**Images with unknown allergen information:** if the ingredient list is not visible in the
+photo, an empty allergen list means "unknown", not "no allergens". These images are **left
+out** of allergen scoring. They are marked by `label.ingredients_text = null`: this field is
+left `null` for every photo whose ingredient list is not visible and filled in for every
+photo where it is (see 7.3).
 
-**Hem "içerir" hem "içerebilir" listesinde olan alerjen:** Zülal böyle bir alerjeni yalnızca
-`allergens` listesine yazıyor. Tahmin de aynı kurala çekilir: modelin `may_contain`
-listesinde olup aynı zamanda kendi `allergens` listesinde de bulunan alerjenler puanlamadan
-önce `may_contain` listesinden çıkarılır. Böylece model aynı alerjeni iki yere yazdı diye
-cezalandırılmaz.
+**Allergen in both "contains" and "may contain":** such an allergen is written only in the
+`allergens` list of the ground truth. The prediction is brought to the same rule: allergens
+in the model's `may_contain` list that are also in its own `allergens` list are removed from
+`may_contain` before scoring, so the model is not penalised for listing an allergen twice.
 
-**Güvenlik metrikleri** (alerjisi olan kullanıcı için en önemli sayılar):
-- **Kaçırılan alerjen sayısı:** `allergens` alanındaki FN toplamı, yöntem başına.
-- **Uyarı recall'ü:** Doğru cevaptaki `allergens ∪ may_contain` kümesinin, tahmindeki
-  `allergens ∪ may_contain` kümesi tarafından ne kadarının yakalandığı. Model bir alerjeni
-  yanlış listeye koysa bile kullanıcıyı uyarmış olur. Bu metrik, kullanıcının hiç
-  uyarılmadığı durumları gösterir.
-
----
-
-## 4. Güvenilirlik, hız, maliyet
-
-### 4.1 Geçerli JSON oranı
-`ok = true` olan cevapların oranı. Hatalar `error` metnine göre gruplanır:
-geçersiz JSON, şema uyuşmazlığı, API/ağ hatası.
-
-### 4.2 Gecikme
-- `metrics.total_ms` için yöntem başına medyan (p50), p95 ve ortalama. Hatalı cevaplar da dahildir.
-- `metrics.stages` için adım başına ortalama (`ocr`, `llm`, `vlm`, `parse` …).
-- **Adil ölçüm için:**
-  - Tüm yöntemler aynı bilgisayarda, aynı ağda ve aynı oturumda çalıştırılır.
-  - Yöntemler **sırayla** çalıştırılır: her soru için önce bir yöntem, sonra diğeri, sonra bir sonraki soru. Böylece günün saatine veya ağın o anki yüküne bağlı farklar tek bir yöntemi etkilemez.
-  - Bilgisayar ve ağ bilgileri sonuç dosyasına yazılır.
-- Açık kaynak model yerel çalışıyorsa donanım bilgisi (CPU/GPU, RAM) de raporlanır.
-
-### 4.3 Maliyet
-- `metrics.cost_usd` için sorgu başına ortalama ve 1000 sorgu başına toplam maliyet.
-- Fiyatlar yalnızca `config/pricing.json` dosyasından alınır. Bu dosyadaki fiyatlar resmi sayfadan kaynak ve tarihiyle kopyalanmış olmalıdır.
-- Bir yöntemin herhangi bir çağrısında `cost_usd = null` ise o yöntem için maliyet **raporlanmaz** ("fiyat bilinmiyor" yazılır).
-- Yerel modellerde API maliyeti 0'dır. Donanım maliyeti raporda ayrıca açıklanır.
+**Safety metrics** (the most important numbers for an allergic user):
+- **Missed allergens:** the sum of FN in the `allergens` field, per method.
+- **Warning recall:** how much of the ground-truth set `allergens ∪ may_contain` is covered
+  by the predicted set `allergens ∪ may_contain`. Even if the model puts an allergen in the
+  wrong list, the user is still warned; this metric shows the cases where the user is not
+  warned at all.
 
 ---
 
-## 5. Ölçüm düzeni
+## 4. Reliability, speed, cost
 
-1. **Çalıştırma ve puanlama ayrıdır.** `run_eval.py` her cevabı olduğu gibi `results/raw/`
-   klasörüne kaydeder. `metrics.py` puanlamayı bu kayıtlar üzerinden yapar. Bir puanlama
-   hatası bulunursa API yeniden çağrılmadan yeniden puanlanır.
-2. Her çalıştırma dosyasına şunlar yazılır: tarih, yöntem adı, kullanılan model(ler),
-   `git` commit numarası, test seti dosyalarının özeti (hash) ve bilgisayar/ağ bilgisi.
-3. **Nihai ölçüm**, test seti ve pipeline'lar dondurulduktan sonra **bir kez** yapılır.
-4. **Tekrar deneme kuralı:**
-   - Geçici hatalar (rate limit, 5xx, zaman aşımı) en fazla 3 kez denenir. Her tekrarın hata
-     mesajı ham kayda yazılır (`retry_errors`). Rapor her yöntem için kaç çağrının tekrar
-     denendiğini, toplam tekrar sayısını, sebeplerini ve tüm denemelere rağmen başarısız kalan
-     çağrıları gösterir (`summary.md` §3). Tekrar edilen çağrının süresi son denemeden alınır.
-   - Geçersiz JSON veya şema hatası tekrar **denenmez**, hata olarak sayılır.
-5. Modeller `temperature 0` ile çalışır ve her soru bir kez sorulur. Modellerin tamamen
-   deterministik olmadığı Limitations bölümünde belirtilir.
-6. Test setinden hiçbir görsel, sonuca bakılarak çıkarılmaz. Bir doğru cevap kaydının
-   hatalı olduğu düşünülürse Zülal ile birlikte kontrol edilir. Kayıt düzeltilirse **tüm
-   yöntemler** yeniden puanlanır ve düzeltme raporda belirtilir.
-7. **İstatistik:** Her oranın yanında `n` ve %95 güven aralığı (Wilson) verilir. İki yöntem
-   aynı sorularda karşılaştırıldığı için doğruluk farkı McNemar testi ile sınanır.
-   Test seti küçük olduğundan farkın anlamlı çıkmaması da raporlanacak bir sonuçtur.
+### 4.1 Valid JSON rate
+The share of answers with `ok = true`. Errors are grouped by their `error` text:
+invalid JSON, schema mismatch, API/network error.
 
-### 5.1 Alt kırılımlar
-Tüm doğruluk metrikleri ayrıca şu gruplara göre verilir:
-- **Kaynak:** Open Food Facts / kendi fotoğraflarımız
-- **Etiket dili:** tr / en / diğer
-- **Zor vaka etiketi:** glare, curved, small_font, blurry, rotated, multilingual, etiketsiz
-- **Soru kategorisi:** nutrition, allergen, unanswerable
+### 4.2 Latency
+- Median (p50), p95 and mean of `metrics.total_ms` per method. Failed answers are included.
+- Mean per stage from `metrics.stages` (`ocr`, `llm`, `vlm`, `parse` …).
+- **For a fair measurement:**
+  - All methods run on the same computer, on the same network and in the same session.
+  - The methods run **in turn**: for each question one method, then the other, then the next
+    question, with the order rotated per question. Differences due to the time of day or the
+    current network load therefore do not affect a single method.
+  - Computer and network information is written to the result file.
+- If an open-source model runs locally, the hardware (CPU/GPU, RAM) is reported as well.
 
-Bir grupta 10'dan az soru varsa sayının yanında bu durum belirtilir.
+### 4.3 Cost
+- Mean cost per query and total cost per 1000 queries from `metrics.cost_usd`.
+- Prices are taken only from `config/pricing.json`. The prices in this file are copied from
+  the official pricing page, with source and date.
+- If any call of a method has `cost_usd = null`, no cost is **reported** for that method
+  ("price unknown" is written instead).
+- For local models the API cost is 0; hardware cost is discussed separately in the report.
 
 ---
 
-## 6. İnsan temel ölçümü (Gain and Value – R7)
+## 5. Measurement procedure
 
-**Amaç:** Bir kişinin aynı soruyu etiket fotoğrafına bakarak elle cevaplamasının ne kadar
-sürdüğünü ve ne kadar doğru olduğunu ölçmek, sonra bunu sistemle karşılaştırmak.
+1. **Running and scoring are separate.** `run_eval.py` saves every answer as it is in
+   `results/raw/`. `metrics.py` scores from these saved answers. If a scoring error is
+   found, the answers are re-scored without calling the API again.
+2. Every run file records: date, method name, model(s) used, `git` commit, a hash of the
+   test-set files, and computer/network information.
+3. The **final measurement** is made **once**, after the test set and the pipelines are frozen.
+4. **Retry rule:**
+   - Temporary errors (rate limit, 5xx, timeout) are retried at most 3 times. The error
+     message of every retry is written to the raw record (`retry_errors`). The report shows,
+     per method, how many calls were retried, the total number of retries, their causes, and
+     the calls that still failed after all retries (`summary.md` §3). The latency of a
+     retried call is taken from its final attempt.
+   - Invalid JSON or schema errors are **not** retried; they count as errors.
+5. Models run with `temperature 0` and every question is asked once. That the models are
+   not fully deterministic is stated under Limitations.
+6. No image is removed from the test set because of its results. If a ground-truth record
+   seems wrong, it is checked with the Data Engineer; if it is corrected, **all methods** are
+   re-scored and the correction is stated in the report.
+7. **Statistics:** every rate is given with `n` and a 95 % confidence interval (Wilson).
+   Because both methods answer the same questions, the accuracy difference is tested with
+   McNemar's test. With a small test set, a non-significant difference is also a result to
+   report.
 
-| Madde | Karar |
+### 5.1 Breakdowns
+All accuracy metrics are also given by:
+- **Source:** Open Food Facts / our own photos
+- **Label language:** tr / en / other
+- **Hard-case tag:** glare, curved, small_font, blurry, rotated, multilingual, none
+- **Question category:** nutrition, allergen, unanswerable
+
+If a group has fewer than 10 questions, this is stated next to the number.
+
+---
+
+## 6. Human baseline (Gain and Value – R7)
+
+**Goal:** measure how long a person needs, and how accurate they are, when answering the
+same question by looking at the label photo, and compare this with the system.
+
+| Item | Decision |
 |---|---|
-| Katılımcı | 3–4 kişi. Test setindeki etiketleri **daha önce görmemiş** olmalı. Bu yüzden Zülal katılmaz, ürünü fotoğraflayan kişiye de kendi ürünü sorulmaz. Mümkünse ekip dışından kişiler tercih edilir. |
-| Malzeme | Test setinden **sabit tohumla (seed) rastgele** seçilen 10 görsel ve bu görsellerin toplam yaklaşık 30 sorusu. Seçilen sorular kategorilere dengeli dağılır (besin, alerjen, cevaplanamaz). Sistem de aynı sorularda ölçülür. |
-| Ortam | Görsel ekranda, sisteme verilen dosyanın aynısıyla gösterilir (ürünün kendisi verilmez). Her katılımcıya sorular farklı ve rastgele bir sırayla sorulur. |
-| Süre | Görsel ve soru ekrana geldiğinde başlar, katılımcı cevabını gönderdiğinde biter. Elle kronometreyle değil, cevaplama ekranıyla (`streamlit run src/eval/human_baseline_app.py`) ölçülür. İlk soru deneme sorusudur ve sayılmaz. |
-| Cevap | Serbest metin olarak kaydedilir, sonra sistemle aynı biçime çevrilip 2. bölümdeki kurallarla puanlanır. `?` her zaman "etikette yok" demektir. Çevirici (parser) serbest metni yanlış okuyabilir. Bu yüzden her yanlış insan cevabı elle kontrol edilir. Metin beklenen cevabı açıkça söylüyorsa (ör. "etikette görünmüyor") `results/human_baseline_overrides.csv` dosyasına düzeltme yazılır. Bu düzeltme yalnızca okuma hatasını giderir, cevabın içeriğini değiştirmez. |
-| Kayıt | `results/human_baseline/answers_<kod>.csv` (her katılımcı ayrı dosya; farklı bilgisayarlarda toplanan cevaplar çakışmadan repoya eklenir): katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). Kodlar: Selin'in katılımcıları S1, S2…, Kemal'inkiler K1, K2…. |
+| Participants | 3–4 people who have **not seen** the test-set labels before. The Data Engineer therefore does not take part, and nobody is asked about a product they photographed. People outside the team are preferred. |
+| Material | 10 images drawn from the test set **at random with a fixed seed**, and their questions (about 30), spread over the categories (nutrition, allergen, unanswerable). The system is measured on the same questions. |
+| Setting | The image is shown on screen, exactly the file given to the system (not the product itself). Every participant gets the questions in a different random order. |
+| Time | Starts when the image and question appear and stops when the participant sends the answer. Measured by the answering screen (`streamlit run src/eval/human_baseline_app.py`), not by hand. The first question is a practice question and is not counted. |
+| Answer | Recorded as free text, then converted to the system's format and scored with the rules of section 2. `?` always means "not on the label". The parser can misread free text, so every wrong human answer is checked by hand. If the text clearly states the expected answer (e.g. "not visible on the label"), a correction is written to `results/human_baseline_overrides.csv`. Such a correction only fixes a reading error; it never changes the content of the answer. |
+| Record | `results/human_baseline/answers_<code>.csv` (one file per participant, so answers collected on different computers can be added without conflicts): participant code (no names), question, answer, time (ms). Codes: S1, S2 … and K1, K2 …. |
 
-**Hesaplanacak kazançlar:**
-- `soru başına kazanılan süre = ortalama insan süresi − ortalama sistem süresi (total_ms)`.
-  Sistem süresi yalnızca model süresidir; kullanıcının fotoğraf çekip soruyu yazma süresi
-  dahil değildir. Bu fark raporda açıkça yazılır.
-- `doğruluk farkı = sistem doğruluğu − insan doğruluğu`, aynı 30 soruda.
-- `sorgu başına maliyet` (4.3) ve `kaçırılan alerjen sayısı` (3.2), yöntem başına.
+**Gains to compute:**
+- `time saved per question = mean human time − mean system time (total_ms)`.
+  The system time is model time only; the time the user needs to take the photo and type
+  the question is not included. This is stated clearly in the report.
+- `accuracy difference = system accuracy − human accuracy`, on the same 30 questions.
+- `cost per query` (4.3) and `missed allergens` (3.2), per method.
 
-Raporda her sayının yanında hangi formülle ve hangi dosyadan hesaplandığı yazılır.
+In the report, every number is given with the formula and the file it comes from.
 
 ---
 
-## 7. Kararlar ve açık sorular
+## 7. Decisions
 
-Zülal 30.11 akşamı etiketleme kurallarını grupta paylaştı. Aşağıdaki maddeler onun
-kurallarına göre yazıldı.
-
-1. **"Eser miktarda içerebilir" + evet/hayır sorusu.** *Ön karar (Zülal + Selin, 30.11):*
-   Etikette yalnızca "eser miktarda X içerebilir" yazıyorsa "X içeriyor mu?" sorusunun cevabı
-   **evet** (2.2). **Onaylandı (Selin, 01.12).** Kural iki yöntemin ortak talimatında
-   (`src/pipelines/prompts.py`). Bu sorular raporda ayrı alt grup olarak verilir
+1. **"May contain traces of" + a yes/no question.** If the label only says "may contain
+   traces of X", the answer to "Does it contain X?" is **yes** (2.2). **Approved
+   (1 Dec).** The rule is part of the shared instructions of both methods
+   (`src/pipelines/prompts.py`). These questions are reported as a separate group
    (`may_contain_only`).
-2. **`<0,5 g` değerleri.** *Karar:* `0.5` girilir, not düşülür, soru sorulmaz. **İstek
-   (Zülal'a):** Not her zaman aynı biçimde yazılsın: `lt: salt_g` (birden fazla alan varsa
-   virgülle). Betik bu alanları puanlamadan çıkarır.
-3. **Alerjen bilgisi bilinmeyen fotoğraflar.** **İstek (Zülal'a):** İçindekiler listesi
-   görünmüyorsa `ingredients_text: null`, görünüyorsa metin. Betik "bilinmiyor" durumunu
-   bundan anlar. Şema değişmez.
-4. **Hem "içerir" hem "içerebilir".** *Karar:* Yalnızca `allergens` listesine yazılır.
-   Puanlamada tahmin de aynı kurala çekilir (3.2).
-5. **Ondalık ayırıcı.** JSON dosyalarında sayılar her zaman **nokta** ile yazılır (`2.5`).
-   Arayüzde virgülle göstermek yalnızca görünümle ilgilidir, puanlamayı etkilemez.
-6. **Tolerans** (göreli %1 veya 0,005). **Onaylandı (Selin, 01.12).**
-7. **Alan bazında puanlama.** Her cevaptaki çıkarım ayrı puanlanır; aynı görselin
-   cevapları arasındaki tutarsızlık ayrıca not edilir (`summary.md` §2, "Images whose answers
-   disagree"). **Onaylandı (Selin, 01.12).**
-8. **Üçüncü yöntem.** `vlm_open` (açık kaynak VLM) eklenecek mi? Betik yöntem sayısından
-   bağımsız çalışır. Begüm'ün durumuna göre netleşecek; o zamana kadar 2 yöntem varsayılır.
-9. **İnsan ölçümü katılımcıları.** Ekip dışından, etiketleri görmemiş 3–4 kişi. **Onaylandı (Selin, 01.12).**
+2. **`<0.5 g` values.** Entered as `0.5` with a note; no question is asked about them. The
+   note always has the form `lt: salt_g` (comma-separated if several fields). The script
+   leaves these fields out of scoring.
+3. **Photos with unknown allergen information.** If the ingredient list is not visible,
+   `ingredients_text: null`; if it is visible, the text. The script uses this to recognise
+   the "unknown" case. The schema does not change.
+4. **Both "contains" and "may contain".** Written only in the `allergens` list. In scoring,
+   the prediction is brought to the same rule (3.2).
+5. **Decimal separator.** Numbers in JSON files are always written with a **point** (`2.5`).
+   Showing a comma in the interface is only display and does not affect scoring.
+6. **Tolerance** (1 % relative or 0.005). **Approved (1 Dec).**
+7. **Field-level scoring.** The extraction in every answer is scored separately; disagreement
+   between the answers for the same image is counted separately (`summary.md` §2, "Images
+   whose answers disagree"). **Approved (1 Dec).**
+8. **Third method.** The open-source VLM (Qwen2-VL) is listed as an alternative in the
+   report but not measured; the final evaluation compares two methods. The scripts work for
+   any number of methods.
+9. **Human-baseline participants.** People outside the team who have not seen the labels.
+   **Approved (1 Dec).** Three participants took part (S1, K1, K2).
+
+*This protocol was written in Turkish during the project and translated into English for
+submission; the rules are unchanged.*

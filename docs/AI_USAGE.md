@@ -1,14 +1,12 @@
 # AI Usage Log
 
-Add a row **every time** an AI tool is used for code, text, design, literature search,
-slides or the video script. This table becomes the AI Usage Statement in the report
-(heading 9) and the AI usage slide. Missing or undeclared AI use → grade at most 50.
+Every use of an AI tool in the project, one entry per use: what it was used for, who used it,
+and how the output was checked. Report heading 9 (Table 4) summarises this log.
 
-Rules from the project brief:
-- Verify every reference the AI suggests (a non-existent or misquoted paper = fabricated → 0).
-- Never use a number from an AI answer; measure it ourselves.
-- Do not paste personal or confidential data into AI tools.
-- Fill "How the output was checked" honestly; write `TODO` until it is really checked.
+Rules we followed:
+- Every reference an AI tool suggested was opened and verified before it was cited.
+- No number in the report comes from an AI answer; every number comes from our own runs.
+- No personal or confidential data was pasted into AI tools.
 
 | Date | Tool | What it was used for | Part of the project | Team member(s) | How the output was checked |
 |---|---|---|---|---|---|

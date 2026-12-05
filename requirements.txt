@@ -1,4 +1,4 @@
-# Core (backend)
+# API and shared code
 fastapi>=0.115
 uvicorn[standard]>=0.30
 python-multipart>=0.0.9
@@ -6,18 +6,18 @@ pydantic>=2.7
 pillow>=10.0
 python-dotenv>=1.0
 
-# Tests
-pytest>=8.0
-httpx>=0.27
-
-# OCR + LLM pipeline (owner adds, e.g. paddleocr / pytesseract / easyocr + LLM SDK)
+# Methods: Tesseract OCR wrapper and the Gemini SDK (used by both methods)
 pytesseract>=0.3.13
 google-genai>=1.0
-# VLM pipeline: uses google-genai above (same model family as OCR + LLM)
-# Evaluation charts (src/eval/charts.py)
-matplotlib>=3.8
 
-# UI
+# User interface
 streamlit>=1.44
 requests>=2.32
 pandas>=1.5.3
+
+# Evaluation charts (src/eval/charts.py)
+matplotlib>=3.8
+
+# Tests
+pytest>=8.0
+httpx>=0.27
