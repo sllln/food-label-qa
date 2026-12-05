@@ -67,3 +67,17 @@ def test_negative_nutrition_rejected():
             {"extraction": {"nutrition": {"fat_g": -1}},
              "answer": {"answer_type": "not_on_label", "text": "-"}}
         )
+
+
+def test_allergen_names_with_detail_in_brackets_and_official_names():
+    from src.schemas import Allergen, normalize_allergen
+    assert normalize_allergen("Sert kabuklu meyveler (kaju fıstığı)") is Allergen.tree_nuts
+    assert normalize_allergen("eggs (eser miktarda)") is Allergen.eggs
+    assert normalize_allergen("(fındık)") is Allergen.tree_nuts
+    assert normalize_allergen("süt ürünü") is Allergen.milk
+    assert normalize_allergen("Kükürt dioksit ve sülfitler") is Allergen.sulphites
+    assert normalize_allergen("Sulphur dioxide and sulphites") is Allergen.sulphites
+    import pytest
+    for bad in ("peynir tozu", "something (else)"):
+        with pytest.raises(ValueError):
+            normalize_allergen(bad)
