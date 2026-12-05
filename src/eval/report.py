@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Optional
@@ -74,6 +75,7 @@ def score_run(raw_path: Path, data_dir: Optional[Path] = None) -> tuple[dict, li
             "image_id": raw["image_id"],
             "method": raw["method"],
             "attempts": raw.get("attempts", 1),
+            "retry_errors": raw.get("retry_errors") or [],
             "question": q["question"],
             "category": q["category"],
             "expected": q["expected"],
@@ -158,6 +160,33 @@ def extraction_consistency(rows: list[dict]) -> dict:
     return {"n_images": len(eligible), "inconsistent": len(inconsistent), "image_ids": inconsistent}
 
 
+def _error_kind(error: str) -> str:
+    e = error.lower()
+    if re.search(r"429|rate.?limit|resource.?exhausted|quota", e):
+        return "429 rate limit / quota"
+    if re.search(r"503|unavailable|overloaded", e):
+        return "503 unavailable / overloaded"
+    if re.search(r"\b50[024]\b|internal.?server", e):
+        return "other 5xx server error"
+    if re.search(r"timed?.?out|timeout", e):
+        return "timeout"
+    if "connection" in e:
+        return "connection"
+    return "other"
+
+
+def retry_summary(rows: list[dict]) -> dict:
+    """Protocol §5.4: how many calls needed retries, why, and how many still failed."""
+    kinds = Counter(_error_kind(e) for r in rows for e in r.get("retry_errors") or [])
+    return {
+        "calls": len(rows),
+        "calls_retried": sum(1 for r in rows if r["attempts"] > 1),
+        "retries": sum(r["attempts"] - 1 for r in rows),
+        "failed_after_retries": sum(1 for r in rows if r["attempts"] > 1 and not (r["response"] or {}).get("ok")),
+        "reasons": dict(kinds.most_common()),
+    }
+
+
 def build_report(meta: dict, rows: list[dict], warnings: list[str]) -> dict:
     methods = list(dict.fromkeys(meta.get("methods") or [r["method"] for r in rows]))
     per_m = by_method(rows)
@@ -183,6 +212,7 @@ def build_report(meta: dict, rows: list[dict], warnings: list[str]) -> dict:
         "meta": meta, "warnings": warnings, "methods": methods, "overall": overall,
         "fields": {m: field_accuracy(per_m.get(m, [])) for m in methods},
         "consistency": {m: extraction_consistency(per_m.get(m, [])) for m in methods},
+        "retries": {m: retry_summary(per_m.get(m, [])) for m in methods},
         "groups": groups, "pairwise": pairwise,
     }
 
@@ -271,6 +301,15 @@ def to_markdown(rep: dict) -> str:
         ["Tokens in / out (mean)"] + [f"{_num(ov[m]['tokens_in_mean'])} / {_num(ov[m]['tokens_out_mean'])}"
                                       for m in methods],
     ]), ""]
+
+    rt = rep["retries"]
+    out += ["### Retries after temporary API errors (§5.4)", "", _table(H, [
+        ["Calls that needed a retry"] + [f"{rt[m]['calls_retried']} of {rt[m]['calls']}" for m in methods],
+        ["Retries in total"] + [str(rt[m]["retries"]) for m in methods],
+        ["Still failed after all retries"] + [str(rt[m]["failed_after_retries"]) for m in methods],
+        ["Reasons"] + [", ".join(f"{k}: {v}" for k, v in rt[m]["reasons"].items())
+                       or ("not recorded (older run)" if rt[m]["retries"] else "–") for m in methods],
+    ]), "", "Retried calls are timed on their final attempt only; a call that still failed counts as wrong.", ""]
 
     if rep["pairwise"]:
         out += ["## 4. Is the accuracy difference significant? (McNemar, same questions)", "", _table(

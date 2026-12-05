@@ -1,0 +1,3937 @@
+{
+  "meta": {
+    "run_id": "20261203-153947_dev_ocr_llm-vlm",
+    "started_at": "2026-12-03T12:39:48.361151+00:00",
+    "methods": [
+      "ocr_llm",
+      "vlm"
+    ],
+    "split": "dev",
+    "limit": null,
+    "data_dir": "/Users/kemalarif/Desktop/LLM 2/food-label-qa/data",
+    "data_sha256": "705be6e8df71f0dc",
+    "n_questions": 60,
+    "n_images": 20,
+    "git": {
+      "commit": "fde32f2b4e25297937948eb538be801b4c495f76",
+      "branch": "main",
+      "uncommitted_code_changes": false
+    },
+    "machine": {
+      "platform": "macOS-15.8.3-arm64-arm-64bit",
+      "python": "3.12.16"
+    },
+    "contains_mock": false,
+    "method_order": "rotated per question (protocol §4.2)"
+  },
+  "warnings": [
+    "Split is 'dev', not 'test': not for final results.",
+    "13 calls needed retries after transient errors (§5.4)."
+  ],
+  "methods": [
+    "ocr_llm",
+    "vlm"
+  ],
+  "overall": {
+    "ocr_llm": {
+      "n_questions": 60,
+      "valid_json": {
+        "value": 1.0,
+        "k": 60,
+        "n": 60,
+        "ci_low": 0.9398260695220669,
+        "ci_high": 0.9999999999999999
+      },
+      "accuracy": {
+        "value": 0.7166666666666667,
+        "k": 43,
+        "n": 60,
+        "ci_low": 0.5923247495026482,
+        "ci_high": 0.8149332139569141
+      },
+      "accuracy_on_valid": {
+        "value": 0.7166666666666667,
+        "k": 43,
+        "n": 60,
+        "ci_low": 0.5923247495026482,
+        "ci_high": 0.8149332139569141
+      },
+      "list_f1_mean": 0.85,
+      "hallucination_unanswerable": {
+        "value": 0.0,
+        "k": 0,
+        "n": 11,
+        "ci_low": 2.7755575615628914e-17,
+        "ci_high": 0.2588400172488141
+      },
+      "field_accuracy": {
+        "value": 0.32461873638344224,
+        "k": 149,
+        "n": 459,
+        "ci_low": 0.2833915097494428,
+        "ci_high": 0.3687573031489656
+      },
+      "fabricated_fields": {
+        "value": 0.0,
+        "k": 0,
+        "n": 69,
+        "ci_low": 0.0,
+        "ci_high": 0.05273909414400562
+      },
+      "reference_unit_accuracy": {
+        "value": 0.6833333333333333,
+        "k": 41,
+        "n": 60,
+        "ci_low": 0.5576599505698345,
+        "ci_high": 0.7869429415882567
+      },
+      "allergens": {
+        "precision": 0.9473684210526315,
+        "recall": 0.8,
+        "f1": 0.8674698795180723,
+        "tp": 36,
+        "fp": 2,
+        "fn": 9
+      },
+      "may_contain": {
+        "precision": 1.0,
+        "recall": 0.9743589743589743,
+        "f1": 0.9870129870129869,
+        "tp": 38,
+        "fp": 0,
+        "fn": 1
+      },
+      "missed_allergens": 9,
+      "warning_recall": {
+        "value": 0.8928571428571429,
+        "k": 75,
+        "n": 84,
+        "ci_low": 0.8087519975771198,
+        "ci_high": 0.9426004368047676
+      },
+      "latency_ms": {
+        "p50": 2814.3990420212504,
+        "p95": 6173.775231229954,
+        "mean": 3285.9526389356083,
+        "n": 60
+      },
+      "stage_ms_mean": {
+        "preprocess": 482.588437582793,
+        "ocr": 747.8251923331603,
+        "llm": 2046.022045770466,
+        "parse": 0.21377491066232324
+      },
+      "cost_usd_per_query": 0.000761835,
+      "cost_usd_per_1000": 0.761835,
+      "tokens_in_mean": 537.3666666666667,
+      "tokens_out_mean": 240.25,
+      "cost_usd_per_correct": 0.0010630255813953487
+    },
+    "vlm": {
+      "n_questions": 60,
+      "valid_json": {
+        "value": 1.0,
+        "k": 60,
+        "n": 60,
+        "ci_low": 0.9398260695220669,
+        "ci_high": 0.9999999999999999
+      },
+      "accuracy": {
+        "value": 0.9833333333333333,
+        "k": 59,
+        "n": 60,
+        "ci_low": 0.9114466177322051,
+        "ci_high": 0.9970519161391262
+      },
+      "accuracy_on_valid": {
+        "value": 0.9833333333333333,
+        "k": 59,
+        "n": 60,
+        "ci_low": 0.9114466177322051,
+        "ci_high": 0.9970519161391262
+      },
+      "list_f1_mean": 0.98,
+      "hallucination_unanswerable": {
+        "value": 0.0,
+        "k": 0,
+        "n": 11,
+        "ci_low": 2.7755575615628914e-17,
+        "ci_high": 0.2588400172488141
+      },
+      "field_accuracy": {
+        "value": 0.9891067538126361,
+        "k": 454,
+        "n": 459,
+        "ci_low": 0.9747559059238956,
+        "ci_high": 0.9953383984774374
+      },
+      "fabricated_fields": {
+        "value": 0.07246376811594203,
+        "k": 5,
+        "n": 69,
+        "ci_low": 0.03134730921766905,
+        "ci_high": 0.15867597418082852
+      },
+      "reference_unit_accuracy": {
+        "value": 1.0,
+        "k": 60,
+        "n": 60,
+        "ci_low": 0.9398260695220669,
+        "ci_high": 0.9999999999999999
+      },
+      "allergens": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1": 0.989010989010989,
+        "tp": 45,
+        "fp": 1,
+        "fn": 0
+      },
+      "may_contain": {
+        "precision": 1.0,
+        "recall": 0.9743589743589743,
+        "f1": 0.9870129870129869,
+        "tp": 38,
+        "fp": 0,
+        "fn": 1
+      },
+      "missed_allergens": 0,
+      "warning_recall": {
+        "value": 1.0,
+        "k": 84,
+        "n": 84,
+        "ci_low": 0.9562667346678565,
+        "ci_high": 0.9999999999999999
+      },
+      "latency_ms": {
+        "p50": 2649.595187511295,
+        "p95": 5494.229626760349,
+        "mean": 3151.8857472663512,
+        "n": 60
+      },
+      "stage_ms_mean": {
+        "preprocess": 67.16984435042832,
+        "vlm": 3075.4429736126135,
+        "parse": 0.2099242633751904
+      },
+      "cost_usd_per_query": 0.00104071,
+      "cost_usd_per_1000": 1.04071,
+      "tokens_in_mean": 1297.3666666666666,
+      "tokens_out_mean": 260.6,
+      "cost_usd_per_correct": 0.001058349152542373
+    }
+  },
+  "fields": {
+    "ocr_llm": {
+      "energy_kcal": {
+        "value": 0.5,
+        "n": 60,
+        "fabricated": 0
+      },
+      "energy_kj": {
+        "value": 0.5,
+        "n": 54,
+        "fabricated": 0
+      },
+      "fat_g": {
+        "value": 0.21052631578947367,
+        "n": 57,
+        "fabricated": 0
+      },
+      "saturated_fat_g": {
+        "value": 0.21568627450980393,
+        "n": 51,
+        "fabricated": 0
+      },
+      "carbohydrate_g": {
+        "value": 0.25,
+        "n": 60,
+        "fabricated": 0
+      },
+      "sugars_g": {
+        "value": 0.2222222222222222,
+        "n": 54,
+        "fabricated": 0
+      },
+      "fiber_g": {
+        "value": 0.5,
+        "n": 12,
+        "fabricated": 0
+      },
+      "protein_g": {
+        "value": 0.3684210526315789,
+        "n": 57,
+        "fabricated": 0
+      },
+      "salt_g": {
+        "value": 0.2777777777777778,
+        "n": 54,
+        "fabricated": 0
+      }
+    },
+    "vlm": {
+      "energy_kcal": {
+        "value": 0.9833333333333333,
+        "n": 60,
+        "fabricated": 0
+      },
+      "energy_kj": {
+        "value": 1.0,
+        "n": 54,
+        "fabricated": 0
+      },
+      "fat_g": {
+        "value": 1.0,
+        "n": 57,
+        "fabricated": 0
+      },
+      "saturated_fat_g": {
+        "value": 1.0,
+        "n": 51,
+        "fabricated": 3
+      },
+      "carbohydrate_g": {
+        "value": 1.0,
+        "n": 60,
+        "fabricated": 0
+      },
+      "sugars_g": {
+        "value": 1.0,
+        "n": 54,
+        "fabricated": 0
+      },
+      "fiber_g": {
+        "value": 1.0,
+        "n": 12,
+        "fabricated": 2
+      },
+      "protein_g": {
+        "value": 0.9649122807017544,
+        "n": 57,
+        "fabricated": 0
+      },
+      "salt_g": {
+        "value": 0.9629629629629629,
+        "n": 54,
+        "fabricated": 0
+      }
+    }
+  },
+  "consistency": {
+    "ocr_llm": {
+      "n_images": 20,
+      "inconsistent": 10,
+      "image_ids": [
+        "off_0001",
+        "off_0002",
+        "off_0007",
+        "off_0008",
+        "off_0009",
+        "off_0010",
+        "tr_0001",
+        "tr_0003",
+        "tr_0004",
+        "tr_0008"
+      ]
+    },
+    "vlm": {
+      "n_images": 20,
+      "inconsistent": 3,
+      "image_ids": [
+        "off_0001",
+        "tr_0004",
+        "tr_0010"
+      ]
+    }
+  },
+  "retries": {
+    "ocr_llm": {
+      "calls": 60,
+      "calls_retried": 5,
+      "retries": 6,
+      "failed_after_retries": 0,
+      "reasons": {}
+    },
+    "vlm": {
+      "calls": 60,
+      "calls_retried": 8,
+      "retries": 11,
+      "failed_after_retries": 0,
+      "reasons": {}
+    }
+  },
+  "groups": {
+    "category": {
+      "allergen": {
+        "ocr_llm": {
+          "n_questions": 25,
+          "valid_json": {
+            "value": 1.0,
+            "k": 25,
+            "n": 25,
+            "ci_low": 0.8668035060468213,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.88,
+            "k": 22,
+            "n": 25,
+            "ci_low": 0.7004380781662651,
+            "ci_high": 0.9583325864293191
+          },
+          "accuracy_on_valid": {
+            "value": 0.88,
+            "k": 22,
+            "n": 25,
+            "ci_low": 0.7004380781662651,
+            "ci_high": 0.9583325864293191
+          },
+          "list_f1_mean": 0.85,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.34536082474226804,
+            "k": 67,
+            "n": 194,
+            "ci_low": 0.2820380724811232,
+            "ci_high": 0.41468900615147986
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 27,
+            "ci_low": 6.938893903907228e-18,
+            "ci_high": 0.12455903714463581
+          },
+          "reference_unit_accuracy": {
+            "value": 0.68,
+            "k": 17,
+            "n": 25,
+            "ci_low": 0.48409913734576715,
+            "ci_high": 0.8279501248310887
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.9047619047619048,
+            "f1": 0.9500000000000001,
+            "tp": 19,
+            "fp": 0,
+            "fn": 2
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 2,
+          "warning_recall": {
+            "value": 0.9487179487179487,
+            "k": 37,
+            "n": 39,
+            "ci_low": 0.8311406095436208,
+            "ci_high": 0.9858223423536004
+          },
+          "latency_ms": {
+            "p50": 3130.1170000224374,
+            "p95": 6098.608900024556,
+            "mean": 3410.250685084611,
+            "n": 25
+          },
+          "stage_ms_mean": {
+            "preprocess": 463.92597667872906,
+            "ocr": 697.6078550401144,
+            "llm": 2240.1973333605565,
+            "parse": 0.207694957498461
+          },
+          "cost_usd_per_query": 0.000786416,
+          "cost_usd_per_1000": 0.786416,
+          "tokens_in_mean": 521.72,
+          "tokens_out_mean": 251.96
+        },
+        "vlm": {
+          "n_questions": 25,
+          "valid_json": {
+            "value": 1.0,
+            "k": 25,
+            "n": 25,
+            "ci_low": 0.8668035060468213,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.96,
+            "k": 24,
+            "n": 25,
+            "ci_low": 0.8045552759497747,
+            "ci_high": 0.9929039496133008
+          },
+          "accuracy_on_valid": {
+            "value": 0.96,
+            "k": 24,
+            "n": 25,
+            "ci_low": 0.8045552759497747,
+            "ci_high": 0.9929039496133008
+          },
+          "list_f1_mean": 0.98,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.9845360824742269,
+            "k": 191,
+            "n": 194,
+            "ci_low": 0.9555278813213692,
+            "ci_high": 0.9947272722964746
+          },
+          "fabricated_fields": {
+            "value": 0.07407407407407407,
+            "k": 2,
+            "n": 27,
+            "ci_low": 0.020554221697383523,
+            "ci_high": 0.2336997729073062
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 25,
+            "n": 25,
+            "ci_low": 0.8668035060468213,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.9444444444444444,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 39,
+            "n": 39,
+            "ci_low": 0.9103301463997611,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2278.833374963142,
+            "p95": 6996.521616622342,
+            "mean": 3333.3242450794205,
+            "n": 25
+          },
+          "stage_ms_mean": {
+            "preprocess": 60.965814953669906,
+            "vlm": 3262.558455031831,
+            "parse": 0.217518275603652
+          },
+          "cost_usd_per_query": 0.001081312,
+          "cost_usd_per_1000": 1.081312,
+          "tokens_in_mean": 1298.04,
+          "tokens_out_mean": 276.76
+        }
+      },
+      "nutrition": {
+        "ocr_llm": {
+          "n_questions": 24,
+          "valid_json": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.4166666666666667,
+            "k": 10,
+            "n": 24,
+            "ci_low": 0.24467347246538232,
+            "ci_high": 0.6116566235061137
+          },
+          "accuracy_on_valid": {
+            "value": 0.4166666666666667,
+            "k": 10,
+            "n": 24,
+            "ci_low": 0.24467347246538232,
+            "ci_high": 0.6116566235061137
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.3240223463687151,
+            "k": 58,
+            "n": 179,
+            "ci_low": 0.25978117419255486,
+            "ci_high": 0.3956582881617452
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 29,
+            "ci_low": 0.0,
+            "ci_high": 0.11697359446555587
+          },
+          "reference_unit_accuracy": {
+            "value": 0.6666666666666666,
+            "k": 16,
+            "n": 24,
+            "ci_low": 0.4670595949408046,
+            "ci_high": 0.8202802131162036
+          },
+          "allergens": {
+            "precision": 0.9230769230769231,
+            "recall": 0.75,
+            "f1": 0.8275862068965517,
+            "tp": 12,
+            "fp": 1,
+            "fn": 4
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 4,
+          "warning_recall": {
+            "value": 0.8888888888888888,
+            "k": 32,
+            "n": 36,
+            "ci_low": 0.7468487098496367,
+            "ci_high": 0.9559343109125816
+          },
+          "latency_ms": {
+            "p50": 2814.3990420212504,
+            "p95": 6598.488931261819,
+            "mean": 3445.152645916096,
+            "n": 24
+          },
+          "stage_ms_mean": {
+            "preprocess": 496.9691164951655,
+            "ocr": 862.4951596648316,
+            "llm": 2074.6062949644206,
+            "parse": 0.23121345050943395
+          },
+          "cost_usd_per_query": 0.000771525,
+          "cost_usd_per_1000": 0.771525,
+          "tokens_in_mean": 601.9583333333334,
+          "tokens_out_mean": 236.375
+        },
+        "vlm": {
+          "n_questions": 24,
+          "valid_json": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.9888268156424581,
+            "k": 177,
+            "n": 179,
+            "ci_low": 0.9601819974199571,
+            "ci_high": 0.9969306071514316
+          },
+          "fabricated_fields": {
+            "value": 0.10344827586206896,
+            "k": 3,
+            "n": 29,
+            "ci_low": 0.035814240381301043,
+            "ci_high": 0.26385447247069155
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 36,
+            "n": 36,
+            "ci_low": 0.9035781695514236,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3134.94172951323,
+            "p95": 4601.5476437460175,
+            "mean": 3266.0058837088095,
+            "n": 24
+          },
+          "stage_ms_mean": {
+            "preprocess": 68.72736275060258,
+            "vlm": 3188.343934047831,
+            "parse": 0.20701037525820234
+          },
+          "cost_usd_per_query": 0.001024675,
+          "cost_usd_per_1000": 1.024675,
+          "tokens_in_mean": 1298.9166666666667,
+          "tokens_out_mean": 254
+        }
+      },
+      "unanswerable": {
+        "ocr_llm": {
+          "n_questions": 11,
+          "valid_json": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 11,
+            "ci_low": 2.7755575615628914e-17,
+            "ci_high": 0.2588400172488141
+          },
+          "field_accuracy": {
+            "value": 0.27906976744186046,
+            "k": 24,
+            "n": 86,
+            "ci_low": 0.195285453305378,
+            "ci_high": 0.3817479031798136
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 13,
+            "ci_low": 0.0,
+            "ci_high": 0.22810184305529166
+          },
+          "reference_unit_accuracy": {
+            "value": 0.7272727272727273,
+            "k": 8,
+            "n": 11,
+            "ci_low": 0.4343497069897537,
+            "ci_high": 0.9025411942607853
+          },
+          "allergens": {
+            "precision": 0.8333333333333334,
+            "recall": 0.625,
+            "f1": 0.7142857142857143,
+            "tp": 5,
+            "fp": 1,
+            "fn": 3
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 3,
+          "warning_recall": {
+            "value": 0.6666666666666666,
+            "k": 6,
+            "n": 9,
+            "ci_low": 0.35419734749908977,
+            "ci_high": 0.879418401317257
+          },
+          "latency_ms": {
+            "p50": 2401.7645830172114,
+            "p95": 4023.26250000624,
+            "mean": 2656.111609730446,
+            "n": 11
+          },
+          "stage_ms_mean": {
+            "preprocess": 493.6270947377621,
+            "ocr": 611.7664847300726,
+            "llm": 1542.3489393698137,
+            "parse": 0.18954526273195038
+          },
+          "cost_usd_per_query": 0.0006848272727272728,
+          "cost_usd_per_1000": 0.6848272727272727,
+          "tokens_in_mean": 432,
+          "tokens_out_mean": 222.0909090909091
+        },
+        "vlm": {
+          "n_questions": 11,
+          "valid_json": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 11,
+            "ci_low": 2.7755575615628914e-17,
+            "ci_high": 0.2588400172488141
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 86,
+            "n": 86,
+            "ci_low": 0.9572402984808819,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 13,
+            "ci_low": 0.0,
+            "ci_high": 0.22810184305529166
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 11,
+            "n": 11,
+            "ci_low": 0.7411599827511859,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2147.568499960471,
+            "p95": 4194.783000013558,
+            "mean": 2490.5361363621937,
+            "n": 11
+          },
+          "stage_ms_mean": {
+            "preprocess": 77.87168919722635,
+            "vlm": 2403.8511476193726,
+            "parse": 0.19902271874756974
+          },
+          "cost_usd_per_query": 0.0009834181818181818,
+          "cost_usd_per_1000": 0.9834181818181819,
+          "tokens_in_mean": 1292.4545454545455,
+          "tokens_out_mean": 238.27272727272728
+        }
+      }
+    },
+    "source": {
+      "openfoodfacts": {
+        "ocr_llm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.8333333333333334,
+            "k": 25,
+            "n": 30,
+            "ci_low": 0.6643529481431982,
+            "ci_high": 0.9266356575964831
+          },
+          "accuracy_on_valid": {
+            "value": 0.8333333333333334,
+            "k": 25,
+            "n": 30,
+            "ci_low": 0.6643529481431982,
+            "ci_high": 0.9266356575964831
+          },
+          "list_f1_mean": 0.9285714285714286,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 0.5349794238683128,
+            "k": 130,
+            "n": 243,
+            "ci_low": 0.47220957505184497,
+            "ci_high": 0.5966605019530036
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 18,
+            "ci_low": 0.0,
+            "ci_high": 0.1758845505823749
+          },
+          "reference_unit_accuracy": {
+            "value": 0.9333333333333333,
+            "k": 28,
+            "n": 30,
+            "ci_low": 0.7867618227892791,
+            "ci_high": 0.9815233646723066
+          },
+          "allergens": {
+            "precision": 0.9166666666666666,
+            "recall": 0.7333333333333333,
+            "f1": 0.8148148148148148,
+            "tp": 22,
+            "fp": 2,
+            "fn": 8
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.9629629629629629,
+            "f1": 0.9811320754716981,
+            "tp": 26,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 8,
+          "warning_recall": {
+            "value": 0.8596491228070176,
+            "k": 49,
+            "n": 57,
+            "ci_low": 0.746752921041072,
+            "ci_high": 0.9271281077287171
+          },
+          "latency_ms": {
+            "p50": 3070.216749998508,
+            "p95": 7736.178351924174,
+            "mean": 3644.7012041326766,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 490.5268556671217,
+            "ocr": 920.5577874342756,
+            "llm": 2223.062759670817,
+            "parse": 0.2288236612609277
+          },
+          "cost_usd_per_query": 0.0008327333333333334,
+          "cost_usd_per_1000": 0.8327333333333333,
+          "tokens_in_mean": 645.5,
+          "tokens_out_mean": 255.63333333333333
+        },
+        "vlm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.9666666666666667,
+            "k": 29,
+            "n": 30,
+            "ci_low": 0.8332924860304112,
+            "ci_high": 0.9940915620051425
+          },
+          "accuracy_on_valid": {
+            "value": 0.9666666666666667,
+            "k": 29,
+            "n": 30,
+            "ci_low": 0.8332924860304112,
+            "ci_high": 0.9940915620051425
+          },
+          "list_f1_mean": 0.9714285714285714,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 243,
+            "n": 243,
+            "ci_low": 0.9844369830693043,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 18,
+            "ci_low": 0.0,
+            "ci_high": 0.1758845505823749
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 0.967741935483871,
+            "recall": 1.0,
+            "f1": 0.9836065573770492,
+            "tp": 30,
+            "fp": 1,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.9629629629629629,
+            "f1": 0.9811320754716981,
+            "tp": 26,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 57,
+            "n": 57,
+            "ci_low": 0.936858991216536,
+            "ci_high": 0.9999999999999999
+          },
+          "latency_ms": {
+            "p50": 2848.936791997403,
+            "p95": 6280.615975023831,
+            "mean": 3449.8524681703807,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 46.779416664503515,
+            "vlm": 3392.505088865679,
+            "parse": 0.21207772272949418
+          },
+          "cost_usd_per_query": 0.0010672166666666667,
+          "cost_usd_per_1000": 1.0672166666666667,
+          "tokens_in_mean": 1308.5,
+          "tokens_out_mean": 269.8666666666667
+        }
+      },
+      "own_photo": {
+        "ocr_llm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.6,
+            "k": 18,
+            "n": 30,
+            "ci_low": 0.42320052498273836,
+            "ci_high": 0.7540960567391659
+          },
+          "accuracy_on_valid": {
+            "value": 0.6,
+            "k": 18,
+            "n": 30,
+            "ci_low": 0.42320052498273836,
+            "ci_high": 0.7540960567391659
+          },
+          "list_f1_mean": 0.6666666666666666,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.08796296296296297,
+            "k": 19,
+            "n": 216,
+            "ci_low": 0.05703520495946203,
+            "ci_high": 0.13329092076014704
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 51,
+            "ci_low": 0.0,
+            "ci_high": 0.07004901388726806
+          },
+          "reference_unit_accuracy": {
+            "value": 0.43333333333333335,
+            "k": 13,
+            "n": 30,
+            "ci_low": 0.2737723743061511,
+            "ci_high": 0.6080299045459127
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 1,
+          "warning_recall": {
+            "value": 0.9629629629629629,
+            "k": 26,
+            "n": 27,
+            "ci_low": 0.8171614606584348,
+            "ci_high": 0.9934320234669025
+          },
+          "latency_ms": {
+            "p50": 2602.046957996208,
+            "p95": 4931.159873076831,
+            "mean": 2927.2040737385396,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 474.65001949846436,
+            "ocr": 575.092597232045,
+            "llm": 1868.9813318701151,
+            "parse": 0.19872616006371877
+          },
+          "cost_usd_per_query": 0.0006909366666666667,
+          "cost_usd_per_1000": 0.6909366666666668,
+          "tokens_in_mean": 429.23333333333335,
+          "tokens_out_mean": 224.86666666666667
+        },
+        "vlm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.9768518518518519,
+            "k": 211,
+            "n": 216,
+            "ci_low": 0.9469652554392134,
+            "ci_high": 0.9900730485032616
+          },
+          "fabricated_fields": {
+            "value": 0.09803921568627451,
+            "k": 5,
+            "n": 51,
+            "ci_low": 0.04260744495307697,
+            "ci_high": 0.2097848995445307
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 27,
+            "n": 27,
+            "ci_low": 0.8754409628553641,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2578.46241700463,
+            "p95": 5387.628383008996,
+            "mean": 2853.919026362322,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 87.56027203635313,
+            "vlm": 2758.380858359548,
+            "parse": 0.20777080402088663
+          },
+          "cost_usd_per_query": 0.0010142033333333334,
+          "cost_usd_per_1000": 1.0142033333333333,
+          "tokens_in_mean": 1286.2333333333333,
+          "tokens_out_mean": 251.33333333333334
+        }
+      }
+    },
+    "label_language": {
+      "de": {
+        "ocr_llm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 15,
+            "n": 15,
+            "ci_low": 0.7961107336956521,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "latency_ms": {
+            "p50": 2636.523208988365,
+            "p95": 3149.592995882267,
+            "mean": 2566.8079306487925,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 292.9312776735363,
+            "ocr": 359.62626365168643,
+            "llm": 1905.7046116601366,
+            "parse": 0.2420833334326744
+          },
+          "cost_usd_per_query": 0.0007356666666666667,
+          "cost_usd_per_1000": 0.7356666666666667,
+          "tokens_in_mean": 388.3333333333333,
+          "tokens_out_mean": 247.66666666666666
+        },
+        "vlm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 15,
+            "n": 15,
+            "ci_low": 0.7961107336956521,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "latency_ms": {
+            "p50": 2979.2753340443596,
+            "p95": 6947.573483426822,
+            "mean": 4028.623556039141,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 14.69918031943962,
+            "vlm": 4001.5843893246106,
+            "parse": 0.17794431187212467
+          },
+          "cost_usd_per_query": 0.0010426333333333332,
+          "cost_usd_per_1000": 1.0426333333333333,
+          "tokens_in_mean": 1314.3333333333333,
+          "tokens_out_mean": 259.3333333333333
+        }
+      },
+      "es": {
+        "ocr_llm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.6666666666666666,
+            "k": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "accuracy_on_valid": {
+            "value": 0.6666666666666666,
+            "k": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.125,
+            "k": 3,
+            "n": 24,
+            "ci_low": 0.04344255039315584,
+            "ci_high": 0.3100428814785757
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2672.336957999505,
+            "p95": 4819.043958850671,
+            "mean": 3391.5286806489653,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 250.14276397026455,
+            "ocr": 340.2577223217425,
+            "llm": 2792.629931025052,
+            "parse": 0.20736100850626826
+          },
+          "cost_usd_per_query": 0.0007376666666666666,
+          "cost_usd_per_1000": 0.7376666666666666,
+          "tokens_in_mean": 361.6666666666667,
+          "tokens_out_mean": 251.66666666666666
+        },
+        "vlm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3279.6125839813612,
+            "p95": 3829.2470084386878,
+            "mean": 3335.523292014841,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 15.91905567329377,
+            "vlm": 3307.00237499938,
+            "parse": 0.21706932845215002
+          },
+          "cost_usd_per_query": 0.0010944,
+          "cost_usd_per_1000": 1.0944,
+          "tokens_in_mean": 1314.6666666666667,
+          "tokens_out_mean": 280
+        }
+      },
+      "fr": {
+        "ocr_llm": {
+          "n_questions": 24,
+          "valid_json": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.8333333333333334,
+            "k": 20,
+            "n": 24,
+            "ci_low": 0.6414652961213058,
+            "ci_high": 0.9332143199927109
+          },
+          "accuracy_on_valid": {
+            "value": 0.8333333333333334,
+            "k": 20,
+            "n": 24,
+            "ci_low": 0.6414652961213058,
+            "ci_high": 0.9332143199927109
+          },
+          "list_f1_mean": 0.9166666666666666,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 0.5490196078431373,
+            "k": 112,
+            "n": 204,
+            "ci_low": 0.4804583078596848,
+            "ci_high": 0.615768818952272
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 0.9166666666666666,
+            "k": 22,
+            "n": 24,
+            "ci_low": 0.741507847985494,
+            "ci_high": 0.9768416721570266
+          },
+          "allergens": {
+            "precision": 0.8888888888888888,
+            "recall": 0.6666666666666666,
+            "f1": 0.761904761904762,
+            "tp": 16,
+            "fp": 2,
+            "fn": 8
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1": 0.975609756097561,
+            "tp": 20,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 8,
+          "warning_recall": {
+            "value": 0.8222222222222222,
+            "k": 37,
+            "n": 45,
+            "ci_low": 0.6866989315634587,
+            "ci_high": 0.9070572107414617
+          },
+          "latency_ms": {
+            "p50": 3176.6186245076824,
+            "p95": 8313.299589327657,
+            "mean": 3811.084428753626,
+            "n": 24
+          },
+          "stage_ms_mean": {
+            "preprocess": 545.274314378427,
+            "ocr": 1063.211736046166,
+            "llm": 2191.536631752873,
+            "parse": 0.22984903383379182
+          },
+          "cost_usd_per_query": 0.00085675,
+          "cost_usd_per_1000": 0.85675,
+          "tokens_in_mean": 713.125,
+          "tokens_out_mean": 257.125
+        },
+        "vlm": {
+          "n_questions": 24,
+          "valid_json": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.9583333333333334,
+            "k": 23,
+            "n": 24,
+            "ci_low": 0.7975777375115778,
+            "ci_high": 0.992606734645195
+          },
+          "accuracy_on_valid": {
+            "value": 0.9583333333333334,
+            "k": 23,
+            "n": 24,
+            "ci_low": 0.7975777375115778,
+            "ci_high": 0.992606734645195
+          },
+          "list_f1_mean": 0.9666666666666667,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 204,
+            "n": 204,
+            "ci_low": 0.9815166934819592,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9795918367346939,
+            "tp": 24,
+            "fp": 1,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.9523809523809523,
+            "f1": 0.975609756097561,
+            "tp": 20,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 45,
+            "n": 45,
+            "ci_low": 0.9213457380593594,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2495.3344374953303,
+            "p95": 4888.600881269667,
+            "mean": 3391.797229206228,
+            "n": 24
+          },
+          "stage_ms_mean": {
+            "preprocess": 54.64699133153772,
+            "vlm": 3327.0580155416005,
+            "parse": 0.2157204483713334
+          },
+          "cost_usd_per_query": 0.0010668916666666667,
+          "cost_usd_per_1000": 1.0668916666666668,
+          "tokens_in_mean": 1307,
+          "tokens_out_mean": 269.9166666666667
+        }
+      },
+      "tr": {
+        "ocr_llm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.6,
+            "k": 18,
+            "n": 30,
+            "ci_low": 0.42320052498273836,
+            "ci_high": 0.7540960567391659
+          },
+          "accuracy_on_valid": {
+            "value": 0.6,
+            "k": 18,
+            "n": 30,
+            "ci_low": 0.42320052498273836,
+            "ci_high": 0.7540960567391659
+          },
+          "list_f1_mean": 0.6666666666666666,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.08796296296296297,
+            "k": 19,
+            "n": 216,
+            "ci_low": 0.05703520495946203,
+            "ci_high": 0.13329092076014704
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 51,
+            "ci_low": 0.0,
+            "ci_high": 0.07004901388726806
+          },
+          "reference_unit_accuracy": {
+            "value": 0.43333333333333335,
+            "k": 13,
+            "n": 30,
+            "ci_low": 0.2737723743061511,
+            "ci_high": 0.6080299045459127
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 1,
+          "warning_recall": {
+            "value": 0.9629629629629629,
+            "k": 26,
+            "n": 27,
+            "ci_low": 0.8171614606584348,
+            "ci_high": 0.9934320234669025
+          },
+          "latency_ms": {
+            "p50": 2602.046957996208,
+            "p95": 4931.159873076831,
+            "mean": 2927.2040737385396,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 474.65001949846436,
+            "ocr": 575.092597232045,
+            "llm": 1868.9813318701151,
+            "parse": 0.19872616006371877
+          },
+          "cost_usd_per_query": 0.0006909366666666667,
+          "cost_usd_per_1000": 0.6909366666666668,
+          "tokens_in_mean": 429.23333333333335,
+          "tokens_out_mean": 224.86666666666667
+        },
+        "vlm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.9768518518518519,
+            "k": 211,
+            "n": 216,
+            "ci_low": 0.9469652554392134,
+            "ci_high": 0.9900730485032616
+          },
+          "fabricated_fields": {
+            "value": 0.09803921568627451,
+            "k": 5,
+            "n": 51,
+            "ci_low": 0.04260744495307697,
+            "ci_high": 0.2097848995445307
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 27,
+            "n": 27,
+            "ci_low": 0.8754409628553641,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2578.46241700463,
+            "p95": 5387.628383008996,
+            "mean": 2853.919026362322,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 87.56027203635313,
+            "vlm": 2758.380858359548,
+            "parse": 0.20777080402088663
+          },
+          "cost_usd_per_query": 0.0010142033333333334,
+          "cost_usd_per_1000": 1.0142033333333333,
+          "tokens_in_mean": 1286.2333333333333,
+          "tokens_out_mean": 251.33333333333334
+        }
+      }
+    },
+    "hard_case": {
+      "(none)": {
+        "ocr_llm": {
+          "n_questions": 12,
+          "valid_json": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.9166666666666666,
+            "k": 11,
+            "n": 12,
+            "ci_low": 0.6461140782014047,
+            "ci_high": 0.9851352905492264
+          },
+          "accuracy_on_valid": {
+            "value": 0.9166666666666666,
+            "k": 11,
+            "n": 12,
+            "ci_low": 0.6461140782014047,
+            "ci_high": 0.9851352905492264
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "field_accuracy": {
+            "value": 0.6145833333333334,
+            "k": 59,
+            "n": 96,
+            "ci_low": 0.5146051824336462,
+            "ci_high": 0.7057438504344169
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "tp": 6,
+            "fp": 2,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3067.816374998074,
+            "p95": 4245.58077949332,
+            "mean": 3079.7908645812036,
+            "n": 12
+          },
+          "stage_ms_mean": {
+            "preprocess": 549.8813992405,
+            "ocr": 805.3161631639038,
+            "llm": 1716.1660278313018,
+            "parse": 0.25799991756988067
+          },
+          "cost_usd_per_query": 0.000784575,
+          "cost_usd_per_1000": 0.784575,
+          "tokens_in_mean": 559,
+          "tokens_out_mean": 246.75
+        },
+        "vlm": {
+          "n_questions": 12,
+          "valid_json": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 96,
+            "n": 96,
+            "ci_low": 0.9615230525151842,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 1907.2956454765517,
+            "p95": 4074.6324787905896,
+            "mean": 2461.70829841382,
+            "n": 12
+          },
+          "stage_ms_mean": {
+            "preprocess": 79.99169450098027,
+            "vlm": 2372.9541250747084,
+            "parse": 0.21484025152555355
+          },
+          "cost_usd_per_query": 0.001003475,
+          "cost_usd_per_1000": 1.003475,
+          "tokens_in_mean": 1297,
+          "tokens_out_mean": 245.75
+        }
+      },
+      "blurry": {
+        "ocr_llm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.5555555555555556,
+            "k": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "accuracy_on_valid": {
+            "value": 0.5555555555555556,
+            "k": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "list_f1_mean": 0.5,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 2,
+            "ci_low": 0.0,
+            "ci_high": 0.6576280471103807
+          },
+          "field_accuracy": {
+            "value": 0.041666666666666664,
+            "k": 3,
+            "n": 72,
+            "ci_low": 0.01427054877259009,
+            "ci_high": 0.11549464605452325
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 9,
+            "ci_low": 0.0,
+            "ci_high": 0.2991527535509594
+          },
+          "reference_unit_accuracy": {
+            "value": 0.5555555555555556,
+            "k": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1": 0.8750000000000001,
+            "tp": 7,
+            "fp": 0,
+            "fn": 2
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 2,
+          "warning_recall": {
+            "value": 0.8666666666666667,
+            "k": 13,
+            "n": 15,
+            "ci_low": 0.6211750079348376,
+            "ci_high": 0.9626395301086407
+          },
+          "latency_ms": {
+            "p50": 2463.7628750060685,
+            "p95": 4831.818858580664,
+            "mean": 2880.317231672557,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 299.01780100125404,
+            "ocr": 380.56493989036727,
+            "llm": 2192.5717733425295,
+            "parse": 0.18260178492508
+          },
+          "cost_usd_per_query": 0.0006537333333333334,
+          "cost_usd_per_1000": 0.6537333333333334,
+          "tokens_in_mean": 320.77777777777777,
+          "tokens_out_mean": 223
+        },
+        "vlm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 2,
+            "ci_low": 0.0,
+            "ci_high": 0.6576280471103807
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 72,
+            "n": 72,
+            "ci_low": 0.9493470601886036,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 9,
+            "ci_low": 0.0,
+            "ci_high": 0.2991527535509594
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 15,
+            "n": 15,
+            "ci_low": 0.7961107336956521,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2364.3380829598755,
+            "p95": 3646.035533619579,
+            "mean": 2497.592152878901,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 38.147384339633085,
+            "vlm": 2448.803273223651,
+            "parse": 0.192087984436916
+          },
+          "cost_usd_per_query": 0.0010333666666666667,
+          "cost_usd_per_1000": 1.0333666666666668,
+          "tokens_in_mean": 1308.4444444444443,
+          "tokens_out_mean": 256.3333333333333
+        }
+      },
+      "curved": {
+        "ocr_llm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.5666666666666667,
+            "k": 17,
+            "n": 30,
+            "ci_low": 0.3919700954540873,
+            "ci_high": 0.7262276256938489
+          },
+          "accuracy_on_valid": {
+            "value": 0.5666666666666667,
+            "k": 17,
+            "n": 30,
+            "ci_low": 0.3919700954540873,
+            "ci_high": 0.7262276256938489
+          },
+          "list_f1_mean": 0.5,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.11904761904761904,
+            "k": 25,
+            "n": 210,
+            "ci_low": 0.08194943107124655,
+            "ci_high": 0.16983319681780776
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 48,
+            "ci_low": 0.0,
+            "ci_high": 0.0741026511527422
+          },
+          "reference_unit_accuracy": {
+            "value": 0.5,
+            "k": 15,
+            "n": 30,
+            "ci_low": 0.33153851227173764,
+            "ci_high": 0.6684614877282624
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "tp": 9,
+            "fp": 0,
+            "fn": 9
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 9,
+          "warning_recall": {
+            "value": 0.7,
+            "k": 21,
+            "n": 30,
+            "ci_low": 0.5212387898833981,
+            "ci_high": 0.8333543735604105
+          },
+          "latency_ms": {
+            "p50": 2640.7734794775024,
+            "p95": 5524.392943756539,
+            "mean": 3003.3496473353202,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 440.98252787371166,
+            "ocr": 572.8041832335293,
+            "llm": 1981.0546124373407,
+            "parse": 0.20253038965165615
+          },
+          "cost_usd_per_query": 0.0006804833333333333,
+          "cost_usd_per_1000": 0.6804833333333333,
+          "tokens_in_mean": 397.1666666666667,
+          "tokens_out_mean": 224.53333333333333
+        },
+        "vlm": {
+          "n_questions": 30,
+          "valid_json": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 7,
+            "ci_low": 0.0,
+            "ci_high": 0.35433884297520657
+          },
+          "field_accuracy": {
+            "value": 0.9761904761904762,
+            "k": 205,
+            "n": 210,
+            "ci_low": 0.9454834680588895,
+            "ci_high": 0.9897882470797925
+          },
+          "fabricated_fields": {
+            "value": 0.10416666666666667,
+            "k": 5,
+            "n": 48,
+            "ci_low": 0.045321050901178245,
+            "ci_high": 0.2216768812614093
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 30,
+            "n": 30,
+            "ci_low": 0.8864829086095221,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2493.8969794893637,
+            "p95": 6109.267364238623,
+            "mean": 2973.245137563208,
+            "n": 30
+          },
+          "stage_ms_mean": {
+            "preprocess": 73.33759153649832,
+            "vlm": 2891.061279231993,
+            "parse": 0.20548326040928563
+          },
+          "cost_usd_per_query": 0.0010239133333333334,
+          "cost_usd_per_1000": 1.0239133333333335,
+          "tokens_in_mean": 1292.7666666666667,
+          "tokens_out_mean": 254.43333333333334
+        }
+      },
+      "faded": {
+        "ocr_llm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.8333333333333334,
+            "k": 20,
+            "n": 24,
+            "ci_low": 0.6414652961213058,
+            "ci_high": 0.9332143199927109
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3172.0992909977213,
+            "p95": 8058.884116326225,
+            "mean": 4777.475291339215,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 381.903250333077,
+            "ocr": 460.386333676676,
+            "llm": 3926.6796246520244,
+            "parse": 0.2356249994287888
+          },
+          "cost_usd_per_query": 0.0008038333333333334,
+          "cost_usd_per_1000": 0.8038333333333334,
+          "tokens_in_mean": 485,
+          "tokens_out_mean": 263.3333333333333
+        },
+        "vlm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 24,
+            "n": 24,
+            "ci_low": 0.8620194241710247,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3097.906959010288,
+            "p95": 4177.899008418899,
+            "mean": 2977.9023336789883,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 15.6491666372555,
+            "vlm": 2952.749625003586,
+            "parse": 0.19405566854402423
+          },
+          "cost_usd_per_query": 0.001048,
+          "cost_usd_per_1000": 1.048,
+          "tokens_in_mean": 1310,
+          "tokens_out_mean": 262
+        }
+      },
+      "glare": {
+        "ocr_llm": {
+          "n_questions": 12,
+          "valid_json": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.5,
+            "k": 6,
+            "n": 12,
+            "ci_low": 0.2537781703934222,
+            "ci_high": 0.7462218296065778
+          },
+          "accuracy_on_valid": {
+            "value": 0.5,
+            "k": 6,
+            "n": 12,
+            "ci_low": 0.2537781703934222,
+            "ci_high": 0.7462218296065778
+          },
+          "list_f1_mean": 0.5,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 0.06060606060606061,
+            "k": 6,
+            "n": 99,
+            "ci_low": 0.028069414889737472,
+            "ci_high": 0.12596941764495667
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 9,
+            "ci_low": 0.0,
+            "ci_high": 0.2991527535509594
+          },
+          "reference_unit_accuracy": {
+            "value": 0.5,
+            "k": 6,
+            "n": 12,
+            "ci_low": 0.2537781703934222,
+            "ci_high": 0.7462218296065778
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 6
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 6,
+          "warning_recall": {
+            "value": 0.3333333333333333,
+            "k": 3,
+            "n": 9,
+            "ci_low": 0.12058159868274293,
+            "ci_high": 0.6458026525009102
+          },
+          "latency_ms": {
+            "p50": 2712.542041525012,
+            "p95": 6138.192268752027,
+            "mean": 3285.3681007545674,
+            "n": 12
+          },
+          "stage_ms_mean": {
+            "preprocess": 511.8450000930655,
+            "ocr": 583.6875414145956,
+            "llm": 2181.3997775946823,
+            "parse": 0.18670456969023994
+          },
+          "cost_usd_per_query": 0.0006567,
+          "cost_usd_per_1000": 0.6567,
+          "tokens_in_mean": 364,
+          "tokens_out_mean": 219
+        },
+        "vlm": {
+          "n_questions": 12,
+          "valid_json": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 4,
+            "ci_low": 0.0,
+            "ci_high": 0.48990002040399916
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 99,
+            "n": 99,
+            "ci_low": 0.9626454664260378,
+            "ci_high": 1.0
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 9,
+            "ci_low": 0.0,
+            "ci_high": 0.2991527535509594
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2649.595187511295,
+            "p95": 4409.389693726553,
+            "mean": 2864.262993243756,
+            "n": 12
+          },
+          "stage_ms_mean": {
+            "preprocess": 90.35520467538542,
+            "vlm": 2765.7381528357896,
+            "parse": 0.21476724941749126
+          },
+          "cost_usd_per_query": 0.0010217666666666667,
+          "cost_usd_per_1000": 1.0217666666666667,
+          "tokens_in_mean": 1285.75,
+          "tokens_out_mean": 254.41666666666666
+        }
+      },
+      "misaligned_table": {
+        "ocr_llm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "accuracy_on_valid": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.0,
+            "k": 0,
+            "n": 24,
+            "ci_low": 0.0,
+            "ci_high": 0.13798057582897535
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "allergens": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3323.5649169655517,
+            "p95": 3772.570454812376,
+            "mean": 3418.2206806532727,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 549.2678753410777,
+            "ocr": 951.6440416725042,
+            "llm": 1908.8802916424659,
+            "parse": 0.23633297920847932
+          },
+          "cost_usd_per_query": 0.0008286333333333333,
+          "cost_usd_per_1000": 0.8286333333333333,
+          "tokens_in_mean": 617.6666666666666,
+          "tokens_out_mean": 257.3333333333333
+        },
+        "vlm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.8333333333333334,
+            "k": 20,
+            "n": 24,
+            "ci_low": 0.6414652961213058,
+            "ci_high": 0.9332143199927109
+          },
+          "fabricated_fields": {
+            "value": 0.6666666666666666,
+            "k": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2454.9962080200203,
+            "p95": 6312.126882979646,
+            "mean": 3861.781263665762,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 87.80770768256237,
+            "vlm": 3766.082430665847,
+            "parse": 0.24451400774220625
+          },
+          "cost_usd_per_query": 0.0011163,
+          "cost_usd_per_1000": 1.1163,
+          "tokens_in_mean": 1287.6666666666667,
+          "tokens_out_mean": 292
+        }
+      },
+      "multilingual": {
+        "ocr_llm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.7777777777777778,
+            "k": 7,
+            "n": 9,
+            "ci_low": 0.4525833436728054,
+            "ci_high": 0.9367762376877727
+          },
+          "accuracy_on_valid": {
+            "value": 0.7777777777777778,
+            "k": 7,
+            "n": 9,
+            "ci_low": 0.4525833436728054,
+            "ci_high": 0.9367762376877727
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 1,
+            "ci_low": 0.0,
+            "ci_high": 0.7934567085261071
+          },
+          "field_accuracy": {
+            "value": 0.6363636363636364,
+            "k": 42,
+            "n": 66,
+            "ci_low": 0.5157941737921341,
+            "ci_high": 0.7419318805937907
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 0.7777777777777778,
+            "k": 7,
+            "n": 9,
+            "ci_low": 0.4525833436728054,
+            "ci_high": 0.9367762376877727
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "tp": 5,
+            "fp": 0,
+            "fn": 1
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 1,
+          "warning_recall": {
+            "value": 0.9333333333333333,
+            "k": 14,
+            "n": 15,
+            "ci_low": 0.7018292244757601,
+            "ci_high": 0.9881334113938051
+          },
+          "latency_ms": {
+            "p50": 3150.5779590224847,
+            "p95": 8126.019750186241,
+            "mean": 4374.085472334021,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 611.2855603310486,
+            "ocr": 1597.4926899006177,
+            "llm": 2156.6103562363423,
+            "parse": 0.19595387210655543
+          },
+          "cost_usd_per_query": 0.0009450999999999999,
+          "cost_usd_per_1000": 0.9450999999999999,
+          "tokens_in_mean": 1078.111111111111,
+          "tokens_out_mean": 248.66666666666666
+        },
+        "vlm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 1,
+            "ci_low": 0.0,
+            "ci_high": 0.7934567085261071
+          },
+          "field_accuracy": {
+            "value": 0.9848484848484849,
+            "k": 65,
+            "n": 66,
+            "ci_low": 0.9190388760177447,
+            "ci_high": 0.9973204284655434
+          },
+          "fabricated_fields": {
+            "value": 0.25,
+            "k": 3,
+            "n": 12,
+            "ci_low": 0.08894003962896138,
+            "ci_high": 0.53231033912066
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 15,
+            "n": 15,
+            "ci_low": 0.7961107336956521,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2525.293916987721,
+            "p95": 3736.5335415932345,
+            "mean": 2612.749574110947,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 77.38341199001297,
+            "vlm": 2526.033536893212,
+            "parse": 0.21022666219828856
+          },
+          "cost_usd_per_query": 0.0010384333333333334,
+          "cost_usd_per_1000": 1.0384333333333335,
+          "tokens_in_mean": 1294.7777777777778,
+          "tokens_out_mean": 260
+        }
+      },
+      "partially_hidden": {
+        "ocr_llm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "accuracy_on_valid": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 12,
+            "ci_low": 0.0,
+            "ci_high": 0.2425007574992425
+          },
+          "reference_unit_accuracy": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 1,
+          "warning_recall": {
+            "value": 0.6666666666666666,
+            "k": 2,
+            "n": 3,
+            "ci_low": 0.2076549551264879,
+            "ci_high": 0.9385096847238394
+          },
+          "latency_ms": {
+            "p50": 3150.5779590224847,
+            "p95": 4221.094583417289,
+            "mean": 3378.5475280019455,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 351.26416666510823,
+            "ocr": 747.2767500051608,
+            "llm": 2271.499694363835,
+            "parse": 0.18672229877362648
+          },
+          "cost_usd_per_query": 0.0006864999999999999,
+          "cost_usd_per_1000": 0.6864999999999999,
+          "tokens_in_mean": 488.3333333333333,
+          "tokens_out_mean": 216
+        },
+        "vlm": {
+          "n_questions": 3,
+          "valid_json": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": null,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.9166666666666666,
+            "k": 11,
+            "n": 12,
+            "ci_low": 0.6461140782014047,
+            "ci_high": 0.9851352905492264
+          },
+          "fabricated_fields": {
+            "value": 0.25,
+            "k": 3,
+            "n": 12,
+            "ci_low": 0.08894003962896138,
+            "ci_high": 0.53231033912066
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2525.293916987721,
+            "p95": 3220.1904419867788,
+            "mean": 2521.2090833229013,
+            "n": 3
+          },
+          "stage_ms_mean": {
+            "preprocess": 86.26273631428678,
+            "vlm": 2427.0331943407655,
+            "parse": 0.22356898989528418
+          },
+          "cost_usd_per_query": 0.0010025666666666666,
+          "cost_usd_per_1000": 1.0025666666666666,
+          "tokens_in_mean": 1286.3333333333333,
+          "tokens_out_mean": 246.66666666666666
+        }
+      },
+      "rotated": {
+        "ocr_llm": {
+          "n_questions": 6,
+          "valid_json": {
+            "value": 1.0,
+            "k": 6,
+            "n": 6,
+            "ci_low": 0.6096569663469354,
+            "ci_high": 0.9999999999999999
+          },
+          "accuracy": {
+            "value": 0.6666666666666666,
+            "k": 4,
+            "n": 6,
+            "ci_low": 0.29998832134152864,
+            "ci_high": 0.9032306674407831
+          },
+          "accuracy_on_valid": {
+            "value": 0.6666666666666666,
+            "k": 4,
+            "n": 6,
+            "ci_low": 0.29998832134152864,
+            "ci_high": 0.9032306674407831
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 0.0,
+            "k": 0,
+            "n": 51,
+            "ci_low": 0.0,
+            "ci_high": 0.07004901388726806
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 0.3333333333333333,
+            "k": 2,
+            "n": 6,
+            "ci_low": 0.09676933255921683,
+            "ci_high": 0.7000116786584712
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 18,
+            "n": 18,
+            "ci_low": 0.8241154494176252,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2659.9940830201376,
+            "p95": 3241.6399067878956,
+            "mean": 2726.8399930229257,
+            "n": 6
+          },
+          "stage_ms_mean": {
+            "preprocess": 463.88967366268236,
+            "ocr": 580.6759929885933,
+            "llm": 1663.7948748442188,
+            "parse": 0.1870346604846418
+          },
+          "cost_usd_per_query": 0.0008016333333333333,
+          "cost_usd_per_1000": 0.8016333333333333,
+          "tokens_in_mean": 473.5,
+          "tokens_out_mean": 263.8333333333333
+        },
+        "vlm": {
+          "n_questions": 6,
+          "valid_json": {
+            "value": 1.0,
+            "k": 6,
+            "n": 6,
+            "ci_low": 0.6096569663469354,
+            "ci_high": 0.9999999999999999
+          },
+          "accuracy": {
+            "value": 0.8333333333333334,
+            "k": 5,
+            "n": 6,
+            "ci_low": 0.43649056343635395,
+            "ci_high": 0.9699474141282697
+          },
+          "accuracy_on_valid": {
+            "value": 0.8333333333333334,
+            "k": 5,
+            "n": 6,
+            "ci_low": 0.43649056343635395,
+            "ci_high": 0.9699474141282697
+          },
+          "list_f1_mean": 0.9333333333333333,
+          "hallucination_unanswerable": {
+            "value": null,
+            "k": 0,
+            "n": 0,
+            "ci_low": null,
+            "ci_high": null
+          },
+          "field_accuracy": {
+            "value": 1.0,
+            "k": 51,
+            "n": 51,
+            "ci_low": 0.9299509861127319,
+            "ci_high": 0.9999999999999999
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 3,
+            "ci_low": 0.0,
+            "ci_high": 0.5615060804490177
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 6,
+            "n": 6,
+            "ci_low": 0.6096569663469354,
+            "ci_high": 0.9999999999999999
+          },
+          "allergens": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "tp": 9,
+            "fp": 1,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353,
+            "tp": 8,
+            "fp": 0,
+            "fn": 1
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 18,
+            "n": 18,
+            "ci_low": 0.8241154494176252,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 3307.6088539964985,
+            "p95": 15486.573740010499,
+            "mean": 5913.982555667947,
+            "n": 6
+          },
+          "stage_ms_mean": {
+            "preprocess": 56.29923583668036,
+            "vlm": 5847.805381645837,
+            "parse": 0.2330278318064908
+          },
+          "cost_usd_per_query": 0.0011530166666666667,
+          "cost_usd_per_1000": 1.1530166666666668,
+          "tokens_in_mean": 1304.5,
+          "tokens_out_mean": 304.6666666666667
+        }
+      },
+      "small_font": {
+        "ocr_llm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 0.5555555555555556,
+            "k": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "accuracy_on_valid": {
+            "value": 0.5555555555555556,
+            "k": 5,
+            "n": 9,
+            "ci_low": 0.2666473457440297,
+            "ci_high": 0.811224570528086
+          },
+          "list_f1_mean": 0.5,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 1,
+            "ci_low": 0.0,
+            "ci_high": 0.7934567085261071
+          },
+          "field_accuracy": {
+            "value": 0.23809523809523808,
+            "k": 15,
+            "n": 63,
+            "ci_low": 0.14993653261946965,
+            "ci_high": 0.35635894803928175
+          },
+          "fabricated_fields": {
+            "value": 0.0,
+            "k": 0,
+            "n": 15,
+            "ci_low": 0.0,
+            "ci_high": 0.20388926630434784
+          },
+          "reference_unit_accuracy": {
+            "value": 0.4444444444444444,
+            "k": 4,
+            "n": 9,
+            "ci_low": 0.188775429471914,
+            "ci_high": 0.7333526542559703
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 1,
+          "warning_recall": {
+            "value": 0.9166666666666666,
+            "k": 11,
+            "n": 12,
+            "ci_low": 0.6461140782014047,
+            "ci_high": 0.9851352905492264
+          },
+          "latency_ms": {
+            "p50": 3150.5779590224847,
+            "p95": 8126.019750186241,
+            "mean": 4271.866065120169,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 568.5256854501656,
+            "ocr": 1539.3983288991471,
+            "llm": 2155.2039720118046,
+            "parse": 0.19642587802890274
+          },
+          "cost_usd_per_query": 0.0008703,
+          "cost_usd_per_1000": 0.8703,
+          "tokens_in_mean": 959.3333333333334,
+          "tokens_out_mean": 233
+        },
+        "vlm": {
+          "n_questions": 9,
+          "valid_json": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "accuracy_on_valid": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "list_f1_mean": 1.0,
+          "hallucination_unanswerable": {
+            "value": 0.0,
+            "k": 0,
+            "n": 1,
+            "ci_low": 0.0,
+            "ci_high": 0.7934567085261071
+          },
+          "field_accuracy": {
+            "value": 0.9841269841269841,
+            "k": 62,
+            "n": 63,
+            "ci_low": 0.9154127455383438,
+            "ci_high": 0.9971925780924489
+          },
+          "fabricated_fields": {
+            "value": 0.2,
+            "k": 3,
+            "n": 15,
+            "ci_low": 0.07047420643610414,
+            "ci_high": 0.4518593533465045
+          },
+          "reference_unit_accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "allergens": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "may_contain": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          },
+          "missed_allergens": 0,
+          "warning_recall": {
+            "value": 1.0,
+            "k": 12,
+            "n": 12,
+            "ci_low": 0.7574992425007574,
+            "ci_high": 1.0
+          },
+          "latency_ms": {
+            "p50": 2525.293916987721,
+            "p95": 3736.5335415932345,
+            "mean": 2644.9151898850687,
+            "n": 9
+          },
+          "stage_ms_mean": {
+            "preprocess": 100.38813887836619,
+            "vlm": 2536.799208338683,
+            "parse": 0.20409709799827802
+          },
+          "cost_usd_per_query": 0.0010221444444444444,
+          "cost_usd_per_1000": 1.0221444444444443,
+          "tokens_in_mean": 1292.3333333333333,
+          "tokens_out_mean": 253.77777777777777
+        }
+      }
+    },
+    "special": {}
+  },
+  "pairwise": [
+    {
+      "a": "ocr_llm",
+      "b": "vlm",
+      "n_common": 60,
+      "only_a_correct": 1,
+      "only_b_correct": 17,
+      "p_value": 0.00014495849609375
+    }
+  ]
+}

@@ -150,7 +150,10 @@ geçersiz JSON, şema uyuşmazlığı, API/ağ hatası.
    `git` commit numarası, test seti dosyalarının özeti (hash) ve bilgisayar/ağ bilgisi.
 3. **Nihai ölçüm**, test seti ve pipeline'lar dondurulduktan sonra **bir kez** yapılır.
 4. **Tekrar deneme kuralı:**
-   - Geçici hatalar (rate limit, 5xx, zaman aşımı) en fazla 3 kez denenir. Kaç tekrar yapıldığı raporlanır.
+   - Geçici hatalar (rate limit, 5xx, zaman aşımı) en fazla 3 kez denenir. Her tekrarın hata
+     mesajı ham kayda yazılır (`retry_errors`). Rapor her yöntem için kaç çağrının tekrar
+     denendiğini, toplam tekrar sayısını, sebeplerini ve tüm denemelere rağmen başarısız kalan
+     çağrıları gösterir (`summary.md` §3). Tekrar edilen çağrının süresi son denemeden alınır.
    - Geçersiz JSON veya şema hatası tekrar **denenmez**, hata olarak sayılır.
 5. Modeller `temperature 0` ile çalışır ve her soru bir kez sorulur. Modellerin tamamen
    deterministik olmadığı Limitations bölümünde belirtilir.
@@ -184,7 +187,7 @@ sürdüğünü ve ne kadar doğru olduğunu ölçmek, sonra bunu sistemle karş�
 | Ortam | Görsel ekranda, sisteme verilen dosyanın aynısıyla gösterilir (ürünün kendisi verilmez). Her katılımcıya sorular farklı ve rastgele bir sırayla sorulur. |
 | Süre | Görsel ve soru ekrana geldiğinde başlar, katılımcı cevabını gönderdiğinde biter. Elle kronometreyle değil, cevaplama ekranıyla (`streamlit run src/eval/human_baseline_app.py`) ölçülür. İlk soru deneme sorusudur ve sayılmaz. |
 | Cevap | Serbest metin olarak kaydedilir, sonra sistemle aynı biçime çevrilip 2. bölümdeki kurallarla puanlanır. `?` her zaman "etikette yok" demektir. Çevirici (parser) serbest metni yanlış okuyabilir. Bu yüzden her yanlış insan cevabı elle kontrol edilir. Metin beklenen cevabı açıkça söylüyorsa (ör. "etikette görünmüyor") `results/human_baseline_overrides.csv` dosyasına düzeltme yazılır. Bu düzeltme yalnızca okuma hatasını giderir, cevabın içeriğini değiştirmez. |
-| Kayıt | `results/human_baseline.csv`: katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). |
+| Kayıt | `results/human_baseline/answers_<kod>.csv` (her katılımcı ayrı dosya; farklı bilgisayarlarda toplanan cevaplar çakışmadan repoya eklenir): katılımcı kodu (isim yazılmaz), soru, cevap, süre (ms). Kodlar: Selin'in katılımcıları S1, S2…, Kemal'inkiler K1, K2…. |
 
 **Hesaplanacak kazançlar:**
 - `soru başına kazanılan süre = ortalama insan süresi − ortalama sistem süresi (total_ms)`.

@@ -133,3 +133,39 @@ def test_gain_report_end_to_end(tmp_path):
     assert any("MOCK" in w for w in g["warnings"]) and any("participant" in w for w in g["warnings"])
     assert g["human"]["by_language"]["tr"]["accuracy"]["n"] == 2
     assert "Time saved per question" in (out / "gain.md").read_text(encoding="utf-8")
+
+
+def test_each_participant_writes_own_file_and_scoring_reads_all(tmp_path):
+    for p in ("S1", "K1"):
+        H.append_answer({"participant": p, "question_id": "q", "image_id": "x", "practice": False,
+                         "skipped": False, "answer_text": "1 g", "ms": 1000},
+                        H.answers_file(p, tmp_path))
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["answers_K1.csv", "answers_S1.csv"]
+    assert H.participants_done(tmp_path) == {"S1", "K1"}
+    assert len(H.load_answers(tmp_path / "answers_S1.csv")) == 1
+
+
+def test_accuracy_is_also_reported_without_may_contain_only_questions():
+    items = {"seed": 1, "split": "test", "image_ids": ["a", "b"], "question_ids": ["a_q1", "b_q1"],
+             "source_counts": {}}
+
+    def human(qid, correct):
+        return {"participant": "P1", "question_id": qid, "category": "allergen", "label_language": "tr",
+                "correct": correct, "hallucinated": False, "ms": 9000.0, "check": False}
+
+    def system(qid, correct, tags):
+        return {"method": "vlm", "question_id": qid, "category": "allergen", "label_language": "tr",
+                "tags": tags, "answer": {"correct": correct, "hallucinated": False},
+                "response": {"metrics": {"total_ms": 3000.0, "cost_usd": 0.001}}}
+
+    g = H.compute_gain([human("a_q1", False), human("b_q1", True)],
+                       [system("a_q1", True, ["may_contain_only"]), system("b_q1", False, [])],
+                       items, {"run_id": "r", "split": "test"})
+    assert g["may_contain_only_questions"] == ["a_q1"]
+    assert g["human"]["accuracy"]["value"] == 0.5                       # main number unchanged
+    assert g["human"]["accuracy_without_may_contain_only"]["value"] == 1.0
+    vlm = g["systems"]["vlm"]
+    assert vlm["accuracy_without_may_contain_only"]["value"] == 0.0
+    assert vlm["gain"]["accuracy_diff_pp_without_may_contain_only"] == -100.0
+    md = H.gain_markdown(g)
+    assert "Accuracy without the 1 may-contain-only questions" in md and "a_q1" in md

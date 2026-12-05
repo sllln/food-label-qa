@@ -10,6 +10,8 @@ the API, the UI and the evaluation code all depend on it.
 
 from __future__ import annotations
 
+import re
+
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Literal, Optional, Union
@@ -66,6 +68,7 @@ ALLERGEN_SYNONYMS: dict[str, Allergen] = {
     # milk
     "milk": Allergen.milk, "lactose": Allergen.milk, "dairy": Allergen.milk,
     "süt": Allergen.milk, "laktoz": Allergen.milk, "süt ürünleri": Allergen.milk,
+    "süt ürünü": Allergen.milk,
     # tree nuts
     "tree_nuts": Allergen.tree_nuts, "tree nuts": Allergen.tree_nuts, "nuts": Allergen.tree_nuts,
     "hazelnut": Allergen.tree_nuts, "almond": Allergen.tree_nuts, "walnut": Allergen.tree_nuts,
@@ -73,6 +76,7 @@ ALLERGEN_SYNONYMS: dict[str, Allergen] = {
     "sert kabuklu meyveler": Allergen.tree_nuts, "kabuklu yemişler": Allergen.tree_nuts,
     "fındık": Allergen.tree_nuts, "badem": Allergen.tree_nuts, "ceviz": Allergen.tree_nuts,
     "antep fıstığı": Allergen.tree_nuts, "kaju": Allergen.tree_nuts,
+    "kaju fıstığı": Allergen.tree_nuts,
     # celery
     "celery": Allergen.celery, "kereviz": Allergen.celery,
     # mustard
@@ -84,6 +88,9 @@ ALLERGEN_SYNONYMS: dict[str, Allergen] = {
     "sulphite": Allergen.sulphites, "sulfite": Allergen.sulphites,
     "sulphur dioxide": Allergen.sulphites, "sülfit": Allergen.sulphites,
     "sülfitler": Allergen.sulphites, "kükürt dioksit": Allergen.sulphites,
+    # official EU name of the group (Regulation 1169/2011, Annex II)
+    "sulphur dioxide and sulphites": Allergen.sulphites, "sulfur dioxide and sulfites": Allergen.sulphites,
+    "kükürt dioksit ve sülfitler": Allergen.sulphites,
     # lupin
     "lupin": Allergen.lupin, "acı bakla": Allergen.lupin,
     # molluscs
@@ -105,6 +112,15 @@ def normalize_allergen(value: object) -> Allergen:
     key = value.strip().lower().replace("İ", "i")
     if key in ALLERGEN_SYNONYMS:
         return ALLERGEN_SYNONYMS[key]
+    # A name with a detail in brackets, e.g. "Sert kabuklu meyveler (kaju fıstığı)" or
+    # "eggs (eser miktarda)": the name outside the brackets decides; if that is not
+    # known, the text inside the brackets is tried.
+    m = re.fullmatch(r"(.*?)\s*\((.*)\)\s*", key)
+    if m:
+        for part in (m.group(1), m.group(2)):
+            part = part.strip()
+            if part in ALLERGEN_SYNONYMS:
+                return ALLERGEN_SYNONYMS[part]
     raise ValueError(f"unknown allergen: {value!r}")
 
 

@@ -1,0 +1,385 @@
+{
+  "items": {
+    "seed": 20261201,
+    "split": "test",
+    "image_ids": [
+      "off_0015",
+      "off_0016",
+      "off_0017",
+      "off_0018",
+      "tr_0015",
+      "tr_0016",
+      "tr_0019",
+      "tr_0025",
+      "tr_0031",
+      "tr_0041"
+    ],
+    "source_counts": {
+      "openfoodfacts": 4,
+      "own_photo": 6
+    },
+    "n_questions": 30
+  },
+  "human": {
+    "participants": [
+      "K1",
+      "K2",
+      "S1"
+    ],
+    "n_answers": 87,
+    "accuracy": {
+      "value": 0.6896551724137931,
+      "k": 60,
+      "n": 87,
+      "ci_low": 0.5861598330932992,
+      "ci_high": 0.7771098583256103
+    },
+    "accuracy_without_may_contain_only": {
+      "value": 0.7368421052631579,
+      "k": 56,
+      "n": 76,
+      "ci_low": 0.628185431389001,
+      "ci_high": 0.8227073362910053
+    },
+    "time": {
+      "mean_ms": 10095.87356321839,
+      "median_ms": 7996.0,
+      "n": 87
+    },
+    "hallucination_unanswerable": {
+      "value": 0.6666666666666666,
+      "k": 2,
+      "n": 3,
+      "ci_low": 0.2076549551264879,
+      "ci_high": 0.9385096847238394
+    },
+    "by_category": {
+      "allergen": {
+        "value": 0.47619047619047616,
+        "k": 20,
+        "n": 42,
+        "ci_low": 0.3335936447596496,
+        "ci_high": 0.6227778605979295
+      },
+      "nutrition": {
+        "value": 0.9285714285714286,
+        "k": 39,
+        "n": 42,
+        "ci_low": 0.8099028671147483,
+        "ci_high": 0.9754100364488272
+      },
+      "unanswerable": {
+        "value": 0.3333333333333333,
+        "k": 1,
+        "n": 3,
+        "ci_low": 0.0614903152761605,
+        "ci_high": 0.7923450448735121
+      }
+    },
+    "by_language": {
+      "fr": {
+        "accuracy": {
+          "value": 0.72,
+          "k": 18,
+          "n": 25,
+          "ci_low": 0.5242302810344169,
+          "ci_high": 0.8571632616261843
+        },
+        "time": {
+          "mean_ms": 9995.64,
+          "median_ms": 7794.0,
+          "n": 25
+        }
+      },
+      "it": {
+        "accuracy": {
+          "value": 0.5555555555555556,
+          "k": 5,
+          "n": 9,
+          "ci_low": 0.2666473457440297,
+          "ci_high": 0.811224570528086
+        },
+        "time": {
+          "mean_ms": 8862.666666666666,
+          "median_ms": 8240.0,
+          "n": 9
+        }
+      },
+      "tr": {
+        "accuracy": {
+          "value": 0.6981132075471698,
+          "k": 37,
+          "n": 53,
+          "ci_low": 0.5646291313003242,
+          "ci_high": 0.8048185971239281
+        },
+        "time": {
+          "mean_ms": 10352.566037735849,
+          "median_ms": 8307.0,
+          "n": 53
+        }
+      }
+    },
+    "by_participant": {
+      "K1": {
+        "accuracy": {
+          "value": 0.6896551724137931,
+          "k": 20,
+          "n": 29,
+          "ci_low": 0.5076952952728147,
+          "ci_high": 0.8272457551023193
+        },
+        "time": {
+          "mean_ms": 10143.793103448275,
+          "median_ms": 8404.0,
+          "n": 29
+        }
+      },
+      "K2": {
+        "accuracy": {
+          "value": 0.7,
+          "k": 21,
+          "n": 30,
+          "ci_low": 0.5212387898833981,
+          "ci_high": 0.8333543735604105
+        },
+        "time": {
+          "mean_ms": 7682.766666666666,
+          "median_ms": 5840.0,
+          "n": 30
+        }
+      },
+      "S1": {
+        "accuracy": {
+          "value": 0.6785714285714286,
+          "k": 19,
+          "n": 28,
+          "ci_low": 0.4933850455563118,
+          "ci_high": 0.8206695245657927
+        },
+        "time": {
+          "mean_ms": 12631.714285714286,
+          "median_ms": 10611.0,
+          "n": 28
+        }
+      }
+    }
+  },
+  "systems": {
+    "ocr_llm": {
+      "accuracy": {
+        "value": 0.26666666666666666,
+        "k": 8,
+        "n": 30,
+        "ci_low": 0.14182495553910618,
+        "ci_high": 0.4444830204431169
+      },
+      "accuracy_without_may_contain_only": {
+        "value": 0.23076923076923078,
+        "k": 6,
+        "n": 26,
+        "ci_low": 0.11033699683676687,
+        "ci_high": 0.42051925751956787
+      },
+      "time": {
+        "mean_ms": 4440.374654211337,
+        "median_ms": 4955.53270803066,
+        "n": 30
+      },
+      "hallucination_unanswerable": {
+        "value": 0.0,
+        "k": 0,
+        "n": 1,
+        "ci_low": 0.0,
+        "ci_high": 0.7934567085261071
+      },
+      "by_category": {
+        "allergen": {
+          "value": 0.3333333333333333,
+          "k": 5,
+          "n": 15,
+          "ci_low": 0.15176100694691236,
+          "ci_high": 0.5828687484878701
+        },
+        "nutrition": {
+          "value": 0.14285714285714285,
+          "k": 2,
+          "n": 14,
+          "ci_low": 0.040093073737921175,
+          "ci_high": 0.39941907763863693
+        },
+        "unanswerable": {
+          "value": 1.0,
+          "k": 1,
+          "n": 1,
+          "ci_low": 0.20654329147389294,
+          "ci_high": 1.0
+        }
+      },
+      "by_language": {
+        "fr": {
+          "accuracy": {
+            "value": 0.3333333333333333,
+            "k": 3,
+            "n": 9,
+            "ci_low": 0.12058159868274293,
+            "ci_high": 0.6458026525009102
+          },
+          "time": {
+            "mean_ms": 4114.520560335626,
+            "median_ms": 5231.417959032115,
+            "n": 9
+          }
+        },
+        "it": {
+          "accuracy": {
+            "value": 0.3333333333333333,
+            "k": 1,
+            "n": 3,
+            "ci_low": 0.0614903152761605,
+            "ci_high": 0.7923450448735121
+          },
+          "time": {
+            "mean_ms": 4001.687652664259,
+            "median_ms": 4980.013333028182,
+            "n": 3
+          }
+        },
+        "tr": {
+          "accuracy": {
+            "value": 0.2222222222222222,
+            "k": 4,
+            "n": 18,
+            "ci_low": 0.09000781913382,
+            "ci_high": 0.4521502645230549
+          },
+          "time": {
+            "mean_ms": 4676.416201407038,
+            "median_ms": 4678.508687502472,
+            "n": 18
+          }
+        }
+      },
+      "cost_usd_per_query": 0.0007408266666666666,
+      "gain": {
+        "time_saved_s_per_question": 5.655498909007054,
+        "speedup_x": 2.2736535426449365,
+        "accuracy_diff_pp": -42.298850574712645,
+        "accuracy_diff_pp_without_may_contain_only": -50.607287449392715
+      }
+    },
+    "vlm": {
+      "accuracy": {
+        "value": 0.9666666666666667,
+        "k": 29,
+        "n": 30,
+        "ci_low": 0.8332924860304112,
+        "ci_high": 0.9940915620051425
+      },
+      "accuracy_without_may_contain_only": {
+        "value": 0.9615384615384616,
+        "k": 25,
+        "n": 26,
+        "ci_low": 0.811068230080416,
+        "ci_high": 0.9931781910230102
+      },
+      "time": {
+        "mean_ms": 4074.278155528009,
+        "median_ms": 4044.688396010315,
+        "n": 30
+      },
+      "hallucination_unanswerable": {
+        "value": 0.0,
+        "k": 0,
+        "n": 1,
+        "ci_low": 0.0,
+        "ci_high": 0.7934567085261071
+      },
+      "by_category": {
+        "allergen": {
+          "value": 0.9333333333333333,
+          "k": 14,
+          "n": 15,
+          "ci_low": 0.7018292244757601,
+          "ci_high": 0.9881334113938051
+        },
+        "nutrition": {
+          "value": 1.0,
+          "k": 14,
+          "n": 14,
+          "ci_low": 0.7846829880728186,
+          "ci_high": 1.0
+        },
+        "unanswerable": {
+          "value": 1.0,
+          "k": 1,
+          "n": 1,
+          "ci_low": 0.20654329147389294,
+          "ci_high": 1.0
+        }
+      },
+      "by_language": {
+        "fr": {
+          "accuracy": {
+            "value": 1.0,
+            "k": 9,
+            "n": 9,
+            "ci_low": 0.7008472464490407,
+            "ci_high": 1.0
+          },
+          "time": {
+            "mean_ms": 3786.1059261033206,
+            "median_ms": 4682.785999961197,
+            "n": 9
+          }
+        },
+        "it": {
+          "accuracy": {
+            "value": 1.0,
+            "k": 3,
+            "n": 3,
+            "ci_low": 0.43849391955098227,
+            "ci_high": 1.0
+          },
+          "time": {
+            "mean_ms": 5906.655624644675,
+            "median_ms": 6049.8046659631655,
+            "n": 3
+          }
+        },
+        "tr": {
+          "accuracy": {
+            "value": 0.9444444444444444,
+            "k": 17,
+            "n": 18,
+            "ci_low": 0.7424220019799247,
+            "ci_high": 0.9901250641690756
+          },
+          "time": {
+            "mean_ms": 3912.9680253875754,
+            "median_ms": 3612.273812497733,
+            "n": 18
+          }
+        }
+      },
+      "cost_usd_per_query": 0.0011066799999999999,
+      "gain": {
+        "time_saved_s_per_question": 6.0215954076903815,
+        "speedup_x": 2.4779539289727284,
+        "accuracy_diff_pp": 27.70114942528735,
+        "accuracy_diff_pp_without_may_contain_only": 22.469635627530373
+      }
+    }
+  },
+  "may_contain_only_questions": [
+    "off_0015_q2",
+    "tr_0015_q2",
+    "tr_0019_q3",
+    "tr_0041_q3"
+  ],
+  "run_id": "20261204-015435_test_ocr_llm-vlm",
+  "warnings": [
+    "Participant K1 has 29 of 30 questions scored (skipped or unfinished).",
+    "Participant S1 has 28 of 30 questions scored (skipped or unfinished)."
+  ]
+}
